@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-11-10T09:19:47.991962+00:00",
+  "finished_at": "2026-11-10T09:19:53.500776+00:00",
+  "git_sha": "5d6c8704381af72194e526726230a6d11a13357e",
+  "untracked_results_allowed": [
+    "backend/eval/results/kansai_eval_runs.jsonl"
+  ],
+  "provenance": {
+    "rule": "backend 配下のファイル。名前が '.' で始まる要素・__pycache__ を含むパス、logs/、eval/results/ を除く。blob SHA-1 は CRLF を LF にそろえて計算する",
+    "files": 160,
+    "sha256": "011ec963de0ca4c1a1d855876ee58ab2235a2f4d48d0e0e38b53a4e1aef669b4"
+  },
+  "conditions": [
+    "C1_pg_pure_vector",
+    "C2_pg_vector_metadata",
+    "C3_neo4j_pure_graph",
+    "C4_neo4j_vector_only",
+    "C5_neo4j_hybrid_graphrag"
+  ],
+  "questions": 24,
+  "repeats": 5,
+  "total_records": 120
+}
