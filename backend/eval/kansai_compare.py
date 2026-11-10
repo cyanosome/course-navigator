@@ -350,7 +350,7 @@ async def cmd_retrieve(git_sha: str, git_status: str) -> None:
             "finished_at": datetime.now(UTC).isoformat(),
             "git_sha": git_sha,
             "untracked_results_allowed": untracked,
-            "provenance": provenance.collect(EVAL_DIR.parent),
+            "provenance": provenance.source_fingerprint(EVAL_DIR.parent),
             "conditions": list(CONDITION_IDS),
             "questions": len(specs),
             "repeats": REPEATS,

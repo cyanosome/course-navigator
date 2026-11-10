@@ -292,9 +292,8 @@ async def retrieve_c3(
             MATCH (target:Course {course_code: $anchor_code})
             OPTIONAL MATCH (target)-[:BELONGS_TO_GROUP]->(:CourseGroup)<-[:BELONGS_TO_GROUP]-(g_other:Course)
             WITH collect(DISTINCT {c: g_other, s: 1.0, src: 'same_group'}) AS grp_items
-            CALL {
-                WITH $ft_q AS q
-                CALL db.index.fulltext.queryNodes($ft_idx, q) YIELD node, score
+            CALL () {
+                CALL db.index.fulltext.queryNodes($ft_idx, $ft_q) YIELD node, score
                 WITH node, score,
                      CASE WHEN node:Course THEN [node]
                           ELSE [(m:Course)-[:BELONGS_TO_GROUP]->(node) | m] END AS cs
@@ -468,9 +467,8 @@ async def retrieve_c5(
             WITH target,
                  collect(DISTINCT {c: same_grp, bonus: 0.4, src: 'same_group'}) AS g_cands,
                  collect(DISTINCT {c: sim_c, bonus: CASE WHEN sg IS NOT NULL THEN 0.3 ELSE 0.05 END + coalesce(sim.score, 0) * 0.3, src: 'similar_to'}) AS s_cands
-            CALL {
-                WITH $qvec AS qv
-                CALL db.index.vector.queryNodes($vec_idx, 30, qv) YIELD node AS vc, score AS vs
+            CALL () {
+                CALL db.index.vector.queryNodes($vec_idx, 30, $qvec) YIELD node AS vc, score AS vs
                 OPTIONAL MATCH (vc)-[:BELONGS_TO_GROUP]->(vg:CourseGroup)
                 RETURN collect({c: vc, bonus: CASE WHEN vg IS NOT NULL THEN 0.25 ELSE 0.0 END + vs * 0.4, src: 'vec_cand'}) AS v_cands
             }
