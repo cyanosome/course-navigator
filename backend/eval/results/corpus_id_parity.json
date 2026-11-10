@@ -11,5 +11,7 @@
   "seed_leaks_sample": [],
   "is_valid": true,
   "pg_ids_sha256": "b2429101918bdc59dea61dc317cb36384e983e4ad7f3afaa6a04f26d932180ea",
-  "neo_ids_sha256": "b2429101918bdc59dea61dc317cb36384e983e4ad7f3afaa6a04f26d932180ea"
+  "neo_ids_sha256": "b2429101918bdc59dea61dc317cb36384e983e4ad7f3afaa6a04f26d932180ea",
+  "pg_embedding_count": 1029,
+  "neo_embedding_count": 1029
 }
