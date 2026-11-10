@@ -1,0 +1,15 @@
+{
+  "pg_count": 1029,
+  "neo_count": 1029,
+  "neo_total_nodes": 1029,
+  "intersection_count": 1029,
+  "union_count": 1029,
+  "jaccard": 1.0,
+  "pg_only_sample": [],
+  "neo_only_sample": [],
+  "seed_leaks_count": 0,
+  "seed_leaks_sample": [],
+  "is_valid": true,
+  "pg_ids_sha256": "b2429101918bdc59dea61dc317cb36384e983e4ad7f3afaa6a04f26d932180ea",
+  "neo_ids_sha256": "b2429101918bdc59dea61dc317cb36384e983e4ad7f3afaa6a04f26d932180ea"
+}

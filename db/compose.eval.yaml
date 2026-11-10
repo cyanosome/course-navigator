@@ -1,0 +1,48 @@
+services:
+  eval-pgvector:
+    build:
+      context: ./postgres
+      dockerfile: Dockerfile
+    container_name: cn-eval-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${EVAL_DB_NAME:-coursenavigator_eval}
+      POSTGRES_USER: ${EVAL_DB_USER:-eval}
+      POSTGRES_PASSWORD: ${EVAL_DB_PASSWORD:-evalpassword}
+      TZ: ${TZ:-Asia/Tokyo}
+    volumes:
+      - cn_eval_pgvector_data:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d
+    networks:
+      - gateway
+
+  eval-neo4j:
+    build:
+      context: ./neo4j
+      dockerfile: Dockerfile
+    container_name: cn-eval-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: ${EVAL_NEO4J_AUTH:-neo4j/evalpassword}
+      NEO4J_PLUGINS: '["apoc"]'
+      TZ: ${TZ:-Asia/Tokyo}
+    volumes:
+      - cn_eval_neo4j_data:/data
+      - cn_eval_neo4j_logs:/logs
+      - cn_eval_neo4j_plugins:/plugins
+    networks:
+      - gateway
+
+volumes:
+  cn_eval_pgvector_data:
+    name: cn_eval_pgvector_data
+  cn_eval_neo4j_data:
+    name: cn_eval_neo4j_data
+  cn_eval_neo4j_logs:
+    name: cn_eval_neo4j_logs
+  cn_eval_neo4j_plugins:
+    name: cn_eval_neo4j_plugins
+
+networks:
+  gateway:
+    external: true

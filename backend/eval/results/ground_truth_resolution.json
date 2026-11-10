@@ -1,0 +1,1268 @@
+[
+  {
+    "question_id": "kansai_cat1_q01",
+    "excluded_unoffered_expected": [
+      "グリーンケミストリー"
+    ],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "入門エネルギー環境学",
+        "subject_name": "入門エネルギー環境学",
+        "course_code": "062640",
+        "representative_syllabus_id": "161627",
+        "year_range": "１年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "環境熱工学",
+        "subject_name": "環境熱工学",
+        "course_code": "029430",
+        "representative_syllabus_id": "162289",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "電気エネルギー化学",
+        "subject_name": "電気エネルギー化学",
+        "course_code": "062290",
+        "representative_syllabus_id": "162943",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "知的財産権法",
+        "subject_name": "知的財産権法",
+        "course_code": "036450",
+        "representative_syllabus_id": "162836",
+        "year_range": "４年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "工業製図",
+        "subject_name": "工業製図",
+        "course_code": "028720",
+        "representative_syllabus_id": "162275",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "外国書講読Ⅰ",
+        "subject_name": "外国書講読１",
+        "course_code": "028630",
+        "representative_syllabus_id": "162972",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat1_q02",
+    "excluded_unoffered_expected": [
+      "グリーンケミストリー"
+    ],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "大気・水環境化学工学",
+        "subject_name": "大気・水環境化学工学",
+        "course_code": "104422",
+        "representative_syllabus_id": "164808",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "基礎分離工学",
+        "subject_name": "基礎分離工学",
+        "course_code": "029300",
+        "representative_syllabus_id": "162261",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "高度分離工学",
+        "subject_name": "高度分離工学",
+        "course_code": "029440",
+        "representative_syllabus_id": "162286",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "線形代数Ⅰ",
+        "subject_name": "線形代数１",
+        "course_code": "028340",
+        "representative_syllabus_id": "160977",
+        "year_range": "１年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "図学",
+        "subject_name": "図学",
+        "course_code": "061680",
+        "representative_syllabus_id": "161634",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "技術者ビジネス法",
+        "subject_name": "技術者ビジネス法",
+        "course_code": "048260",
+        "representative_syllabus_id": "163970",
+        "year_range": "４年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat1_q03",
+    "excluded_unoffered_expected": [
+      "エネルギー材料学"
+    ],
+    "excluded_unoffered_forbidden": [
+      "品質管理"
+    ],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "電気エネルギー化学",
+        "subject_name": "電気エネルギー化学",
+        "course_code": "062290",
+        "representative_syllabus_id": "162943",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "物理化学Ⅱ",
+        "subject_name": "物理化学２",
+        "course_code": "013610",
+        "representative_syllabus_id": "162247",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "入門エネルギー環境学",
+        "subject_name": "入門エネルギー環境学",
+        "course_code": "062640",
+        "representative_syllabus_id": "161627",
+        "year_range": "１年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "外国書講読Ⅱ",
+        "subject_name": "外国書講読２",
+        "course_code": "028640",
+        "representative_syllabus_id": "162974",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "フレッシュマンゼミナール",
+        "subject_name": "フレッシュマンゼミナール",
+        "course_code": "059590",
+        "representative_syllabus_id": "163969",
+        "year_range": "１年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat1_q04",
+    "excluded_unoffered_expected": [
+      "グリーンケミストリー"
+    ],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "触媒化学工学",
+        "subject_name": "触媒化学工学",
+        "course_code": "100018",
+        "representative_syllabus_id": "163263",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "有機化学",
+        "subject_name": "有機化学",
+        "course_code": "063200",
+        "representative_syllabus_id": "162238",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "応用反応工学",
+        "subject_name": "応用反応工学",
+        "course_code": "013850",
+        "representative_syllabus_id": "164211",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "微分積分Ⅰ",
+        "subject_name": "数学を学ぶ（微分積分１）",
+        "course_code": "073150",
+        "representative_syllabus_id": "032315",
+        "year_range": "１年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "微分積分Ⅰ",
+        "subject_name": "数学を学ぶ（微分積分演習１）",
+        "course_code": "073170",
+        "representative_syllabus_id": "032326",
+        "year_range": "１年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "プロセス数理",
+        "subject_name": "プロセス数理",
+        "course_code": "059650",
+        "representative_syllabus_id": "162251",
+        "year_range": "２年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat1_q05",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "粉体工学",
+        "subject_name": "粉体工学",
+        "course_code": "103921",
+        "representative_syllabus_id": "164710",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "機能性材料学",
+        "subject_name": "機能性材料学",
+        "course_code": "060710",
+        "representative_syllabus_id": "163012",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "応用界面工学",
+        "subject_name": "応用界面工学",
+        "course_code": "059910",
+        "representative_syllabus_id": "162938",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "情報処理演習",
+        "subject_name": "情報処理演習",
+        "course_code": "027980",
+        "representative_syllabus_id": "161548",
+        "year_range": "１年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "技術者ビジネス法",
+        "subject_name": "技術者ビジネス法",
+        "course_code": "048260",
+        "representative_syllabus_id": "163970",
+        "year_range": "４年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat1_q06",
+    "excluded_unoffered_expected": [
+      "品質管理"
+    ],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "化学技術の安全と倫理",
+        "subject_name": "化学技術の安全と倫理",
+        "course_code": "047080",
+        "representative_syllabus_id": "162259",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "技術者ビジネス法",
+        "subject_name": "技術者ビジネス法",
+        "course_code": "048260",
+        "representative_syllabus_id": "163970",
+        "year_range": "４年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "知的財産権法",
+        "subject_name": "知的財産権法",
+        "course_code": "036450",
+        "representative_syllabus_id": "162836",
+        "year_range": "４年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "物理化学実験",
+        "subject_name": "物理化学実験",
+        "course_code": "062920",
+        "representative_syllabus_id": "162236",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "数学解析Ⅰ",
+        "subject_name": "数学解析１",
+        "course_code": "028400",
+        "representative_syllabus_id": "160976",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat2_q07",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": "実 DB では 物理化学２ が『２年次・春』、プロセス数理 と 熱・統計力学 が『２年次・秋』に開講されているため、SQL WHERE の公正な評価に向けて実 DB 事実に校正",
+    "expected_resolved": [
+      {
+        "raw_title": "物理化学Ⅰ",
+        "subject_name": "物理化学１",
+        "course_code": "013600",
+        "representative_syllabus_id": "162246",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "物理化学Ⅱ",
+        "subject_name": "物理化学２",
+        "course_code": "013610",
+        "representative_syllabus_id": "162247",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "数学解析Ⅰ",
+        "subject_name": "数学解析１",
+        "course_code": "028400",
+        "representative_syllabus_id": "160976",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "物理化学Ⅲ",
+        "subject_name": "物理化学３",
+        "course_code": "013620",
+        "representative_syllabus_id": "162248",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "プロセス数理",
+        "subject_name": "プロセス数理",
+        "course_code": "059650",
+        "representative_syllabus_id": "162251",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "熱・統計力学",
+        "subject_name": "熱・統計力学",
+        "course_code": "029150",
+        "representative_syllabus_id": "161949",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "環境熱工学",
+        "subject_name": "環境熱工学",
+        "course_code": "029430",
+        "representative_syllabus_id": "162289",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "微分積分Ⅰ",
+        "subject_name": "数学を学ぶ（微分積分１）",
+        "course_code": "073150",
+        "representative_syllabus_id": "032315",
+        "year_range": "１年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "微分積分Ⅰ",
+        "subject_name": "数学を学ぶ（微分積分演習１）",
+        "course_code": "073170",
+        "representative_syllabus_id": "032326",
+        "year_range": "１年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat2_q08",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "応用有機化学",
+        "subject_name": "応用有機化学",
+        "course_code": "104421",
+        "representative_syllabus_id": "164780",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "機器分析化学",
+        "subject_name": "機器分析化学",
+        "course_code": "104424",
+        "representative_syllabus_id": "164782",
+        "year_range": "２年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "有機化学",
+        "subject_name": "有機化学",
+        "course_code": "063200",
+        "representative_syllabus_id": "162238",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "有機化学反応論",
+        "subject_name": "有機化学反応論",
+        "course_code": "013780",
+        "representative_syllabus_id": "162260",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "基礎分析化学",
+        "subject_name": "基礎分析化学",
+        "course_code": "104429",
+        "representative_syllabus_id": "164781",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat2_q09",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "線形代数Ⅱ",
+        "subject_name": "線形代数２",
+        "course_code": "028350",
+        "representative_syllabus_id": "160978",
+        "year_range": "１年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "微分積分Ⅱ・演習Ⅱ",
+        "subject_name": "数学を学ぶ（微分積分２）",
+        "course_code": "073160",
+        "representative_syllabus_id": "032322",
+        "year_range": "１年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "微分積分Ⅱ・演習Ⅱ",
+        "subject_name": "数学を学ぶ（微分積分演習２）",
+        "course_code": "073180",
+        "representative_syllabus_id": "032330",
+        "year_range": "１年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "プロセス量論及び演習",
+        "subject_name": "プロセス量論及び演習",
+        "course_code": "059660",
+        "representative_syllabus_id": "161625",
+        "year_range": "１年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "線形代数Ⅰ",
+        "subject_name": "線形代数１",
+        "course_code": "028340",
+        "representative_syllabus_id": "160977",
+        "year_range": "１年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "プロセス数理",
+        "subject_name": "プロセス数理",
+        "course_code": "059650",
+        "representative_syllabus_id": "162251",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "数学解析Ⅰ",
+        "subject_name": "数学解析１",
+        "course_code": "028400",
+        "representative_syllabus_id": "160976",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat2_q10",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "流体工学",
+        "subject_name": "流体工学",
+        "course_code": "063260",
+        "representative_syllabus_id": "162994",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "ユニットオペレーション演習Ⅱ",
+        "subject_name": "ユニットオペレーション演習２",
+        "course_code": "103922",
+        "representative_syllabus_id": "164711",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "ユニットオペレーションⅠ",
+        "subject_name": "ユニットオペレーション１",
+        "course_code": "055060",
+        "representative_syllabus_id": "162242",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "大気・水環境化学工学",
+        "subject_name": "大気・水環境化学工学",
+        "course_code": "104422",
+        "representative_syllabus_id": "164808",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat2_q11",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "基礎分析化学",
+        "subject_name": "基礎分析化学",
+        "course_code": "104429",
+        "representative_syllabus_id": "164781",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "分析化学実験",
+        "subject_name": "分析化学実験",
+        "course_code": "063140",
+        "representative_syllabus_id": "162234",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "機器分析化学",
+        "subject_name": "機器分析化学",
+        "course_code": "104424",
+        "representative_syllabus_id": "164782",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "化学実験",
+        "subject_name": "化学実験",
+        "course_code": "060040",
+        "representative_syllabus_id": "161019",
+        "year_range": "１年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "化学工学実験",
+        "subject_name": "化学工学実験",
+        "course_code": "100016",
+        "representative_syllabus_id": "163261",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat2_q12",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": "実 DB では プロセス最適化工学 が『３年次・春』、シミュレーション演習 が『３年次・秋』に開講されているため、実 DB 事実に校正",
+    "expected_resolved": [
+      {
+        "raw_title": "プロセス制御工学",
+        "subject_name": "プロセス制御工学",
+        "course_code": "101361",
+        "representative_syllabus_id": "164210",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "シミュレーション演習",
+        "subject_name": "シミュレーション演習",
+        "course_code": "059400",
+        "representative_syllabus_id": "163006",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "プロセス最適化工学",
+        "subject_name": "プロセス最適化工学",
+        "course_code": "101359",
+        "representative_syllabus_id": "164209",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "プロセス数理",
+        "subject_name": "プロセス数理",
+        "course_code": "059650",
+        "representative_syllabus_id": "162251",
+        "year_range": "２年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": null
+  },
+  {
+    "question_id": "kansai_cat3_q13",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "ユニットオペレーションⅠ",
+        "subject_name": "ユニットオペレーション１",
+        "course_code": "055060",
+        "representative_syllabus_id": "162242",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "ユニットオペレーションⅡ",
+        "subject_name": "ユニットオペレーション２",
+        "course_code": "055070",
+        "representative_syllabus_id": "162244",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "反応工学",
+        "subject_name": "反応工学",
+        "course_code": "062740",
+        "representative_syllabus_id": "162249",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "ユニットオペレーション演習Ⅱ",
+        "subject_name": "ユニットオペレーション演習２",
+        "course_code": "103922",
+        "representative_syllabus_id": "164711",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "特別研究Ⅰ",
+        "subject_name": "特別研究１",
+        "course_code": "062610",
+        "representative_syllabus_id": "163649",
+        "year_range": "４年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "大気・水環境化学工学",
+        "subject_name": "大気・水環境化学工学",
+        "course_code": "104422",
+        "representative_syllabus_id": "164808",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": "101360"
+  },
+  {
+    "question_id": "kansai_cat3_q14",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "プロセス数理",
+        "subject_name": "プロセス数理",
+        "course_code": "059650",
+        "representative_syllabus_id": "162251",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "数学解析Ⅰ",
+        "subject_name": "数学解析１",
+        "course_code": "028400",
+        "representative_syllabus_id": "160976",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "ユニットオペレーションⅠ",
+        "subject_name": "ユニットオペレーション１",
+        "course_code": "055060",
+        "representative_syllabus_id": "162242",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "プロセス最適化工学",
+        "subject_name": "プロセス最適化工学",
+        "course_code": "101359",
+        "representative_syllabus_id": "164209",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "特別研究Ⅰ",
+        "subject_name": "特別研究１",
+        "course_code": "062610",
+        "representative_syllabus_id": "163649",
+        "year_range": "４年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": "101361"
+  },
+  {
+    "question_id": "kansai_cat3_q15",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "ユニットオペレーションⅡ",
+        "subject_name": "ユニットオペレーション２",
+        "course_code": "055070",
+        "representative_syllabus_id": "162244",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "ユニットオペレーション演習Ⅰ",
+        "subject_name": "ユニットオペレーション演習１",
+        "course_code": "103920",
+        "representative_syllabus_id": "164664",
+        "year_range": "２年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "化学プラント設計",
+        "subject_name": "化学プラント設計",
+        "course_code": "101360",
+        "representative_syllabus_id": "164212",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "基礎化学英語",
+        "subject_name": "基礎化学英語",
+        "course_code": "053410",
+        "representative_syllabus_id": "161630",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": "103922"
+  },
+  {
+    "question_id": "kansai_cat3_q16",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "有機化学",
+        "subject_name": "有機化学",
+        "course_code": "063200",
+        "representative_syllabus_id": "162238",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "応用有機化学",
+        "subject_name": "応用有機化学",
+        "course_code": "104421",
+        "representative_syllabus_id": "164780",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "有機化学実験",
+        "subject_name": "有機化学実験",
+        "course_code": "101358",
+        "representative_syllabus_id": "164208",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "触媒化学工学",
+        "subject_name": "触媒化学工学",
+        "course_code": "100018",
+        "representative_syllabus_id": "163263",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "高度分離工学",
+        "subject_name": "高度分離工学",
+        "course_code": "029440",
+        "representative_syllabus_id": "162286",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": "013780"
+  },
+  {
+    "question_id": "kansai_cat3_q17",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [
+      "品質管理"
+    ],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "反応工学",
+        "subject_name": "反応工学",
+        "course_code": "062740",
+        "representative_syllabus_id": "162249",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "物理化学Ⅰ",
+        "subject_name": "物理化学１",
+        "course_code": "013600",
+        "representative_syllabus_id": "162246",
+        "year_range": "２年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "プロセス数理",
+        "subject_name": "プロセス数理",
+        "course_code": "059650",
+        "representative_syllabus_id": "162251",
+        "year_range": "２年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "特別講義Ⅰ",
+        "subject_name": "特別講義１",
+        "course_code": "067180",
+        "representative_syllabus_id": "163840",
+        "year_range": "３年次",
+        "semester": "夏集"
+      }
+    ],
+    "anchor_code": "013850"
+  },
+  {
+    "question_id": "kansai_cat3_q18",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "化学工学実験",
+        "subject_name": "化学工学実験",
+        "course_code": "100016",
+        "representative_syllabus_id": "163261",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "有機化学実験",
+        "subject_name": "有機化学実験",
+        "course_code": "101358",
+        "representative_syllabus_id": "164208",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "外国書講読Ⅰ",
+        "subject_name": "外国書講読１",
+        "course_code": "028630",
+        "representative_syllabus_id": "162972",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "外国書講読Ⅱ",
+        "subject_name": "外国書講読２",
+        "course_code": "028640",
+        "representative_syllabus_id": "162974",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "特別研究Ⅱ",
+        "subject_name": "特別研究２",
+        "course_code": "062620",
+        "representative_syllabus_id": "163658",
+        "year_range": "４年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": "062610"
+  },
+  {
+    "question_id": "kansai_cat4_q19",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "熱・統計力学",
+        "subject_name": "熱・統計力学",
+        "course_code": "029150",
+        "representative_syllabus_id": "161949",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "電気エネルギー化学",
+        "subject_name": "電気エネルギー化学",
+        "course_code": "062290",
+        "representative_syllabus_id": "162943",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "流体工学",
+        "subject_name": "流体工学",
+        "course_code": "063260",
+        "representative_syllabus_id": "162994",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "技術者ビジネス法",
+        "subject_name": "技術者ビジネス法",
+        "course_code": "048260",
+        "representative_syllabus_id": "163970",
+        "year_range": "４年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": "029430"
+  },
+  {
+    "question_id": "kansai_cat4_q20",
+    "excluded_unoffered_expected": [
+      "グリーンケミストリー"
+    ],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "高度分離工学",
+        "subject_name": "高度分離工学",
+        "course_code": "029440",
+        "representative_syllabus_id": "162286",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "基礎分離工学",
+        "subject_name": "基礎分離工学",
+        "course_code": "029300",
+        "representative_syllabus_id": "162261",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "プロセス制御工学",
+        "subject_name": "プロセス制御工学",
+        "course_code": "101361",
+        "representative_syllabus_id": "164210",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "図学",
+        "subject_name": "図学",
+        "course_code": "061680",
+        "representative_syllabus_id": "161634",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": "104422"
+  },
+  {
+    "question_id": "kansai_cat4_q21",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "応用界面工学",
+        "subject_name": "応用界面工学",
+        "course_code": "059910",
+        "representative_syllabus_id": "162938",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "機能性材料学",
+        "subject_name": "機能性材料学",
+        "course_code": "060710",
+        "representative_syllabus_id": "163012",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "応用反応工学",
+        "subject_name": "応用反応工学",
+        "course_code": "013850",
+        "representative_syllabus_id": "164211",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "知的財産権法",
+        "subject_name": "知的財産権法",
+        "course_code": "036450",
+        "representative_syllabus_id": "162836",
+        "year_range": "４年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "フレッシュマンゼミナール",
+        "subject_name": "フレッシュマンゼミナール",
+        "course_code": "059590",
+        "representative_syllabus_id": "163969",
+        "year_range": "１年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": "100018"
+  },
+  {
+    "question_id": "kansai_cat4_q22",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "シミュレーション演習",
+        "subject_name": "シミュレーション演習",
+        "course_code": "059400",
+        "representative_syllabus_id": "163006",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "プロセス制御工学",
+        "subject_name": "プロセス制御工学",
+        "course_code": "101361",
+        "representative_syllabus_id": "164210",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "プロセス数理",
+        "subject_name": "プロセス数理",
+        "course_code": "059650",
+        "representative_syllabus_id": "162251",
+        "year_range": "２年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "有機化学実験",
+        "subject_name": "有機化学実験",
+        "course_code": "101358",
+        "representative_syllabus_id": "164208",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "外国書講読Ⅰ",
+        "subject_name": "外国書講読１",
+        "course_code": "028630",
+        "representative_syllabus_id": "162972",
+        "year_range": "３年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": "101359"
+  },
+  {
+    "question_id": "kansai_cat4_q23",
+    "excluded_unoffered_expected": [
+      "エネルギー材料学"
+    ],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "機能性材料学",
+        "subject_name": "機能性材料学",
+        "course_code": "060710",
+        "representative_syllabus_id": "163012",
+        "year_range": "３年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "入門エネルギー環境学",
+        "subject_name": "入門エネルギー環境学",
+        "course_code": "062640",
+        "representative_syllabus_id": "161627",
+        "year_range": "１年次",
+        "semester": "春"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "工業製図",
+        "subject_name": "工業製図",
+        "course_code": "028720",
+        "representative_syllabus_id": "162275",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "基礎分析化学",
+        "subject_name": "基礎分析化学",
+        "course_code": "104429",
+        "representative_syllabus_id": "164781",
+        "year_range": "２年次",
+        "semester": "春"
+      }
+    ],
+    "anchor_code": "062290"
+  },
+  {
+    "question_id": "kansai_cat4_q24",
+    "excluded_unoffered_expected": [],
+    "excluded_unoffered_forbidden": [],
+    "metadata_calibration_reason": null,
+    "expected_resolved": [
+      {
+        "raw_title": "基礎分離工学",
+        "subject_name": "基礎分離工学",
+        "course_code": "029300",
+        "representative_syllabus_id": "162261",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "ユニットオペレーションⅡ",
+        "subject_name": "ユニットオペレーション２",
+        "course_code": "055070",
+        "representative_syllabus_id": "162244",
+        "year_range": "２年次",
+        "semester": "秋"
+      },
+      {
+        "raw_title": "応用界面工学",
+        "subject_name": "応用界面工学",
+        "course_code": "059910",
+        "representative_syllabus_id": "162938",
+        "year_range": "３年次",
+        "semester": "秋"
+      }
+    ],
+    "forbidden_resolved": [
+      {
+        "raw_title": "化学技術の安全と倫理",
+        "subject_name": "化学技術の安全と倫理",
+        "course_code": "047080",
+        "representative_syllabus_id": "162259",
+        "year_range": "３年次",
+        "semester": "春"
+      },
+      {
+        "raw_title": "線形代数Ⅱ",
+        "subject_name": "線形代数２",
+        "course_code": "028350",
+        "representative_syllabus_id": "160978",
+        "year_range": "１年次",
+        "semester": "秋"
+      }
+    ],
+    "anchor_code": "029440"
+  }
+]

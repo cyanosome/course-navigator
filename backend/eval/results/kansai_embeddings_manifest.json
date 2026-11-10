@@ -1,0 +1,14 @@
+{
+  "model": "gemini-embedding-001",
+  "dimensions": 768,
+  "count": 1029,
+  "similar_to_edges": 5145,
+  "hnsw_params": {
+    "m": 16,
+    "ef_construction": 64
+  },
+  "pg_neo4j_vector_mismatches": 0,
+  "corpus_vectors_sha256": "186e6624efbc36d99579524aee48c5e73bce5bfb3613a9a89a1f0420833c17b8",
+  "raw_norm_min": 0.5817968511222782,
+  "raw_norm_max": 0.6015086046059676
+}
