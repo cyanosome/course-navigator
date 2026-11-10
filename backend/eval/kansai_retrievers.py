@@ -268,7 +268,7 @@ async def retrieve_c3(
             OPTIONAL MATCH p1 = (target)-[:REQUIRES_PREREQUISITE*1..3]->(d1:Course)
             WITH target, collect(DISTINCT {c: d1, hop: length(p1), kind: 'direct'}) AS direct_hits
             OPTIONAL MATCH (target)-[:BELONGS_TO_GROUP]->(tg:CourseGroup)<-[p2:PREREQUISITE_FOR*1..3]-(pg:CourseGroup)<-[:BELONGS_TO_GROUP]-(d2:Course)
-            WITH direct_hits, collect(DISTINCT {c: d2, hop: length(p2), kind: 'group'}) AS group_hits
+            WITH direct_hits, collect(DISTINCT {c: d2, hop: size(p2), kind: 'group'}) AS group_hits
             UNWIND (direct_hits + group_hits) AS hit
             WITH hit.c AS c, min(hit.hop) AS min_hop, collect(DISTINCT hit.kind) AS kinds
             WHERE c IS NOT NULL AND NOT c.course_code IN $taken_codes
@@ -418,7 +418,7 @@ async def retrieve_c5(
             OPTIONAL MATCH p1 = (target)-[:REQUIRES_PREREQUISITE*1..3]->(d1:Course)
             WITH target, collect(DISTINCT {c: d1, hop: length(p1), kind: 'direct'}) AS direct_hits
             OPTIONAL MATCH (target)-[:BELONGS_TO_GROUP]->(tg:CourseGroup)<-[p2:PREREQUISITE_FOR*1..3]-(pg:CourseGroup)<-[:BELONGS_TO_GROUP]-(d2:Course)
-            WITH direct_hits, collect(DISTINCT {c: d2, hop: length(p2), kind: 'group'}) AS group_hits
+            WITH direct_hits, collect(DISTINCT {c: d2, hop: size(p2), kind: 'group'}) AS group_hits
             UNWIND (direct_hits + group_hits) AS hit
             WITH hit.c AS c, min(hit.hop) AS min_hop, collect(DISTINCT hit.kind) AS kinds
             WHERE c IS NOT NULL AND NOT c.course_code IN $taken_codes
