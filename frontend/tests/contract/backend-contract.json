@@ -72,7 +72,6 @@
   "course_search": {
     "max_query_words": 5,
     "max_query_chars": 100,
-    "limit_default": 20,
     "limit_max": 100
   },
   "checkpoint": {

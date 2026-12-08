@@ -8,6 +8,9 @@ JSON を作り直し、frontend の写しも直す:
 
 同意書の番号の形は、正規表現の方言（Pydantic の Rust の regex と JavaScript の RegExp）が違うので、
 文字列を比べず、同じ見本を両方に当てた結果で照らす。見本の結果は backend の ConsentIn に通して決める。
+
+frontend のディレクトリが無い環境（compose の backend コンテナは ./backend だけを /backend_app に載せる）では
+JSON と照らせないので skip する。ただし CI（環境変数 CI=true）では skip せずに落とす。
 """
 
 import json
@@ -15,6 +18,7 @@ import os
 from pathlib import Path
 from typing import Any, Final
 
+import pytest
 from fastapi import FastAPI
 from pydantic import BaseModel, ValidationError
 
@@ -31,7 +35,11 @@ from course_core.schemas.research import ConsentIn
 
 # テストファイル（backend/tests）から見た ../../frontend/tests/contract/backend-contract.json
 CONTRACT_JSON: Final = Path(__file__).resolve().parents[2] / "frontend" / "tests" / "contract" / "backend-contract.json"
+FRONTEND_DIR: Final = CONTRACT_JSON.parents[2]
 UPDATE_ENV: Final = "UPDATE_API_CONTRACT"
+# GitHub Actions は CI=true を立てる。CI では frontend が無ければ skip せずに落とす
+CI_ENV: Final = "CI"
+_CI_TRUE: Final = "true"
 _UPDATE_COMMAND: Final = f"{UPDATE_ENV}=1 uv run pytest tests/test_api_contract_snapshot.py"
 _ABOUT: Final = (
     "backend/tests/test_api_contract_snapshot.py が backend の定数から書き出す。手で直さない。"
@@ -75,7 +83,7 @@ def _form_serial_accepted(value: str) -> bool:
 
 
 def _courses_limit() -> dict[str, Any]:
-    """D4 GET /courses の limit（1回の件数）の既定と上限。OpenAPI に出る値を読む。"""
+    """D4 GET /courses の limit（1回の件数）の制約。OpenAPI に出る値を読む。"""
     app = FastAPI()
     app.include_router(catalog.router)
     parameters = app.openapi()["paths"]["/courses"]["get"]["parameters"]
@@ -84,7 +92,6 @@ def _courses_limit() -> dict[str, Any]:
 
 def build_contract() -> dict[str, Any]:
     """frontend が写している backend の定数（JSON に書き出す形）。"""
-    limit = _courses_limit()
     return {
         "_about": _ABOUT,
         # api/contract.py の CONTRACT_VERSION ↔ frontend の apiTypes.ts の CONTRACT_VERSION
@@ -115,12 +122,12 @@ def build_contract() -> dict[str, Any]:
             # routers/assist.py の ASSIST_TIMEOUT_SECONDS。frontend の state.ts の ASK_TIMEOUT_MS より短い約束
             "timeout_seconds": assist.ASSIST_TIMEOUT_SECONDS,
         },
-        # catalog/search.py の MAX_QUERY_* と routers/catalog.py の limit ↔ keyword.ts の MAX_WORDS・MAX_QUERY_CHARS・PAGE_SIZE
+        # catalog/search.py の MAX_QUERY_* と routers/catalog.py の limit の上限 ↔ keyword.ts の MAX_WORDS・MAX_QUERY_CHARS・
+        # PAGE_SIZE（上限以下か。画面は limit を毎回送るので、limit の既定は照らさない）
         "course_search": {
             "max_query_words": search.MAX_QUERY_WORDS,
             "max_query_chars": search.MAX_QUERY_CHARS,
-            "limit_default": limit["default"],
-            "limit_max": limit["maximum"],
+            "limit_max": _courses_limit()["maximum"],
         },
         # diagnose/primitives.py の slot_avoid の曜日・時限 ↔ status.ts の CHECK_DAYS・CHECK_PERIODS
         "checkpoint": {
@@ -185,6 +192,14 @@ def test_form_serial_samples_have_both_outcomes():
 def test_backend_contract_json_matches_backend_constants():
     """frontend が読む JSON が、backend の今の定数と同じ。ずれたら、どの項目かと作り直し方を出す。"""
     backend = build_contract()
+    if not FRONTEND_DIR.is_dir():
+        reason = (
+            f"frontend のディレクトリがありません: {FRONTEND_DIR}。"
+            "backend だけを載せたコンテナの中など、frontend が無い環境では照らせない。"
+        )
+        if os.environ.get(CI_ENV) == _CI_TRUE:
+            raise AssertionError(f"{reason}CI（{CI_ENV}={_CI_TRUE}）ではリポ全体を checkout して照らすので落とします。")
+        pytest.skip(reason)
     if os.environ.get(UPDATE_ENV) == "1":
         _write_contract(backend)
         return

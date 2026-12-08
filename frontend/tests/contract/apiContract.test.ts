@@ -27,7 +27,7 @@ interface BackendContract {
   plan_context: { summary_max_chars: number; terms_max: number; ids_per_term_max: number; year_max: number }
   history: { completed_max: number; registered_terms_max: number; registered_ids_per_term_max: number }
   assist: { question_max_chars: number; timeout_seconds: number }
-  course_search: { max_query_words: number; max_query_chars: number; limit_default: number; limit_max: number }
+  course_search: { max_query_words: number; max_query_chars: number; limit_max: number }
   checkpoint: { days: string[]; periods: number[] }
   client_event_types: string[]
 }
@@ -71,10 +71,9 @@ test('質問の字数の上限（QUESTION_MAX_CHARS）が backend の AssistIn.q
   assert.equal(QUESTION_MAX_CHARS, backend.assist.question_max_chars)
 })
 
-test('キーワード検索の上限と1回の件数（keyword.ts）が backend の D4 と同じ', () => {
+test('キーワード検索の上限（keyword.ts）が backend の D4 と同じで、1回の件数は D4 の limit の上限以下', () => {
   assert.equal(MAX_WORDS, backend.course_search.max_query_words)
   assert.equal(MAX_QUERY_CHARS, backend.course_search.max_query_chars)
-  assert.equal(PAGE_SIZE, backend.course_search.limit_default)
   assert.ok(PAGE_SIZE <= backend.course_search.limit_max, `PAGE_SIZE ${PAGE_SIZE} が D4 の limit の上限 ${backend.course_search.limit_max} を超える`)
 })
 
