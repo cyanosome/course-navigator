@@ -1,0 +1,1418 @@
+{
+  "deterministic": {
+    "total_questions": 100,
+    "category_counts": {
+      "cat1_semantic": 25,
+      "cat2_metadata": 25,
+      "cat3_prereq": 25,
+      "cat4_substitution": 25
+    },
+    "all_25x4_valid": true,
+    "issue_count": 0,
+    "issues": [],
+    "per_question": {
+      "cat1_01": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 5,
+        "grade2_count": 2
+      },
+      "cat1_02": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 1
+      },
+      "cat1_03": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 2
+      },
+      "cat1_04": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 2
+      },
+      "cat1_05": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 2
+      },
+      "cat1_06": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 2
+      },
+      "cat1_07": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 1
+      },
+      "cat1_08": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 6,
+        "grade2_count": 3
+      },
+      "cat1_09": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 3
+      },
+      "cat1_10": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 5,
+        "grade2_count": 2
+      },
+      "cat1_11": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 5,
+        "grade2_count": 3
+      },
+      "cat1_12": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat1_13": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 2
+      },
+      "cat1_14": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 5,
+        "grade2_count": 2
+      },
+      "cat1_15": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 5,
+        "grade2_count": 3
+      },
+      "cat1_16": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 2
+      },
+      "cat1_17": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 5,
+        "grade2_count": 3
+      },
+      "cat1_18": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 2
+      },
+      "cat1_19": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 5,
+        "grade2_count": 3
+      },
+      "cat1_20": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 2
+      },
+      "cat1_21": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 2
+      },
+      "cat1_22": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 3
+      },
+      "cat1_23": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 1
+      },
+      "cat1_24": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 3
+      },
+      "cat1_25": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 1
+      },
+      "cat2_01": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 17,
+        "grade2_count": 2
+      },
+      "cat2_02": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 19,
+        "grade2_count": 2
+      },
+      "cat2_03": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 12,
+        "grade2_count": 5
+      },
+      "cat2_04": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 20,
+        "grade2_count": 3
+      },
+      "cat2_05": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 8,
+        "grade2_count": 1
+      },
+      "cat2_06": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 9,
+        "grade2_count": 2
+      },
+      "cat2_07": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 7,
+        "grade2_count": 1
+      },
+      "cat2_08": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 10,
+        "grade2_count": 3
+      },
+      "cat2_09": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 2
+      },
+      "cat2_10": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 14,
+        "grade2_count": 5
+      },
+      "cat2_11": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 10,
+        "grade2_count": 2
+      },
+      "cat2_12": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 21,
+        "grade2_count": 1
+      },
+      "cat2_13": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 9,
+        "grade2_count": 2
+      },
+      "cat2_14": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 16,
+        "grade2_count": 8
+      },
+      "cat2_15": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 20,
+        "grade2_count": 8
+      },
+      "cat2_16": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 19,
+        "grade2_count": 9
+      },
+      "cat2_17": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 15,
+        "grade2_count": 1
+      },
+      "cat2_18": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 14,
+        "grade2_count": 2
+      },
+      "cat2_19": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 23,
+        "grade2_count": 1
+      },
+      "cat2_20": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 20,
+        "grade2_count": 1
+      },
+      "cat2_21": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 9,
+        "grade2_count": 1
+      },
+      "cat2_22": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 8,
+        "grade2_count": 3
+      },
+      "cat2_23": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 9,
+        "grade2_count": 4
+      },
+      "cat2_24": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 16,
+        "grade2_count": 9
+      },
+      "cat2_25": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 7,
+        "grade2_count": 1
+      },
+      "cat3_01": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 1
+      },
+      "cat3_02": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 1
+      },
+      "cat3_03": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 1
+      },
+      "cat3_04": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat3_05": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 1
+      },
+      "cat3_06": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 4
+      },
+      "cat3_07": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 8,
+        "grade2_count": 8
+      },
+      "cat3_08": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 7,
+        "grade2_count": 3
+      },
+      "cat3_09": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 13,
+        "grade2_count": 9
+      },
+      "cat3_10": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 10,
+        "grade2_count": 6
+      },
+      "cat3_11": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 27,
+        "grade2_count": 14
+      },
+      "cat3_12": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 24,
+        "grade2_count": 11
+      },
+      "cat3_13": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 12,
+        "grade2_count": 5
+      },
+      "cat3_14": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat3_15": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 60,
+        "grade2_count": 25
+      },
+      "cat3_16": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 63,
+        "grade2_count": 3
+      },
+      "cat3_17": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 4
+      },
+      "cat3_18": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat3_19": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 1
+      },
+      "cat3_20": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 4
+      },
+      "cat3_21": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 4
+      },
+      "cat3_22": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 3
+      },
+      "cat3_23": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 13,
+        "grade2_count": 9
+      },
+      "cat3_24": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 10,
+        "grade2_count": 6
+      },
+      "cat3_25": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 27,
+        "grade2_count": 14
+      },
+      "cat4_01": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_02": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_03": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_04": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_05": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_06": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_07": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_08": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_09": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_10": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_11": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_12": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_13": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_14": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      },
+      "cat4_15": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 6,
+        "grade2_count": 6
+      },
+      "cat4_16": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 2
+      },
+      "cat4_17": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 2
+      },
+      "cat4_18": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 3
+      },
+      "cat4_19": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 4,
+        "grade2_count": 4
+      },
+      "cat4_20": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 3
+      },
+      "cat4_21": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 3
+      },
+      "cat4_22": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 3,
+        "grade2_count": 3
+      },
+      "cat4_23": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 2
+      },
+      "cat4_24": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 2,
+        "grade2_count": 2
+      },
+      "cat4_25": {
+        "status": "PASS",
+        "issues": [],
+        "relevant_count": 1,
+        "grade2_count": 1
+      }
+    }
+  },
+  "llm_qualitative_audit": {
+    "cat1_01": {
+      "question_id": "cat1_01",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "学生の関心やキャリア目標が自然に表現されており、GT科目（触媒化学工学・応用反応工学等）との整合性も極めて高いです。"
+    },
+    "cat1_02": {
+      "question_id": "cat1_02",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "エネルギー分野の議論・ディスカッションを求める意図が明確で、科目名リークなしに適切に誘導できています。"
+    },
+    "cat1_03": {
+      "question_id": "cat1_03",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "プラント設計や分離工学を学びたいという自然な質問文であり、環境熱工学やユニットオペレーション演習2と適合しています。"
+    },
+    "cat1_04": {
+      "question_id": "cat1_04",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "低年次向け導入科目を求めるニーズが明快で、入門エネルギー環境学や生物と環境などのGTとよく一致しています。"
+    },
+    "cat1_05": {
+      "question_id": "cat1_05",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "熱力学や化学平衡に関する学術的トピックが適切に言語化されており、物理化学2や熱・統計力学と完全に整合しています。"
+    },
+    "cat1_06": {
+      "question_id": "cat1_06",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "粉体工学や界面工学の学問領域が自然な語彙で説明されており、ID・科目名のリークもありません。"
+    },
+    "cat1_07": {
+      "question_id": "cat1_07",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "分析機器の原理・解析を学びたいという学生の意図が自然に記述され、機器分析化学へ適切に結びついています。"
+    },
+    "cat1_08": {
+      "question_id": "cat1_08",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "1年次の数理・物理基礎を求める導入質問として完成度が高く、GT候補科目とも合致しています。"
+    },
+    "cat1_09": {
+      "question_id": "cat1_09",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "候補群に該当科目がないことを判定させるネガティブテストとして適切に設計されています。"
+    },
+    "cat1_10": {
+      "question_id": "cat1_10",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "空間設計や図面表現に関する興味が自然に書かれており、建築学入門や図学のGT基準と整合しています。"
+    },
+    "cat1_11": {
+      "question_id": "cat1_11",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "まちづくりや都市計画に関する自然な質問であり、GTの都市系・建築系科目群とも良く整合しています。"
+    },
+    "cat1_12": {
+      "question_id": "cat1_12",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "流動・伝熱から設備設計への応用という工学的な要求が明瞭で、GT（化学プラント設計）と完全に一致しています。"
+    },
+    "cat1_13": {
+      "question_id": "cat1_13",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 4,
+      "leakage_free": true,
+      "comment": "安全管理・倫理・特許等の知的財産に関する質問として自然です。GT内の倫理学・法規系科目が中核を満たしています。"
+    },
+    "cat1_14": {
+      "question_id": "cat1_14",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "英語での学術発信やプレゼンテーションを求める質問文と、GTの英語表現・プレゼン科目群が的確に合致します。"
+    },
+    "cat1_15": {
+      "question_id": "cat1_15",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "バイオ基礎からプロセス応用までを網羅する質問であり、バイオサイエンス入門や応用反応工学などGT科目が妥当です。"
+    },
+    "cat1_16": {
+      "question_id": "cat1_16",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "反応速度論・触媒・反応工学の要求に対して、触媒化学工学や応用反応工学などのGTが非常に的確です。"
+    },
+    "cat1_17": {
+      "question_id": "cat1_17",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 4,
+      "leakage_free": true,
+      "comment": "低学年向けエネルギー環境入門という文脈に合致しており、入門エネルギー環境学やエネルギーと環境が主たる正解として妥当です。"
+    },
+    "cat1_18": {
+      "question_id": "cat1_18",
+      "verdict": "WARN",
+      "naturalness_score": 5,
+      "gt_alignment_score": 3,
+      "leakage_free": true,
+      "comment": "質問文で『3年生の専門科目』と指定されていますが、GTプレビューに数学解析1（2年次）や化学実験（1年次）が含まれています。評価基準で除外されているか確認が必要です。"
+    },
+    "cat1_19": {
+      "question_id": "cat1_19",
+      "verdict": "WARN",
+      "naturalness_score": 5,
+      "gt_alignment_score": 3,
+      "leakage_free": true,
+      "comment": "低学年（1〜2年生）向けという制約に対して、GTプレビューに3年次配当の大気・水環境化学工学が含まれています。"
+    },
+    "cat1_20": {
+      "question_id": "cat1_20",
+      "verdict": "WARN",
+      "naturalness_score": 5,
+      "gt_alignment_score": 3,
+      "leakage_free": true,
+      "comment": "『3年生で履修できる科目』と限定されていますが、GTプレビューに2年次配当の熱・統計力学が含まれています。"
+    },
+    "cat1_21": {
+      "question_id": "cat1_21",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "界面現象や材料化学に関する学習意向が自然に表現されており、GTの応用界面工学・機能性材料学と整合しています。"
+    },
+    "cat1_22": {
+      "question_id": "cat1_22",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "該当科目なし（negative sample）を正しく判定させる設計であり、質問文も受講生目線で自然です。"
+    },
+    "cat1_23": {
+      "question_id": "cat1_23",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "数理モデルや反応プロセス設計という専門的関心から『応用反応工学』を特定する構成が優れています。"
+    },
+    "cat1_24": {
+      "question_id": "cat1_24",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "建築構造・耐震設計に関する科目が存在しないことを判定する適切なnegative queryです。"
+    },
+    "cat1_25": {
+      "question_id": "cat1_25",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "建築デザインの基礎から図面表現・図学に至る関連科目が的確にマッピングされています。"
+    },
+    "cat2_01": {
+      "question_id": "cat2_01",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "2年次・秋学期・水曜2限の条件指定が過不足なく、GTのスロット科目が正確に揃っています。"
+    },
+    "cat2_02": {
+      "question_id": "cat2_02",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "2年次・春学期・水曜2限のメタデータ制約とGTの対象科目が正確に合致しています。"
+    },
+    "cat2_03": {
+      "question_id": "cat2_03",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "1年次・秋学期・木曜4限の空きコマ検索として自然で、GTとも整合しています。"
+    },
+    "cat2_04": {
+      "question_id": "cat2_04",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "3年次・秋学期・金曜4限の開講科目抽出として質問・制約・GTの対応が取れています。"
+    },
+    "cat2_05": {
+      "question_id": "cat2_05",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "4年次秋学期の残単位取得という現実的な文脈で水曜4限の科目が的確に指定されています。"
+    },
+    "cat2_06": {
+      "question_id": "cat2_06",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "年次・学期・曜限のメタデータ条件が明瞭で、GTの教職・教養科目と完全に一致しています。"
+    },
+    "cat2_07": {
+      "question_id": "cat2_07",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "春学期月曜1限の履修可能科目に関する自然な質問であり、GTの開講枠と合致しています。"
+    },
+    "cat2_08": {
+      "question_id": "cat2_08",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "指定曜限（秋火1）と興味のある分野（教職・心理・文化）がGTと整合しています。"
+    },
+    "cat2_09": {
+      "question_id": "cat2_09",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋火6限というピンポイントな教職科目の検索クエリとして自然であり、GTとも過不足なく一致しています。"
+    },
+    "cat2_10": {
+      "question_id": "cat2_10",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋月3のスポーツ実習・教養科目の希望条件とGTの対象科目が正確に対応しています。"
+    },
+    "cat2_11": {
+      "question_id": "cat2_11",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "1年次秋水5の教養科目検索として適切で、GTの抽出範囲とも一致しています。"
+    },
+    "cat2_12": {
+      "question_id": "cat2_12",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "2年次春月2の履修可能科目について自然に尋ねられており、GTと整合しています。"
+    },
+    "cat2_13": {
+      "question_id": "cat2_13",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋木4の開講科目（スポーツ科学論、美術、スキル系）とGTが的確に対応しています。"
+    },
+    "cat2_14": {
+      "question_id": "cat2_14",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋木3のスポーツ実技科目を問うクエリとして自然であり、実習種目のGTと合致しています。"
+    },
+    "cat2_15": {
+      "question_id": "cat2_15",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋金2のスポーツ実習および一般教養科目に関する質問で、GTとの整合性に問題ありません。"
+    },
+    "cat2_16": {
+      "question_id": "cat2_16",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "1年次春学期火曜1限のスポーツ実習種目の照会として自然であり、GTとも完全に合致しています。"
+    },
+    "cat2_17": {
+      "question_id": "cat2_17",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "2年次春学期水曜3限の人文・文化系教養科目の条件とGT科目が正確に整合しています。"
+    },
+    "cat2_18": {
+      "question_id": "cat2_18",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "学年・学期・曜限および指定分野の条件が自然で、GTの開講科目と完全に合致しています。"
+    },
+    "cat2_19": {
+      "question_id": "cat2_19",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "3年次秋学期火曜2限の歴史・言語系教養科目の検索クエリとして適切です。"
+    },
+    "cat2_20": {
+      "question_id": "cat2_20",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "4年生の卒業単位充足のための月曜2限教養科目という文脈が自然で、GTとも整合しています。"
+    },
+    "cat2_21": {
+      "question_id": "cat2_21",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋学期木曜3限の社会・技術・国際系科目の条件設定が明確で、GTと正しく一致しています。"
+    },
+    "cat2_22": {
+      "question_id": "cat2_22",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "金曜5限の空きコマ履修に関する質問として自然であり、GTの歴史・文学・教育系科目と一致しています。"
+    },
+    "cat2_23": {
+      "question_id": "cat2_23",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "1年次秋学期金曜1限のスポーツ実習および入門系科目が的確に網羅されています。"
+    },
+    "cat2_24": {
+      "question_id": "cat2_24",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "1年次春学期金曜2限の実技系種目や教養科目の希望に対してGTが適切に対応しています。"
+    },
+    "cat2_25": {
+      "question_id": "cat2_25",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "4年次春学期水曜4限の人文・政治・文化系科目への関心が自然に表現されており、GTと完全に一致しています。"
+    },
+    "cat3_01": {
+      "question_id": "cat3_01",
+      "verdict": "WARN",
+      "naturalness_score": 5,
+      "gt_alignment_score": 4,
+      "leakage_free": true,
+      "comment": "質問文は極めて自然ですが、事前修得科目を聞く質問に対してGT previewに対象科目自身（特別研究２）が含まれています。正解判定時の集合定義を確認してください。"
+    },
+    "cat3_02": {
+      "question_id": "cat3_02",
+      "verdict": "WARN",
+      "naturalness_score": 5,
+      "gt_alignment_score": 4,
+      "leakage_free": true,
+      "comment": "質問文は自然ですが、前提科目を聞く設問に対してGT previewに対象科目（特別研究１）が含まれています。"
+    },
+    "cat3_03": {
+      "question_id": "cat3_03",
+      "verdict": "WARN",
+      "naturalness_score": 5,
+      "gt_alignment_score": 4,
+      "leakage_free": true,
+      "comment": "履修前提の実験科目を問う質問ですが、GT previewに対象科目（特別研究１）が含まれているため照合仕様の確認が推奨されます。"
+    },
+    "cat3_04": {
+      "question_id": "cat3_04",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "既修得科目から後続科目を探索する質問として自然で、GTおよび制約も整合しています。"
+    },
+    "cat3_05": {
+      "question_id": "cat3_05",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "前提科目を問う設問として自然であり、GTの科目リストも妥当です。"
+    },
+    "cat3_06": {
+      "question_id": "cat3_06",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "質問文・GTともに整合しており、共通基礎科目の要件が適切に設定されています。"
+    },
+    "cat3_07": {
+      "question_id": "cat3_07",
+      "verdict": "NEEDS_REVIEW",
+      "naturalness_score": 4,
+      "gt_alignment_score": 2,
+      "leakage_free": true,
+      "comment": "質問文では「化学工学量論やプロセス量論を履修し終わりました」とありますが、constraintsのcompleted_codesが線形代数1・2（028340, 028350）に設定されており不一致が生じています。"
+    },
+    "cat3_08": {
+      "question_id": "cat3_08",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "専門科目の事前履修要件を問う質問として自然で、GT科目群も適切です。"
+    },
+    "cat3_09": {
+      "question_id": "cat3_09",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "物理化学履修前の基礎・数理・工学前提科目の質問として自然でGTも整合しています。"
+    },
+    "cat3_10": {
+      "question_id": "cat3_10",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "応用化学工学科目の前提要件に関する質問として自然で、GT内容も妥当です。"
+    },
+    "cat3_11": {
+      "question_id": "cat3_11",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "自然な履修相談文であり、3年次応用化学工学系科目の前提条件GTと適切に整合しています。"
+    },
+    "cat3_12": {
+      "question_id": "cat3_12",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "材料・エネルギー系専門科目の前提科目に関する自然な質問であり、GTの対応関係も良好です。"
+    },
+    "cat3_13": {
+      "question_id": "cat3_13",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "有機・触媒系科目の前提要件に関する質問で、下級年次の実験・基礎科目がGTとして網羅されています。"
+    },
+    "cat3_14": {
+      "question_id": "cat3_14",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "安全・倫理科目の履修前提（新入生ゼミナール）を問う自然な質問であり、GTも単一科目で整合しています。"
+    },
+    "cat3_15": {
+      "question_id": "cat3_15",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "卒業研究（特別研究1）の着手要件・前提科目に関する質問で、専門科目群の積み上げ要件と合致しています。"
+    },
+    "cat3_16": {
+      "question_id": "cat3_16",
+      "verdict": "WARN",
+      "naturalness_score": 5,
+      "gt_alignment_score": 3,
+      "leakage_free": true,
+      "comment": "質問文は自然ですが、expected_criteriaで言及されている最重要の直接前提科目「特別研究1」がgt_courses_previewに含まれておらず、cat3_15のGTと同一内容になっている懸念があります。"
+    },
+    "cat3_17": {
+      "question_id": "cat3_17",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "情報処理演習の履修前提となる共通基礎科目について問われており、GTと整合しています。"
+    },
+    "cat3_18": {
+      "question_id": "cat3_18",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "外国書講読1の前提科目（基礎化学英語）に関する質問で、質問文にコード等のリークはなく適切です。"
+    },
+    "cat3_19": {
+      "question_id": "cat3_19",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "外国書講読2の履修系統（外国書講読1および基礎化学英語）を問う自然な質問であり、GTと合致しています。"
+    },
+    "cat3_20": {
+      "question_id": "cat3_20",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "無機・基礎化学系科目の1年次前提科目に関する質問であり、共通基礎科目のGTと整合しています。"
+    },
+    "cat3_21": {
+      "question_id": "cat3_21",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "化学工学基礎の前提となる全学共通科目について明確に尋ねており、GTも過不足なく整合しています。"
+    },
+    "cat3_22": {
+      "question_id": "cat3_22",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "既修科目を前提とした発展科目の後続探索クエリとして自然で、GTとも整合しています。"
+    },
+    "cat3_23": {
+      "question_id": "cat3_23",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "物理化学系科目の事前履修要件に関する質問で、自然な日本語かつGTも正確です。"
+    },
+    "cat3_24": {
+      "question_id": "cat3_24",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "ユニットオペレーションや反応工学に必要な前提基礎科目の問い合わせとして適切です。"
+    },
+    "cat3_25": {
+      "question_id": "cat3_25",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "3年次応用科目の前提となる2年次までの基礎科目群を正確に特定できており問題ありません。"
+    },
+    "cat4_01": {
+      "question_id": "cat4_01",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋・土3限重複時の代替として春・土2限の同名クラスを特定する自然な代替履修相談です。"
+    },
+    "cat4_02": {
+      "question_id": "cat4_02",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "春・木4限が埋まっている学生に対する秋・水3限クラスの提案がGTと完全一致しています。"
+    },
+    "cat4_03": {
+      "question_id": "cat4_03",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "春・水2限以外の別学期・集中講義の別開講クラスが適切にGTに含まれており妥当です。"
+    },
+    "cat4_04": {
+      "question_id": "cat4_04",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "春・月5限重複に対して同日別限（月6限）のクラスを求める質問であり、GTとも合致します。"
+    },
+    "cat4_05": {
+      "question_id": "cat4_05",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "夏期集中講義の受講困難に伴う通常学期クラス（土5限隔週）への代替要求が正確に反映されています。"
+    },
+    "cat4_06": {
+      "question_id": "cat4_06",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "春学期火曜4限の重複に対する別クラス（春木4）の探索要求が明確で、GTと完全に整合しています。"
+    },
+    "cat4_07": {
+      "question_id": "cat4_07",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋水4-5限の実験科目重複に対して別学期・別時限のクラスを求める質問文と正解プレビューが適切に合致しています。"
+    },
+    "cat4_08": {
+      "question_id": "cat4_08",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "火曜2限以外の春学期開講クラス群が網羅的にGTへ反映されており、質問文も自然です。"
+    },
+    "cat4_09": {
+      "question_id": "cat4_09",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "春火4不可の制約から、別時限や秋学期のクラスを求める自然な文面であり、GTとの整合性も良好です。"
+    },
+    "cat4_10": {
+      "question_id": "cat4_10",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "春火2不可に対して秋金2の単一開講クラスへの誘導・抽出が正しく設定されています。"
+    },
+    "cat4_11": {
+      "question_id": "cat4_11",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "春月1不可の条件に対し、並行開講される別クラス（春金1、秋金1、春月2）がGTに正しく収録されています。"
+    },
+    "cat4_12": {
+      "question_id": "cat4_12",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "ゼミ重複による春火2の代替クラス要求に対し、春・秋の他曜限クラスが的確にGTとして定義されています。"
+    },
+    "cat4_13": {
+      "question_id": "cat4_13",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "秋火4不可から秋木4クラスへの代替案内が過不足なく設計されています。"
+    },
+    "cat4_14": {
+      "question_id": "cat4_14",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "履修済み科目を除外した同一科目群内の未履修科目探索問題として、要件とGTが合致しています。"
+    },
+    "cat4_15": {
+      "question_id": "cat4_15",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "修得済み6科目を除外した上で同分野の未履修科目を提示させる意図が明確で、GT整合性も高いです。"
+    },
+    "cat4_16": {
+      "question_id": "cat4_16",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "履修済み科目の除外と同一系統の科目推薦条件が明確であり、GTとも完全に整合しています。"
+    },
+    "cat4_17": {
+      "question_id": "cat4_17",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "触媒・有機系科目における既修得除外と推奨科目指定が適切です。"
+    },
+    "cat4_18": {
+      "question_id": "cat4_18",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "実践系科目群からの既修得科目除外と代替推奨候補が正確に定義されています。"
+    },
+    "cat4_19": {
+      "question_id": "cat4_19",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "プロセス工学・数理系の4科目を正しく除外した上で、適切な後続・同群科目がGTに設定されています。"
+    },
+    "cat4_20": {
+      "question_id": "cat4_20",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "物理化学系列の段階的履修における既修得科目の除外と未修得候補の抽出が整合しています。"
+    },
+    "cat4_21": {
+      "question_id": "cat4_21",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "分析・有機化学系群の既修得除外および代替候補のGT設定が自然かつ正確です。"
+    },
+    "cat4_22": {
+      "question_id": "cat4_22",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "基礎数理・実験科目の絞り込み条件とGTの科目が正しく一致しています。"
+    },
+    "cat4_23": {
+      "question_id": "cat4_23",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "無機化学履修後の基礎化学関連科目の推薦として妥当で、リークもありません。"
+    },
+    "cat4_24": {
+      "question_id": "cat4_24",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "教養科目プラットフォーム内の同一系列科目選択として自然であり、GTと完全整合しています。"
+    },
+    "cat4_25": {
+      "question_id": "cat4_25",
+      "verdict": "PASS",
+      "naturalness_score": 5,
+      "gt_alignment_score": 5,
+      "leakage_free": true,
+      "comment": "法規・社会連携科目群における代替科目（技術者ビジネス法）が明確に特定できています。"
+    }
+  }
+}
