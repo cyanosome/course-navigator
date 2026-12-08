@@ -1,0 +1,94 @@
+{
+  "pg_courses": 1029,
+  "pg_embeddings": 1029,
+  "neo4j_courses": 1029,
+  "jaccard": 1.0,
+  "pg_ids_sha256": "b2429101918bdc59dea61dc317cb36384e983e4ad7f3afaa6a04f26d932180ea",
+  "neo_ids_sha256": "b2429101918bdc59dea61dc317cb36384e983e4ad7f3afaa6a04f26d932180ea",
+  "pg_text_vecs_sha256": "ce83830b38ba4d40ae55eda8e36dd63f439f527a2a4861348018e68a3b843788",
+  "neo_vecs_sha256": "052acf7a5d9ff8dc187e7e2461343f229c805aa26e1d3a65d7cbe027a5aea215",
+  "pg_vs_neo_maxdiff_gt_1e6": 0,
+  "graph_counts": {
+    "Course": 1029,
+    "CourseGroup": 18,
+    "DiplomaPolicy": 3,
+    "BELONGS_TO_GROUP": 65,
+    "PREREQUISITE_FOR": 22,
+    "CLASSIFIED_AS": 136,
+    "REQUIRES_PREREQUISITE_EDGES": 108,
+    "SIMILAR_TO": 5145,
+    "REQUIRES_PREREQUISITE_RULES": 3
+  },
+  "neo4j_indexes": [
+    {
+      "name": "constraint_5fc25f45",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "constraint_65b410f6",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "constraint_8229d54a",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "constraint_bec70937",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "constraint_d5ef6df9",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "constraint_dc90ec7f",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "constraint_e5b7d4be",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "constraint_f2b982ac",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "course_embedding_index",
+      "type": "VECTOR",
+      "state": "ONLINE"
+    },
+    {
+      "name": "eval_kansai_fulltext",
+      "type": "FULLTEXT",
+      "state": "ONLINE"
+    },
+    {
+      "name": "index_343aff4e",
+      "type": "LOOKUP",
+      "state": "ONLINE"
+    },
+    {
+      "name": "index_50261fae",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "index_8d3cb9b4",
+      "type": "RANGE",
+      "state": "ONLINE"
+    },
+    {
+      "name": "index_f7700477",
+      "type": "LOOKUP",
+      "state": "ONLINE"
+    }
+  ]
+}
