@@ -1,0 +1,134 @@
+{
+  "_about": "backend/tests/test_api_contract_snapshot.py が backend の定数から書き出す。手で直さない。作り直すときは backend で UPDATE_API_CONTRACT=1 uv run pytest tests/test_api_contract_snapshot.py を走らせる。frontend/tests/contract/apiContract.test.ts が frontend の定数と照らす。",
+  "contract_version": "navi-v1",
+  "form_serial": {
+    "pattern": "^[0-9A-Za-z-]{1,16}$",
+    "samples": [
+      {
+        "value": "1",
+        "accepted": true
+      },
+      {
+        "value": "A-001",
+        "accepted": true
+      },
+      {
+        "value": "abcDEF-123",
+        "accepted": true
+      },
+      {
+        "value": "0123456789ABCDEF",
+        "accepted": true
+      },
+      {
+        "value": "0123456789ABCDEFG",
+        "accepted": false
+      },
+      {
+        "value": "",
+        "accepted": false
+      },
+      {
+        "value": "A_001",
+        "accepted": false
+      },
+      {
+        "value": "A 001",
+        "accepted": false
+      },
+      {
+        "value": "Ａ001",
+        "accepted": false
+      },
+      {
+        "value": "１２３",
+        "accepted": false
+      },
+      {
+        "value": "同意-1",
+        "accepted": false
+      },
+      {
+        "value": "A1\n",
+        "accepted": false
+      }
+    ]
+  },
+  "plan_context": {
+    "summary_max_chars": 1000,
+    "terms_max": 16,
+    "ids_per_term_max": 40,
+    "year_max": 8
+  },
+  "history": {
+    "completed_max": 200,
+    "registered_terms_max": 8,
+    "registered_ids_per_term_max": 40
+  },
+  "assist": {
+    "question_max_chars": 2000,
+    "timeout_seconds": 170.0
+  },
+  "course_search": {
+    "max_query_words": 5,
+    "max_query_chars": 100,
+    "limit_default": 20,
+    "limit_max": 100
+  },
+  "checkpoint": {
+    "days": [
+      "月",
+      "火",
+      "水",
+      "木",
+      "金",
+      "土"
+    ],
+    "periods": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "client_event_types": [
+    "ai_full_open",
+    "chat_send",
+    "checkpoint_add",
+    "checkpoint_remove",
+    "citation_click",
+    "client_error",
+    "diag_answer",
+    "diag_retake",
+    "diag_start",
+    "diag_submit",
+    "group_open",
+    "interest_select",
+    "original_open",
+    "page_hidden",
+    "page_visible",
+    "plan_course_add",
+    "plan_course_remove",
+    "plan_refine_decide",
+    "plan_refine_send",
+    "plan_shown",
+    "questionnaire_submit",
+    "recommend_shown",
+    "result_click",
+    "search_query",
+    "sequence_click",
+    "session_end",
+    "shortlist_add",
+    "shortlist_remove",
+    "status_open",
+    "syllabus_close",
+    "syllabus_open",
+    "task_start",
+    "task_submit",
+    "timetable_open",
+    "variant_applied"
+  ]
+}
