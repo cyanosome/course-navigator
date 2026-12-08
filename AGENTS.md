@@ -45,7 +45,3 @@ make SERVICE=neo4j shell      # neo4j
 ## 環境変数ファイルの取り扱い
 `.env` はリポジトリ全体で `.gitignore` 対象。`.env.sample` 以外の `.env`系ファイル
 （ルート/backend/frontend/db/proxy 各所）は絶対にコミットしないこと。
-
-## 5W1H運用
-作業開始時に `C:\Users\haseg\Projects\vault\10_projects\course-navigator\_project.md`
-と最新の session-log を読み、終了時に session-log を追記する（project-log スキル使用）。
