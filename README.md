@@ -164,6 +164,8 @@ make shell SERVICE=backend
 
 ### テスト実行 (Backend)
 ```bash
+cd backend
+
 # CI と同様の高速テスト（DB/LLM 不要の純関数・Golden 14問テスト）
 uv run pytest tests -q -m "not db and not llm"
 
