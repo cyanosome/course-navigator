@@ -45,6 +45,8 @@ CI の frontend のジョブは `npm ci`・`npm run lint`・`npm run build`・`n
 VITE_NAVI_DATA=fixture npm run dev
 ```
 
+Windows の PowerShell では `$env:VITE_NAVI_DATA='fixture'; npm run dev` と打つ（`NAVI_API_PROXY` も同じ書き方）。
+
 http://localhost:5173/navi を開く。学科・系統図・卒業要件・科目・検索・診断は、見本のデータから引く。
 
 「自分の言葉で探す」の質問は見本のデータの対象外で、本物の API（`POST /api/assist/ask`）へ送る。開発ビルドでは、URL に `?wait=short` を付けると、待ち時間を真似た偽の回答で動く（`src/navi/ask.ts`。ほかの値は `long`・`timeout`・`error`・`empty`・`504`）。
@@ -55,7 +57,7 @@ http://localhost:5173/navi を開く。学科・系統図・卒業要件・科�
 | --- | --- | --- |
 | `/navi/*` | コースナビの本体（さがす・科目・まとまり・時間割・診断・学科を変える など） | 入口は `src/components/navi/NaviApp.tsx`。画面の部品は `src/components/navi/`、データ・状態・API の呼び出しは `src/navi/` |
 | `/s/:token` | 調査のリンク。`/navi/s/:token` へ送る | `src/App.tsx` |
-| `/`、`/test2-1`〜`/test4-1` | 入口と、DB・エージェント・検索の疎通テストの画面 | `src/App.tsx`、`src/components/*Test.tsx` |
+| `/`、`/test2-1`・`/test2-2`・`/test2-3`・`/test3-1`・`/test3-2`・`/test4-1` | 入口と、DB・エージェント・検索の疎通テストの画面（旧パスの `/test1`・`/test2`・`/test3`・`/test4` は、順に `/test2-1`・`/test2-2`・`/test2-3`・`/test3-1` と同じ画面） | `src/App.tsx`、`src/components/*Test.tsx` |
 
 単体テストは `tests/navi/` に置く。画面の決まり（デザインと UX）は `docs/frontend/`（`DESIGN.md`・`ux-spec.md`・`requirements.md`）にある。
 
