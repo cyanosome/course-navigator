@@ -4,6 +4,11 @@ Neo4j Requirements & Course Prerequisite Loader
 Ingests GraduationRequirement, RequirementCategory nodes, [:CLASSIFIED_AS]
 classification relationships, and individual course-level [:REQUIRES_PREREQUISITE]
 edges into Neo4j GraphDB using pure deterministic Cypher batches.
+
+Note [EXPERIMENTAL - Exp C]:
+    実験 C（制度制約 LLM 自己推論）で必要な一般教養/外国語単位・卒研着手条件詳細・
+    `rules_notes`・`field_category` 等の追加登録処理は、実験的ファイルである
+    `experimental_requirements_loader.py` に分離記載しています。
 """
 
 import os

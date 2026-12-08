@@ -242,11 +242,17 @@ def test_build_kansai_mcp_agent_tools_and_schema():
     with_shared = mcp_agent.build_kansai_mcp_agent(toolset=shared, enable_mcp=True)
     fresh = mcp_agent.build_kansai_mcp_agent(enable_mcp=True)
     without_mcp = mcp_agent.build_kansai_mcp_agent(enable_mcp=False)
+    baseline_without_constraints = mcp_agent.build_kansai_mcp_agent(
+        enable_mcp=False, include_constraint_tools=False
+    )
 
     assert with_shared.tools[0] is shared
     assert with_shared.tools[1] is courses_tools.get_course_details
     assert fresh.tools[0] is not shared
-    assert without_mcp.tools == [courses_tools.get_course_details]
+    # [EXPERIMENTAL - Exp C] include_constraint_tools=True 時は制約推論ツール3種が併設される
+    assert len(without_mcp.tools) == 4
+    assert without_mcp.tools[0] is courses_tools.get_course_details
+    assert baseline_without_constraints.tools == [courses_tools.get_course_details]
     assert with_shared.output_schema is PlanAnswerPayload
     assert with_shared.instruction == mcp_agent.load_kansai_instruction()
 
@@ -262,11 +268,14 @@ def test_kansai_instruction_matches_the_kansai_schema():
         "read-cypher",
         "get_course_details(syllabus_ids=",
         "## 今のプラン",
-        "準備中",
+        # [EXPERIMENTAL - Exp C] 制度制約自己推論プロンプト拡張に伴う検証項目
+        "summarize_plan_status",
+        "get_graduation_requirements",
+        "REQUIRES_PREREQUISITE",
     ):
         assert needed in text
     # シードの形と、実験の DB に無い類似度の線は出さない
-    for absent in ("SIMILAR_TO", "GMS-", "REQUIRES_PREREQUISITE", "COVERS_TOPIC", "Topic"):
+    for absent in ("SIMILAR_TO", "GMS-", "COVERS_TOPIC", "Topic"):
         assert absent not in text
 
 

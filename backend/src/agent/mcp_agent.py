@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from google.adk.agents.llm_agent import LlmAgent
+from google.genai import types as genai_types
 from google.adk.tools.mcp_tool.mcp_toolset import (
     McpToolset,
     StdioConnectionParams,
@@ -18,7 +19,7 @@ from google.adk.tools.mcp_tool.mcp_toolset import (
 )
 from pydantic import BaseModel
 
-from agent import courses_tools
+from agent import constraint_tools, courses_tools  # [EXPERIMENTAL - Exp C] constraint_tools
 from agent.rdb_tools import get_course_details
 from agent.schemas import AnswerPayload, PlanAnswerPayload
 from course_core import config
@@ -113,6 +114,7 @@ def build_mcp_agent(
     extra_tools: list[Any] | None = None,
     toolset: McpToolset | None = None,
     output_schema: type[BaseModel] = AnswerPayload,
+    temperature: float | None = None,
 ) -> LlmAgent:
     """MCP 先行型エージェント (LlmAgent) を構築する。
 
@@ -123,12 +125,15 @@ def build_mcp_agent(
         extra_tools: MCP ツールに追加で持たせるツール。未指定時は追加しない。
         toolset: 使い回す Neo4j の McpToolset。未指定時は新しく作る（enable_mcp が偽なら使わない）。
         output_schema: 最終回答の形。未指定時は AnswerPayload。
+        temperature: LLM 生成温度。未指定時は config.AGENT_TEMPERATURE。
     """
     active_model = model or config.AGENT_MODEL
     active_instruction = instruction or _load_instruction()
     active_enable_mcp = (
         enable_mcp if enable_mcp is not None else config.AGENT_ENABLE_MCP
     )
+    # [EXPERIMENTAL - Exp A/C] 再現性検証のため config.AGENT_TEMPERATURE を明示適用する
+    active_temperature = config.AGENT_TEMPERATURE if temperature is None else temperature
 
     tools: list[Any] = []
     if active_enable_mcp:
@@ -145,6 +150,7 @@ def build_mcp_agent(
         instruction=active_instruction,
         tools=tools,
         output_schema=output_schema,
+        generate_content_config=genai_types.GenerateContentConfig(temperature=active_temperature),
     )
 
 
@@ -183,16 +189,27 @@ def load_kansai_instruction() -> str:
 def build_kansai_mcp_agent(
     instruction: str | None = None,
     toolset: McpToolset | None = None,
+    include_constraint_tools: bool = True,
     **agent_kwargs: Any,
 ) -> LlmAgent:
     """A1（POST /api/assist/ask）用の mcp_agent。関西の Neo4j（MCP）と courses を読む get_course_details を持つ。
 
-    instruction 未指定時は kansai_answer.md。最終回答は PlanAnswerPayload（今のプランが渡されたら
-    足す・外すの提案も入る）。toolset を渡せばそれを使い（lifespan で作った使い回しの1つ）、無ければ1問ごとに作る。
+    [EXPERIMENTAL - Exp C]: 制度制約自己推論実験のため、既定（include_constraint_tools=True）で
+    constraint_tools（get_graduation_requirements / lookup_course_classifications / summarize_plan_status）を併用する。
+    instruction 未指定時は kansai_answer.md。最終回答は PlanAnswerPayload。
     """
+    extra: list[Any] = [courses_tools.get_course_details]
+    if include_constraint_tools:
+        extra.extend(
+            [
+                constraint_tools.get_graduation_requirements,
+                constraint_tools.lookup_course_classifications,
+                constraint_tools.summarize_plan_status,
+            ]
+        )
     return build_mcp_agent(
         instruction=instruction if instruction is not None else load_kansai_instruction(),
-        extra_tools=[courses_tools.get_course_details],
+        extra_tools=extra,
         toolset=toolset,
         output_schema=PlanAnswerPayload,
         **agent_kwargs,
@@ -205,19 +222,23 @@ def load_kansai_refine_instruction() -> str:
     return _KANSAI_REFINE_INSTRUCTION_PATH.read_text(encoding="utf-8")
 
 
-def build_kansai_refine_agent(instruction: str | None = None, model: str | None = None) -> LlmAgent:
+def build_kansai_refine_agent(
+    instruction: str | None = None, model: str | None = None, temperature: float | None = None
+) -> LlmAgent:
     """A1 の微修正（診断の答えがあるとき）用のエージェント。道具を持たず、1回の生成で答える。
 
     入力（今のプラン・選べる科目）はサーバーが相談の後ろに付けて渡す。instruction 未指定時は kansai_refine.md。
     最終回答は PlanAnswerPayload（道具が無いので set_model_response ではなく応答の形の指定で返す）。
     """
     _export_gemini_api_key()
+    active_temperature = config.AGENT_TEMPERATURE if temperature is None else temperature
     return LlmAgent(
         name=REFINE_AGENT_NAME,
         model=model or config.AGENT_MODEL,
         instruction=instruction if instruction is not None else load_kansai_refine_instruction(),
         tools=[],
         output_schema=PlanAnswerPayload,
+        generate_content_config=genai_types.GenerateContentConfig(temperature=active_temperature),
     )
 
 

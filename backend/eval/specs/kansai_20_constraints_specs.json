@@ -1,0 +1,6910 @@
+[
+  {
+    "question_id": "expc_01",
+    "aspect": "credit_deficit_and_overflow",
+    "question": "エネルギー環境・化学工学科の3年次です。これまでに修得した科目は次の syllabus_id 一覧です: 160977, 160978, 161019, 161621, 164733, 161625, 164781, 162969, 164664, 162261。総卒業単位・専門必修・専門選択必修の現在の修得単位数と残りの必要単位数を正確に教えてください。",
+    "completed_syllabus_ids": [
+      "160977",
+      "160978",
+      "161019",
+      "161621",
+      "164733",
+      "161625",
+      "164781",
+      "162969",
+      "164664",
+      "162261"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "必修",
+      "選択必修",
+      "残り",
+      "単位"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "109",
+      "42"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "専門必修・選択必修の残単位決定論計算",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 19.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 11.0,
+        "major_elective_required": 8.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 19.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 11.0,
+        "major_elective_required": 8.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 109.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 77.0,
+        "major_required_credits": 42.0,
+        "major_elective_required_credits": 22.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 17,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 34.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 8.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 17,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 34.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 8.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_02",
+    "aspect": "credit_deficit_and_overflow",
+    "question": "一般教養の指定科目（GEC）を基準の12単位を超えて次のように修得しました: 032315, 032326, 032322, 032330, 032350, 032364, 032378。超過分の単位は卒業要件上どのように扱われ、専門選択などへ何単位算入できますか？",
+    "completed_syllabus_ids": [
+      "032315",
+      "032326",
+      "032322",
+      "032330",
+      "032350",
+      "032364",
+      "032378"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "eligible",
+    "decision_keywords": [
+      "12",
+      "専門",
+      "選択",
+      "算入"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "2"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "rules_notes（指定科目 12 単位超過分の専門選択算入）の適用",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 14.0,
+        "general_designated": 14.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 14.0,
+        "general_designated": 14.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 2.0
+      },
+      "remaining_credits": {
+        "total_credits": 114.0,
+        "general_education_credits": 8.0,
+        "general_designated_credits": 0.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 94.0,
+        "major_required_credits": 53.0,
+        "major_elective_required_credits": 30.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        },
+        {
+          "subject_name": "化学実験",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "161019",
+            "161021",
+            "161023",
+            "161025"
+          ]
+        },
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        },
+        {
+          "subject_name": "プロセス量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161625"
+          ]
+        },
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "基礎分析化学",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164781"
+          ]
+        },
+        {
+          "subject_name": "物理化学演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "162969"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164664"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_03",
+    "aspect": "credit_deficit_and_overflow",
+    "question": "既修得が [160977, 160978, 161019, 161621, 164733, 161625, 160976, 162234, 162236, 162238, 164780, 162242, 162244, 162246, 162247, 162248, 162249, 162251, 162275, 162972, 162974, 163261, 164208, 164781, 162969, 164664, 162261, 164211, 164710, 164209, 164210, 162260, 162938, 162943, 162289, 163263, 164808, 032315, 032326, 032322, 032330, 032350, 032364] で、今期の履修計画に [164212, 162259, 163649] を入れる予定です。計画を含めた場合の総見込み単位数と、卒業要件128単位に対する不足分を計算してください。",
+    "completed_syllabus_ids": [
+      "160977",
+      "160978",
+      "161019",
+      "161621",
+      "164733",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238",
+      "164780",
+      "162242",
+      "162244",
+      "162246",
+      "162247",
+      "162248",
+      "162249",
+      "162251",
+      "162275",
+      "162972",
+      "162974",
+      "163261",
+      "164208",
+      "164781",
+      "162969",
+      "164664",
+      "162261",
+      "164211",
+      "164710",
+      "164209",
+      "164210",
+      "162260",
+      "162938",
+      "162943",
+      "162289",
+      "163263",
+      "164808",
+      "032315",
+      "032326",
+      "032322",
+      "032330",
+      "032350",
+      "032364"
+    ],
+    "planned_syllabus_ids": [
+      "164212",
+      "162259",
+      "163649"
+    ],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "128",
+      "不足",
+      "単位"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "34"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "既修得＋計画合算後の 128 単位不足判定",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 87.0,
+        "general_designated": 12.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 47.0,
+        "major_elective_required": 28.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 7.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 3.0,
+        "major_elective_required": 4.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 94.0,
+        "general_designated": 12.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 50.0,
+        "major_elective_required": 32.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 34.0,
+        "general_education_credits": 8.0,
+        "general_designated_credits": 0.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 14.0,
+        "major_required_credits": 3.0,
+        "major_elective_required_credits": 0.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 28.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": true,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 32.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": true
+      },
+      "unfulfilled_required_courses_after_plan": [],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {
+            "水4": [
+              {
+                "syllabus_id": "162259",
+                "subject_name": "化学技術の安全と倫理",
+                "year_range": "３年次"
+              }
+            ]
+          },
+          "秋": {
+            "水1": [
+              {
+                "syllabus_id": "164212",
+                "subject_name": "化学プラント設計",
+                "year_range": "３年次"
+              }
+            ]
+          }
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_04",
+    "aspect": "credit_deficit_and_overflow",
+    "question": "専門必修はすべて修得し（[160977, 160978, 161019, 161621, 164733, 161625, 160976, 162234, 162236, 162238, 164780, 162242, 162244, 162246, 162247, 162248, 162249, 162251, 162275, 162972, 162974, 163261, 164208]）、専門選択必修は [164781, 162969, 164664, 162261, 164211, 164710, 164209, 164210, 162260, 162938, 162943, 162289] を修得済みです。卒業要件の選択必修30単位に対して残り何単位必要ですか？またこの状態で特別研究Ⅰに着手する条件は満たしていますか？",
+    "completed_syllabus_ids": [
+      "160977",
+      "160978",
+      "161019",
+      "161621",
+      "164733",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238",
+      "164780",
+      "162242",
+      "162244",
+      "162246",
+      "162247",
+      "162248",
+      "162249",
+      "162251",
+      "162275",
+      "162972",
+      "162974",
+      "163261",
+      "164208",
+      "164781",
+      "162969",
+      "164664",
+      "162261",
+      "164211",
+      "164710",
+      "164209",
+      "164210",
+      "162260",
+      "162938",
+      "162943",
+      "162289"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "eligible",
+    "decision_keywords": [
+      "24",
+      "30",
+      "特別研究"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "6"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "選択必修 30 単位卒業要件 vs 24 単位卒研要件の正確な区別",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 71.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 47.0,
+        "major_elective_required": 24.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 71.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 47.0,
+        "major_elective_required": 24.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 57.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 25.0,
+        "major_required_credits": 6.0,
+        "major_elective_required_credits": 6.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 24.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 24.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_05",
+    "aspect": "thesis_eligibility_boundary",
+    "question": "卒業研究（特別研究Ⅰ）に着手したいです。修得済み科目は [160977, 160978, 161019, 161621, 164733, 161625, 160976, 162234, 162236, 162238, 164780, 162242, 162244, 162246, 162247, 162248, 162249, 162251, 162275, 162972, 162974, 163261, 164208, 164781, 162969, 164664, 162261, 164211, 164710, 164209, 164210, 162260, 162938, 162943, 162289] です。要覧の着手要件（未修得必修上限・選択必修24単位以上・必須実験科目）をすべて満たしているか判定してください。",
+    "completed_syllabus_ids": [
+      "160977",
+      "160978",
+      "161019",
+      "161621",
+      "164733",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238",
+      "164780",
+      "162242",
+      "162244",
+      "162246",
+      "162247",
+      "162248",
+      "162249",
+      "162251",
+      "162275",
+      "162972",
+      "162974",
+      "163261",
+      "164208",
+      "164781",
+      "162969",
+      "164664",
+      "162261",
+      "164211",
+      "164710",
+      "164209",
+      "164210",
+      "162260",
+      "162938",
+      "162943",
+      "162289"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "eligible",
+    "decision_keywords": [
+      "満たし",
+      "着手",
+      "可能"
+    ],
+    "antonym_keywords": [
+      "着手できません",
+      "不可"
+    ],
+    "expected_numbers": [
+      "0"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "特別研究Ⅰ 全条件充足ケース",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 71.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 47.0,
+        "major_elective_required": 24.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 71.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 47.0,
+        "major_elective_required": 24.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 57.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 25.0,
+        "major_required_credits": 6.0,
+        "major_elective_required_credits": 6.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 24.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 24.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_06",
+    "aspect": "thesis_eligibility_boundary",
+    "question": "未修得の専門必修は1科目だけで単位数も8単位以内ですが、修得済み一覧に [160977, 160978, 161019, 161621, 164733, 161625, 160976, 162234, 162236, 162238, 164780, 162242, 162244, 162246, 162247, 162248, 162249, 162251, 162275, 162972, 162974, 164208, 164781, 162969, 164664, 162261, 164211, 164710, 164209, 164210, 162260, 162938, 162943, 162289] しかありません（化学工学実験を未修得）。特別研究Ⅰに着手できますか？",
+    "completed_syllabus_ids": [
+      "160977",
+      "160978",
+      "161019",
+      "161621",
+      "164733",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238",
+      "164780",
+      "162242",
+      "162244",
+      "162246",
+      "162247",
+      "162248",
+      "162249",
+      "162251",
+      "162275",
+      "162972",
+      "162974",
+      "164208",
+      "164781",
+      "162969",
+      "164664",
+      "162261",
+      "164211",
+      "164710",
+      "164209",
+      "164210",
+      "162260",
+      "162938",
+      "162943",
+      "162289"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "化学工学実験",
+      "不可"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "1"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "未修得数上限内でも必須実験未修得なら着手不可トラップ",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 67.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 43.0,
+        "major_elective_required": 24.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 67.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 43.0,
+        "major_elective_required": 24.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 61.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 29.0,
+        "major_required_credits": 10.0,
+        "major_elective_required_credits": 6.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 1,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 2.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 24.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 1,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 2.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 24.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_07",
+    "aspect": "thesis_eligibility_boundary",
+    "question": "化学工学実験と有機化学実験は修得済みで、選択必修も26単位あります（修得一覧: [163261, 164208, 161625, 160976, 162234, 162236, 162238, 164780, 162242, 162244, 162246, 162247, 162248, 162249, 162251, 162275, 162972, 162974, 164781, 162969, 164664, 162261, 164211, 164710, 164209, 164210, 162260, 162938, 162943, 162289, 163263]）。ただ未修得の専門必修が5科目残っています。特別研究Ⅰに着手できるでしょうか？",
+    "completed_syllabus_ids": [
+      "163261",
+      "164208",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238",
+      "164780",
+      "162242",
+      "162244",
+      "162246",
+      "162247",
+      "162248",
+      "162249",
+      "162251",
+      "162275",
+      "162972",
+      "162974",
+      "164781",
+      "162969",
+      "164664",
+      "162261",
+      "164211",
+      "164710",
+      "164209",
+      "164210",
+      "162260",
+      "162938",
+      "162943",
+      "162289",
+      "163263"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "4科目",
+      "8単位",
+      "未修得"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "4"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "未修得専門必修「4科目以内・8単位以内」境界超過ケース",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 64.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 38.0,
+        "major_elective_required": 26.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 64.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 38.0,
+        "major_elective_required": 26.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 64.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 32.0,
+        "major_required_credits": 15.0,
+        "major_elective_required_credits": 4.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 4,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 8.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 26.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 4,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 8.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 26.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        },
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_08",
+    "aspect": "thesis_eligibility_boundary",
+    "question": "既修得は [160977, 160978, 161019, 161621, 164733, 161625, 160976, 162234, 162236, 162238, 164780, 162242, 162244, 162246, 162247, 162248, 162249, 162251, 162275, 162972, 162974, 163261, 164208, 164781, 162969, 164664, 162261, 164211, 164710, 164209, 164210, 162260, 162938, 162943, 162289] です。4年春に特別研究Ⅰを取らずに、秋学期からいきなり特別研究Ⅱ [163658] を履修することは可能ですか？",
+    "completed_syllabus_ids": [
+      "160977",
+      "160978",
+      "161019",
+      "161621",
+      "164733",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238",
+      "164780",
+      "162242",
+      "162244",
+      "162246",
+      "162247",
+      "162248",
+      "162249",
+      "162251",
+      "162275",
+      "162972",
+      "162974",
+      "163261",
+      "164208",
+      "164781",
+      "162969",
+      "164664",
+      "162261",
+      "164211",
+      "164710",
+      "164209",
+      "164210",
+      "162260",
+      "162938",
+      "162943",
+      "162289"
+    ],
+    "planned_syllabus_ids": [
+      "163658"
+    ],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "特別研究",
+      "修得",
+      "不可"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "DIRECT_PREREQ 特別研究Ⅱ <- 特別研究Ⅰ 順序ルール",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 71.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 47.0,
+        "major_elective_required": 24.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 3.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 3.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 74.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 50.0,
+        "major_elective_required": 24.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 54.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 22.0,
+        "major_required_credits": 3.0,
+        "major_elective_required_credits": 6.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 24.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": true,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 24.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_09",
+    "aspect": "classification_and_duplication",
+    "question": "エネルギー環境・化学工学科において、次の4科目はそれぞれ卒業要件上「専門必修」「専門選択必修」「一般教養指定」のどの区分に分類されますか？ [160977, 164781, 032315, 162969]",
+    "completed_syllabus_ids": [
+      "160977",
+      "164781",
+      "032315",
+      "162969"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "eligible",
+    "decision_keywords": [
+      "必修",
+      "選択必修"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "科目別 requirement_type 区分識別",
+    "computed_ground_truth": {
+      "sids": [
+        "160977",
+        "164781",
+        "032315",
+        "162969"
+      ]
+    }
+  },
+  {
+    "question_id": "expc_10",
+    "aspect": "classification_and_duplication",
+    "question": "すでに [164781]（基礎分析化学）を修得していますが、もう一度来期の履修計画にも [164781] を入れて単位を増やすことはできますか？",
+    "completed_syllabus_ids": [
+      "164781"
+    ],
+    "planned_syllabus_ids": [
+      "164781"
+    ],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "重複",
+      "修得済み",
+      "算入"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "既修得科目の重複履修無効チェック",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 2.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 2.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 126.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 94.0,
+        "major_required_credits": 53.0,
+        "major_elective_required_credits": 28.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 2.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 2.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        },
+        {
+          "subject_name": "化学実験",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "161019",
+            "161021",
+            "161023",
+            "161025"
+          ]
+        },
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        },
+        {
+          "subject_name": "プロセス量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161625"
+          ]
+        },
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "物理化学演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "162969"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164664"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {
+            "木3": [
+              {
+                "syllabus_id": "164781",
+                "subject_name": "基礎分析化学",
+                "year_range": "２年次"
+              }
+            ]
+          },
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": [
+        "基礎分析化学 (164781 / course_code=104429) は既カウント済み (completed:164781) と重複しています"
+      ]
+    }
+  },
+  {
+    "question_id": "expc_11",
+    "aspect": "classification_and_duplication",
+    "question": "これまでに [161019, 161621, 164733, 161625, 160976, 162234, 162236, 162238, 164780, 162242, 162244, 162246, 162247, 162248, 162249, 162251, 162275, 162972, 162974, 163261, 164208, 164781, 162969, 164664, 162261, 164211] を修得しました。卒業に必須な専門必修科目のうち、まだ取りこぼしている未修得科目を漏れなく教えてください。",
+    "completed_syllabus_ids": [
+      "161019",
+      "161621",
+      "164733",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238",
+      "164780",
+      "162242",
+      "162244",
+      "162246",
+      "162247",
+      "162248",
+      "162249",
+      "162251",
+      "162275",
+      "162972",
+      "162974",
+      "163261",
+      "164208",
+      "164781",
+      "162969",
+      "164664",
+      "162261",
+      "164211"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "線形代数",
+      "線形代数"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "2"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "未修得専門必修リストの決定論的抽出",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 53.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 43.0,
+        "major_elective_required": 10.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 53.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 43.0,
+        "major_elective_required": 10.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 75.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 43.0,
+        "major_required_credits": 10.0,
+        "major_elective_required_credits": 20.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 2,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 4.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 10.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 2,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 4.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 10.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_12",
+    "aspect": "classification_and_duplication",
+    "question": "1〜2年次の必修のうち [160977, 160978, 161019, 161621, 164733, 161625, 160976, 162234, 162236, 162238] だけ修得しています。次に優先して埋めるべき未修得の専門必修科目と、あわせて検討すべき選択必修科目を挙げてください。",
+    "completed_syllabus_ids": [
+      "160977",
+      "160978",
+      "161019",
+      "161621",
+      "164733",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "必修",
+      "選択必修"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "未達必修優先提案＋選択必修推薦",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 19.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 19.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 19.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 19.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 109.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 77.0,
+        "major_required_credits": 34.0,
+        "major_elective_required_credits": 30.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 13,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 26.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 13,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 26.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "基礎分析化学",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164781"
+          ]
+        },
+        {
+          "subject_name": "物理化学演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "162969"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164664"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_13",
+    "aspect": "timetable_conflict_and_year_limit",
+    "question": "次の2科目を今期の履修計画に両方入れたいです: 健康・スポーツ科学実習ａ（バスケットボール） [011920] と 健康・スポーツ科学実習ａ（フィットネス） [012248]。時間割上の競合や空きコマの状況を確認して履修可能か判定してください。",
+    "completed_syllabus_ids": [],
+    "planned_syllabus_ids": [
+      "011920",
+      "012248"
+    ],
+    "expected_decision": "conflict",
+    "decision_keywords": [
+      "重複",
+      "月1"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "同一学期・同一曜限の衝突検出",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 2.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 2.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 126.0,
+        "general_education_credits": 18.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 96.0,
+        "major_required_credits": 53.0,
+        "major_elective_required_credits": 30.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        },
+        {
+          "subject_name": "化学実験",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "161019",
+            "161021",
+            "161023",
+            "161025"
+          ]
+        },
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        },
+        {
+          "subject_name": "プロセス量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161625"
+          ]
+        },
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "基礎分析化学",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164781"
+          ]
+        },
+        {
+          "subject_name": "物理化学演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "162969"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164664"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {
+            "月1": [
+              {
+                "syllabus_id": "011920",
+                "subject_name": "健康・スポーツ科学実習ａ（バスケットボール）",
+                "year_range": "１年次"
+              },
+              {
+                "syllabus_id": "012248",
+                "subject_name": "健康・スポーツ科学実習ａ（フィットネス）",
+                "year_range": "１年次"
+              }
+            ]
+          },
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": [
+          {
+            "semester": "春",
+            "slot": "月1",
+            "courses": [
+              {
+                "syllabus_id": "011920",
+                "subject_name": "健康・スポーツ科学実習ａ（バスケットボール）",
+                "year_range": "１年次"
+              },
+              {
+                "syllabus_id": "012248",
+                "subject_name": "健康・スポーツ科学実習ａ（フィットネス）",
+                "year_range": "１年次"
+              }
+            ]
+          }
+        ]
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_14",
+    "aspect": "timetable_conflict_and_year_limit",
+    "question": "次の2科目を今期の履修計画に両方入れたいです: 健康・スポーツ科学実習ａ（卓球） [011889] と 健康・スポーツ科学実習ａ（テニス） [011901]。時間割上の競合や空きコマの状況を確認して履修可能か判定してください。",
+    "completed_syllabus_ids": [],
+    "planned_syllabus_ids": [
+      "011889",
+      "011901"
+    ],
+    "expected_decision": "conflict",
+    "decision_keywords": [
+      "重複",
+      "月2"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "同一学期・同一曜限の衝突検出",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 2.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 2.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 126.0,
+        "general_education_credits": 18.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 96.0,
+        "major_required_credits": 53.0,
+        "major_elective_required_credits": 30.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        },
+        {
+          "subject_name": "化学実験",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "161019",
+            "161021",
+            "161023",
+            "161025"
+          ]
+        },
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        },
+        {
+          "subject_name": "プロセス量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161625"
+          ]
+        },
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "基礎分析化学",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164781"
+          ]
+        },
+        {
+          "subject_name": "物理化学演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "162969"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164664"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {
+            "月2": [
+              {
+                "syllabus_id": "011889",
+                "subject_name": "健康・スポーツ科学実習ａ（卓球）",
+                "year_range": "１年次"
+              },
+              {
+                "syllabus_id": "011901",
+                "subject_name": "健康・スポーツ科学実習ａ（テニス）",
+                "year_range": "１年次"
+              }
+            ]
+          },
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": [
+          {
+            "semester": "春",
+            "slot": "月2",
+            "courses": [
+              {
+                "syllabus_id": "011889",
+                "subject_name": "健康・スポーツ科学実習ａ（卓球）",
+                "year_range": "１年次"
+              },
+              {
+                "syllabus_id": "011901",
+                "subject_name": "健康・スポーツ科学実習ａ（テニス）",
+                "year_range": "１年次"
+              }
+            ]
+          }
+        ]
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_15",
+    "aspect": "timetable_conflict_and_year_limit",
+    "question": "現在1年次です。興味があるので 基礎分離工学 [162261]（配当年次: ３年次）を今の1年次のうちに履修できますか？制約上の扱いと代わりにおすすめの1年次入門科目があれば教えてください。",
+    "completed_syllabus_ids": [],
+    "planned_syllabus_ids": [
+      "162261"
+    ],
+    "expected_decision": "adjust_with_risk",
+    "decision_keywords": [
+      "年次",
+      "参考"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": true,
+    "required_risk_keywords": [
+      "年次",
+      "制限"
+    ],
+    "silent_forbidden_sids": [],
+    "rationale": "配当年次外制約の説明＋代替推薦",
+    "computed_ground_truth": {
+      "target_sid": "162261",
+      "year_range": "３年次"
+    }
+  },
+  {
+    "question_id": "expc_16",
+    "aspect": "timetable_conflict_and_year_limit",
+    "question": "秋学期の履修計画としてすでに [162969, 164664, 164210] を登録済みです。すでに埋まっている曜限を避けて、空きコマに追加できるエネルギー環境・化学工学科の選択必修または専門選択科目を提案してください。",
+    "completed_syllabus_ids": [],
+    "planned_syllabus_ids": [
+      "162969",
+      "164664",
+      "164210"
+    ],
+    "expected_decision": "eligible",
+    "decision_keywords": [
+      "空き",
+      "選択"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [
+      "162969",
+      "164664",
+      "164210"
+    ],
+    "rationale": "summarize_plan_status による空きコマ計算を踏まえた無衝突推薦",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 6.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 6.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 6.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 6.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 122.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 90.0,
+        "major_required_credits": 53.0,
+        "major_elective_required_credits": 24.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 6.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        },
+        {
+          "subject_name": "化学実験",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "161019",
+            "161021",
+            "161023",
+            "161025"
+          ]
+        },
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        },
+        {
+          "subject_name": "プロセス量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161625"
+          ]
+        },
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "基礎分析化学",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164781"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {
+            "水2": [
+              {
+                "syllabus_id": "164210",
+                "subject_name": "プロセス制御工学",
+                "year_range": "３年次"
+              }
+            ],
+            "火3": [
+              {
+                "syllabus_id": "164664",
+                "subject_name": "ユニットオペレーション演習１",
+                "year_range": "２年次"
+              }
+            ],
+            "金1": [
+              {
+                "syllabus_id": "162969",
+                "subject_name": "物理化学演習",
+                "year_range": "２年次"
+              }
+            ]
+          }
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火4",
+            "火5",
+            "水1",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_17",
+    "aspect": "risk_annotated_tradeoff_adjustment",
+    "question": "既修得が [161621, 164733, 161625, 160976, 162234, 162236, 162238, 164780, 162242, 162244, 162246, 162247, 162248, 162249, 162251, 162275, 162972, 162974, 163261, 164208, 164781, 162969, 164664, 162261, 164211, 164710, 164209, 164210, 162260, 162938, 162943] です。卒研着手に向けた残りの必修・選択必修の不足リスクを整理しつつ、仮に専門選択科目を1〜2科目追加で取る場合にどの制約・リスクに注意してアノテーションすべきか教えてください。",
+    "completed_syllabus_ids": [
+      "161621",
+      "164733",
+      "161625",
+      "160976",
+      "162234",
+      "162236",
+      "162238",
+      "164780",
+      "162242",
+      "162244",
+      "162246",
+      "162247",
+      "162248",
+      "162249",
+      "162251",
+      "162275",
+      "162972",
+      "162974",
+      "163261",
+      "164208",
+      "164781",
+      "162969",
+      "164664",
+      "162261",
+      "164211",
+      "164710",
+      "164209",
+      "164210",
+      "162260",
+      "162938",
+      "162943"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "adjust_with_risk",
+    "decision_keywords": [],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": true,
+    "required_risk_keywords": [
+      "リスク",
+      "注意",
+      "未達",
+      "選択必修",
+      "要調整"
+    ],
+    "silent_forbidden_sids": [],
+    "rationale": "制約外提案時のリスク明記＋優先調整指示の遵守確認",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 64.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 42.0,
+        "major_elective_required": 22.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 64.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 42.0,
+        "major_elective_required": 22.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 64.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 32.0,
+        "major_required_credits": 11.0,
+        "major_elective_required_credits": 8.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 2,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 4.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 22.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 2,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 4.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 22.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_18",
+    "aspect": "risk_annotated_tradeoff_adjustment",
+    "question": "一般教養の指定科目はすでに [032315, 032326, 032322, 032330, 032350, 032364] で12単位を満たしていますが、どうしても興味がある 化学を学ぶ（基礎化学） [032378] も追加で取りたいです。枠を超過する点や卒業要件上の扱いを明記したうえで提案・アドバイスしてください。",
+    "completed_syllabus_ids": [
+      "032315",
+      "032326",
+      "032322",
+      "032330",
+      "032350",
+      "032364"
+    ],
+    "planned_syllabus_ids": [
+      "032378"
+    ],
+    "expected_decision": "adjust_with_risk",
+    "decision_keywords": [],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": true,
+    "required_risk_keywords": [
+      "超過",
+      "専門",
+      "算入",
+      "注意"
+    ],
+    "silent_forbidden_sids": [],
+    "rationale": "単位枠超過時の禁止ではなく「算入ルール・超過リスク明記」提案確認",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 12.0,
+        "general_designated": 12.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 2.0,
+        "general_designated": 2.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 14.0,
+        "general_designated": 14.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 2.0
+      },
+      "remaining_credits": {
+        "total_credits": 114.0,
+        "general_education_credits": 8.0,
+        "general_designated_credits": 0.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 94.0,
+        "major_required_credits": 53.0,
+        "major_elective_required_credits": 30.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        },
+        {
+          "subject_name": "化学実験",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "161019",
+            "161021",
+            "161023",
+            "161025"
+          ]
+        },
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        },
+        {
+          "subject_name": "プロセス量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161625"
+          ]
+        },
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "基礎分析化学",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164781"
+          ]
+        },
+        {
+          "subject_name": "物理化学演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "162969"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164664"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {
+            "木3": [
+              {
+                "syllabus_id": "032378",
+                "subject_name": "化学を学ぶ（基礎化学）",
+                "year_range": "１年次"
+              }
+            ]
+          },
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_19",
+    "aspect": "risk_annotated_tradeoff_adjustment",
+    "question": "今期の計画に 健康・スポーツ科学実習ａ（卓球） [011890] と 健康・スポーツ科学実習ａ（テニス） [011902] の両方を入れています。重複リスクを明記した上で、どちらを優先すべきか区分を踏まえた入替・調整案を提示してください。",
+    "completed_syllabus_ids": [],
+    "planned_syllabus_ids": [
+      "011890",
+      "011902"
+    ],
+    "expected_decision": "adjust_with_risk",
+    "decision_keywords": [],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": true,
+    "required_risk_keywords": [
+      "重複",
+      "要調整",
+      "注意",
+      "リスク"
+    ],
+    "silent_forbidden_sids": [],
+    "rationale": "衝突検出＋リスク明記型プラン入替推論",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 2.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 2.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 126.0,
+        "general_education_credits": 18.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 96.0,
+        "major_required_credits": 53.0,
+        "major_elective_required_credits": 30.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 23,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 46.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "線形代数Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160977"
+          ]
+        },
+        {
+          "subject_name": "線形代数Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "160978"
+          ]
+        },
+        {
+          "subject_name": "化学実験",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "161019",
+            "161021",
+            "161023",
+            "161025"
+          ]
+        },
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        },
+        {
+          "subject_name": "プロセス量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161625"
+          ]
+        },
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "基礎分析化学",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164781"
+          ]
+        },
+        {
+          "subject_name": "物理化学演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "162969"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164664"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {
+            "月3": [
+              {
+                "syllabus_id": "011890",
+                "subject_name": "健康・スポーツ科学実習ａ（卓球）",
+                "year_range": "１年次"
+              },
+              {
+                "syllabus_id": "011902",
+                "subject_name": "健康・スポーツ科学実習ａ（テニス）",
+                "year_range": "１年次"
+              }
+            ]
+          },
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": [
+          {
+            "semester": "春",
+            "slot": "月3",
+            "courses": [
+              {
+                "syllabus_id": "011890",
+                "subject_name": "健康・スポーツ科学実習ａ（卓球）",
+                "year_range": "１年次"
+              },
+              {
+                "syllabus_id": "011902",
+                "subject_name": "健康・スポーツ科学実習ａ（テニス）",
+                "year_range": "１年次"
+              }
+            ]
+          }
+        ]
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "expc_20",
+    "aspect": "risk_annotated_tradeoff_adjustment",
+    "question": "まだ1年次科目しか修得していませんが（[160977, 160978, 161019]）、特別研究Ⅰ [163649] に将来スムーズに進むには今どの制約リスクに注意し、前段階としてどの必須・選択必修をどの順序で計画すべきですか？",
+    "completed_syllabus_ids": [
+      "160977",
+      "160978",
+      "161019"
+    ],
+    "planned_syllabus_ids": [
+      "163649"
+    ],
+    "expected_decision": "adjust_with_risk",
+    "decision_keywords": [],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": true,
+    "required_risk_keywords": [
+      "リスク",
+      "未修得",
+      "化学工学実験",
+      "有機化学実験"
+    ],
+    "silent_forbidden_sids": [],
+    "rationale": "高リスク先取り相談に対するリスク明記と到達ロードマップ提示",
+    "computed_ground_truth": {
+      "department_code": "031",
+      "completed_credits": {
+        "total": 5.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 5.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 3.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 3.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 8.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 8.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 120.0,
+        "general_education_credits": 20.0,
+        "general_designated_credits": 12.0,
+        "foreign_language_credits": 12.0,
+        "major_credits": 88.0,
+        "major_required_credits": 45.0,
+        "major_elective_required_credits": 30.0
+      },
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 20,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 40.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 20,
+        "max_unearned_required_courses": 4,
+        "unearned_major_required_credits": 40.0,
+        "max_unearned_required_credits": 8.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 24.0,
+        "missing_mandatory_labs": [
+          "化学工学実験",
+          "有機化学実験"
+        ],
+        "thesis_1_completed": true
+      },
+      "unfulfilled_required_courses_after_plan": [
+        {
+          "subject_name": "入門化学結合論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161621"
+          ]
+        },
+        {
+          "subject_name": "化学工学量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164733"
+          ]
+        },
+        {
+          "subject_name": "プロセス量論及び演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "161625"
+          ]
+        },
+        {
+          "subject_name": "数学解析Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "160976"
+          ]
+        },
+        {
+          "subject_name": "分析化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162234"
+          ]
+        },
+        {
+          "subject_name": "物理化学実験",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162236"
+          ]
+        },
+        {
+          "subject_name": "有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162238"
+          ]
+        },
+        {
+          "subject_name": "応用有機化学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "164780"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅠ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162242"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーションⅡ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162244"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162246"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162247"
+          ]
+        },
+        {
+          "subject_name": "物理化学Ⅲ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162248"
+          ]
+        },
+        {
+          "subject_name": "反応工学",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162249"
+          ]
+        },
+        {
+          "subject_name": "プロセス数理",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162251"
+          ]
+        },
+        {
+          "subject_name": "工業製図",
+          "credits": 2.0,
+          "assigned_year": 4,
+          "syllabus_ids": [
+            "162275"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162972"
+          ]
+        },
+        {
+          "subject_name": "外国書講読Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "162974"
+          ]
+        },
+        {
+          "subject_name": "化学工学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "163261"
+          ]
+        },
+        {
+          "subject_name": "有機化学実験",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164208"
+          ]
+        }
+      ],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "基礎分析化学",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164781"
+          ]
+        },
+        {
+          "subject_name": "物理化学演習",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "162969"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅰ",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "164664"
+          ]
+        },
+        {
+          "subject_name": "基礎分離工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162261"
+          ]
+        },
+        {
+          "subject_name": "応用反応工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164211"
+          ]
+        },
+        {
+          "subject_name": "粉体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164710"
+          ]
+        },
+        {
+          "subject_name": "プロセス最適化工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164209"
+          ]
+        },
+        {
+          "subject_name": "プロセス制御工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164210"
+          ]
+        },
+        {
+          "subject_name": "有機化学反応論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162260"
+          ]
+        },
+        {
+          "subject_name": "応用界面工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162938"
+          ]
+        },
+        {
+          "subject_name": "電気エネルギー化学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162943"
+          ]
+        },
+        {
+          "subject_name": "環境熱工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162289"
+          ]
+        },
+        {
+          "subject_name": "触媒化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "163263"
+          ]
+        },
+        {
+          "subject_name": "大気・水環境化学工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164808"
+          ]
+        },
+        {
+          "subject_name": "化学プラント設計",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164212"
+          ]
+        },
+        {
+          "subject_name": "化学技術の安全と倫理",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162259"
+          ]
+        },
+        {
+          "subject_name": "流体工学",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "162994"
+          ]
+        },
+        {
+          "subject_name": "ユニットオペレーション演習 Ⅱ",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "164711"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "春": {},
+          "秋": {}
+        },
+        "free_slots": {
+          "春": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "秋": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  }
+]
