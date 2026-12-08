@@ -37,6 +37,18 @@
         "accepted": false
       },
       {
+        "value": "A+1",
+        "accepted": false
+      },
+      {
+        "value": "A/1",
+        "accepted": false
+      },
+      {
+        "value": "A.1",
+        "accepted": false
+      },
+      {
         "value": "Ａ001",
         "accepted": false
       },

@@ -33,6 +33,8 @@ interface BackendContract {
 }
 
 const MS_PER_SECOND = 1000
+/** 1回の件数の下限（0 以下では1件も読めない） */
+const PAGE_SIZE_MIN = 1
 
 const backend = JSON.parse(
   readFileSync(new URL('./backend-contract.json', import.meta.url), 'utf8'),
@@ -43,6 +45,8 @@ test('約束の版（CONTRACT_VERSION）が backend の api/contract.py と同�
 })
 
 test('同意書の番号の形（FORM_SERIAL_PATTERN）が、backend の ConsentIn と同じ見本を同じように通す・断る', () => {
+  // g・y が付くと test() が前の位置から探して結果が狂う（ほかの旗も形を変える）
+  assert.equal(FORM_SERIAL_PATTERN.flags, '', 'FORM_SERIAL_PATTERN に旗が付いている')
   const { samples } = backend.form_serial
   assert.deepEqual(new Set(samples.map((s) => s.accepted)), new Set([true, false]))
   for (const { value, accepted } of samples) {
@@ -71,9 +75,10 @@ test('質問の字数の上限（QUESTION_MAX_CHARS）が backend の AssistIn.q
   assert.equal(QUESTION_MAX_CHARS, backend.assist.question_max_chars)
 })
 
-test('キーワード検索の上限（keyword.ts）が backend の D4 と同じで、1回の件数は D4 の limit の上限以下', () => {
+test('キーワード検索の上限（keyword.ts）が backend の D4 と同じで、1回の件数は1以上・D4 の limit の上限以下', () => {
   assert.equal(MAX_WORDS, backend.course_search.max_query_words)
   assert.equal(MAX_QUERY_CHARS, backend.course_search.max_query_chars)
+  assert.ok(PAGE_SIZE >= PAGE_SIZE_MIN, `PAGE_SIZE ${PAGE_SIZE} が ${PAGE_SIZE_MIN} より小さい`)
   assert.ok(PAGE_SIZE <= backend.course_search.limit_max, `PAGE_SIZE ${PAGE_SIZE} が D4 の limit の上限 ${backend.course_search.limit_max} を超える`)
 })
 

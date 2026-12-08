@@ -10,7 +10,8 @@ JSON を作り直し、frontend の写しも直す:
 文字列を比べず、同じ見本を両方に当てた結果で照らす。見本の結果は backend の ConsentIn に通して決める。
 
 frontend のディレクトリが無い環境（compose の backend コンテナは ./backend だけを /backend_app に載せる）では
-JSON と照らせないので skip する。ただし CI（環境変数 CI=true）では skip せずに落とす。
+JSON と照らせないので skip する。ただし CI（環境変数 CI が true か 1。大文字小文字は問わない）では skip せずに落とす。
+書き直し（UPDATE_API_CONTRACT=1）は、CI のときと frontend が無いときは断って落とす。
 """
 
 import json
@@ -37,9 +38,9 @@ from course_core.schemas.research import ConsentIn
 CONTRACT_JSON: Final = Path(__file__).resolve().parents[2] / "frontend" / "tests" / "contract" / "backend-contract.json"
 FRONTEND_DIR: Final = CONTRACT_JSON.parents[2]
 UPDATE_ENV: Final = "UPDATE_API_CONTRACT"
-# GitHub Actions は CI=true を立てる。CI では frontend が無ければ skip せずに落とす
+# GitHub Actions は CI=true を立てる。大文字小文字を問わず true か 1 なら CI とみなす
 CI_ENV: Final = "CI"
-_CI_TRUE: Final = "true"
+_CI_VALUES: Final = frozenset({"true", "1"})
 _UPDATE_COMMAND: Final = f"{UPDATE_ENV}=1 uv run pytest tests/test_api_contract_snapshot.py"
 _ABOUT: Final = (
     "backend/tests/test_api_contract_snapshot.py が backend の定数から書き出す。手で直さない。"
@@ -58,6 +59,9 @@ _FORM_SERIAL_SAMPLES: Final = (
     "",
     "A_001",
     "A 001",
+    "A+1",
+    "A/1",
+    "A.1",
     "Ａ001",
     "１２３",
     "同意-1",
@@ -172,6 +176,10 @@ def _differences(backend: dict[str, Any], saved: dict[str, Any]) -> list[str]:
     return lines
 
 
+def _in_ci() -> bool:
+    return os.environ.get(CI_ENV, "").lower() in _CI_VALUES
+
+
 def _write_contract(data: dict[str, Any]) -> None:
     CONTRACT_JSON.parent.mkdir(parents=True, exist_ok=True)
     CONTRACT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -192,15 +200,22 @@ def test_form_serial_samples_have_both_outcomes():
 def test_backend_contract_json_matches_backend_constants():
     """frontend が読む JSON が、backend の今の定数と同じ。ずれたら、どの項目かと作り直し方を出す。"""
     backend = build_contract()
+    update = os.environ.get(UPDATE_ENV) == "1"
+    if update and _in_ci():
+        raise AssertionError(f"CI では JSON を書き直さない。{UPDATE_ENV}=1 を外してください。")
     if not FRONTEND_DIR.is_dir():
+        if update:
+            raise AssertionError(
+                f"frontend が無いので書き直せない: {FRONTEND_DIR}。リポ全体のある所で {_UPDATE_COMMAND} を走らせてください。"
+            )
         reason = (
             f"frontend のディレクトリがありません: {FRONTEND_DIR}。"
             "backend だけを載せたコンテナの中など、frontend が無い環境では照らせない。"
         )
-        if os.environ.get(CI_ENV) == _CI_TRUE:
-            raise AssertionError(f"{reason}CI（{CI_ENV}={_CI_TRUE}）ではリポ全体を checkout して照らすので落とします。")
+        if _in_ci():
+            raise AssertionError(f"{reason}CI（環境変数 {CI_ENV} が true か 1）ではリポ全体を checkout して照らすので落とします。")
         pytest.skip(reason)
-    if os.environ.get(UPDATE_ENV) == "1":
+    if update:
         _write_contract(backend)
         return
     if not CONTRACT_JSON.is_file():
