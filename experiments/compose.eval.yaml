@@ -64,8 +64,8 @@ services:
     volumes:
       - .:/repo/experiments
       - ../backend:/repo/backend:ro
-      - ../ingestion/data/parsed/university/kansai/2026:/kansai_data:ro
-      - ../ingestion/data/parsed/university/komazawa/2026:/komazawa_data:ro
+      - ${KANSAI_HOST_DATA_DIR:-../db/loader/data/parsed/university/kansai/2026}:/kansai_data:ro
+      - ${KOMAZAWA_HOST_DATA_DIR:-../db/loader/data/parsed/university/komazawa/2026}:/komazawa_data:ro
       - ../.env:/repo/.env.host:ro
     networks:
       - gateway

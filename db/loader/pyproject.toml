@@ -1,0 +1,27 @@
+[project]
+name = "course-loader"
+version = "0.1.0"
+description = "Course Navigator Database Loaders and Verifiers (PostgreSQL / Neo4j)"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "pydantic>=2.13.0,<3.0.0",
+    "neo4j>=5.28.0,<6.0.0",
+    "psycopg[binary]>=3.3.0,<4.0.0",
+    "numpy>=2.0.0",
+]
+
+[project.optional-dependencies]
+verify = [
+    "google-genai>=2.20.0,<3.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "db: 実 Neo4j / PostgreSQL が要るテスト（CI では -m 'not db' で除外する）",
+]

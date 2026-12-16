@@ -2,9 +2,7 @@
 .env
 .env.*
 
-# Ingestion raw & parsed data (Copyright & IP Protection)
-ingestion/data/raw/*
-!ingestion/data/raw/.gitkeep
-ingestion/data/parsed/*
-!ingestion/data/parsed/.gitkeep
+# Loader parsed data (Copyright & IP Protection — fetched from private GitHub Releases)
+db/loader/data/parsed/*
+!db/loader/data/parsed/.gitkeep
 compose.override.yaml

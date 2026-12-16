@@ -21,9 +21,9 @@ services:
       - "traefik.http.middlewares.backend-stripprefix.stripprefix.prefixes=/api"
       - "traefik.http.services.backend.loadbalancer.server.port=8000"
 
-  ingestion:
+  loader:
     build:
-      context: ./ingestion
+      context: ./db/loader
       dockerfile: Dockerfile
     networks:
       - gateway
@@ -32,8 +32,8 @@ services:
     profiles:
       - tools
     volumes:
-      - ./ingestion:/ingestion_app
-      - /ingestion_app/.venv
+      - ./db/loader:/loader_app
+      - /loader_app/.venv
 
 
   frontend:

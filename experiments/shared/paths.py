@@ -23,7 +23,8 @@ def resolve_komazawa_data_dir() -> Path | None:
         candidates.append(Path(env_dir))
     candidates.extend(
         [
-            REPO_ROOT / "ingestion" / "data" / "parsed" / "university" / "komazawa" / "2026",
+            REPO_ROOT / "db" / "loader" / "data" / "parsed" / "university" / "komazawa" / "2026",
+            REPO_ROOT.parent / "course-navigator-ingestion" / "data" / "parsed" / "university" / "komazawa" / "2026",
             Path("/komazawa_data"),
             Path("/tmp/komazawa_data"),
         ]
@@ -39,10 +40,11 @@ def resolve_kansai_data_dir() -> Path:
     env_dir = os.getenv("EVAL_DATA_DIR") or os.getenv("KANSAI_DATA_DIR")
     if env_dir:
         return Path(env_dir)
-    repo_candidate = REPO_ROOT / "ingestion" / "data" / "parsed" / "university" / "kansai" / "2026"
-    if repo_candidate.exists():
-        return repo_candidate
-    container_candidate = Path("/kansai_data")
-    if container_candidate.exists():
-        return container_candidate
-    return repo_candidate
+    for candidate in (
+        REPO_ROOT / "db" / "loader" / "data" / "parsed" / "university" / "kansai" / "2026",
+        REPO_ROOT.parent / "course-navigator-ingestion" / "data" / "parsed" / "university" / "kansai" / "2026",
+        Path("/kansai_data"),
+    ):
+        if candidate.exists():
+            return candidate
+    return REPO_ROOT / "db" / "loader" / "data" / "parsed" / "university" / "kansai" / "2026"

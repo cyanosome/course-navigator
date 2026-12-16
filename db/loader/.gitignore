@@ -1,0 +1,27 @@
+# ==========================================
+# Loader Data Directory (Copyright & IP Protection)
+# ==========================================
+# Parsed datasets are fetched from private GitHub Releases via `make fetch-data`
+data/parsed/*
+!data/parsed/.gitkeep
+
+# Virtual Environment
+.venv/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*.class
+.pytest_cache/
+
+# UV Cache
+.uv/
+
+# Environment Variables
+.env
+.env.*
+
+# Logs & Temporary files
+logs/
+*.log
+tmp/
