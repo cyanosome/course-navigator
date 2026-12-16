@@ -8,7 +8,7 @@ Integrates 4 parsed sources into canonical specialized course nodes:
 
 Outputs:
   - `ingestion/data/parsed/university/komazawa/2026/gms_specialized_courses_master.json`
-  - `docs/reports/gms_specialized_nodes_integration_report.md`
+  - `experiments/exp04_komazawa_gms_2026/docs/gms_specialized_nodes_integration_report.md`
 """
 
 from __future__ import annotations

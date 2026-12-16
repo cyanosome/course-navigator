@@ -9,7 +9,7 @@ Builds edge candidates without vector-similarity heuristics:
 
 Outputs:
   - `ingestion/data/parsed/university/komazawa/2026/gms_edge_candidates.json`
-  - `docs/reports/gms_edge_candidates_for_llm.md`
+  - `experiments/exp04_komazawa_gms_2026/docs/gms_edge_candidates_for_llm.md`
 """
 
 from __future__ import annotations

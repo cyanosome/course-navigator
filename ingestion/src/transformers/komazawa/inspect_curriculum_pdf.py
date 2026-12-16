@@ -3,7 +3,7 @@
 Validates what can be deterministically extracted from the PDF geometry and table layout
 using `pdfplumber`, compares against the legacy `pypdf` matrix parser, and outputs:
   1. JSON inspection payload
-  2. Observed-data report & Neo4j Node/Edge Design Decision (`docs/reports/gms_pdf_inspection_report.md`)
+  2. Observed-data report & Neo4j Node/Edge Design Decision (`experiments/exp04_komazawa_gms_2026/docs/gms_pdf_inspection_report.md`)
 """
 
 from __future__ import annotations

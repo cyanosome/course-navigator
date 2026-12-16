@@ -5,7 +5,7 @@
 印は3つ: payload_missing:<項目>（要る項目が無いか型が違う）、payload_invalid:<項目>（任意の項目の形が違う）、
 payload_unknown:<項目>（決まった値の一覧に無い値）。
 診断と微修正・履修状況のイベント（11/7）の要る項目は、事前登録 Study 1
-（docs/experiments/2026-11-07_prereg_study1_diag-ab.md）の 4章・6.2 の指標に要るものにした。
+（experiments/exp02_study1_diag_ab/docs/2026-11-07_prereg_study1_diag-ab.md）の 4章・6.2 の指標に要るものにした。
 """
 
 import json
