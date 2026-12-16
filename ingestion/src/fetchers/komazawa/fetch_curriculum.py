@@ -370,10 +370,92 @@ def fetch_all_curriculums(
     return summary
 
 
+def resolve_url_target(url: str) -> Dict[str, str]:
+    """Resolve a curriculum PDF URL to canonical metadata and target filename."""
+    clean_url = url.strip()
+    for item in TARGET_CURRICULUM_FILES:
+        if item["url"] == clean_url:
+            return item
+    filename = Path(clean_url.split("?", 1)[0]).name
+    if not filename.lower().endswith(".pdf"):
+        raise ValueError(f"Expected a PDF URL, got: {url!r}")
+    return {
+        "id": Path(filename).stem,
+        "faculty": "unknown",
+        "department": "unknown",
+        "name": filename,
+        "category": "curriculum",
+        "url": clean_url,
+    }
+
+
+def fetch_curriculum_by_url(
+    url: str,
+    *,
+    force: bool = False,
+    base_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Fetch a single curriculum PDF by URL into the canonical Komazawa curriculum directory."""
+    item = resolve_url_target(url)
+    target_base = base_dir or RAW_BASE_DIR
+    curriculum_dir = target_base / item["category"]
+    curriculum_dir.mkdir(parents=True, exist_ok=True)
+    dest = curriculum_dir / item["name"]
+
+    if force and dest.exists():
+        dest.unlink()
+
+    headers = {
+        "User-Agent": "CourseNavigator-Ingestion/0.1.0 (Academic Research; https://github.com/cyanosome/course-navigator)",
+    }
+    with httpx.Client(headers=headers) as client:
+        downloaded = download_file(item["url"], dest, client)
+
+    record = {
+        "id": item["id"],
+        "faculty": item["faculty"],
+        "department": item["department"],
+        "name": item["name"],
+        "category": item["category"],
+        "url": item["url"],
+        "size_bytes": dest.stat().st_size,
+        "sha256": calculate_sha256(dest),
+        "downloaded": downloaded,
+        "dest_path": str(dest),
+    }
+
+    manifest_path = curriculum_dir / "manifest.json"
+    existing: List[Dict[str, Any]] = []
+    if manifest_path.exists():
+        try:
+            existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing = []
+    by_id = {entry["id"]: entry for entry in existing if "id" in entry}
+    by_id[item["id"]] = {k: v for k, v in record.items() if k not in ("downloaded", "dest_path")}
+    manifest_path.write_text(
+        json.dumps(list(by_id.values()), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return record
+
+
 def main() -> None:
     """CLI entrypoint for curriculum fetcher."""
-    force = "--force" in sys.argv or "--overwrite" in sys.argv or "-f" in sys.argv
-    summary = fetch_all_curriculums(force=force)
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Fetch Komazawa University curriculum PDF(s).")
+    parser.add_argument("--url", type=str, default=None, help="Fetch a single curriculum PDF URL into canonical path")
+    parser.add_argument("--force", "--overwrite", "-f", action="store_true", help="Re-download existing file(s)")
+    parser.add_argument("--base-dir", type=Path, default=None, help="Override raw base directory")
+    args = parser.parse_args()
+
+    if args.url:
+        rec = fetch_curriculum_by_url(args.url, force=args.force, base_dir=args.base_dir)
+        print(json.dumps(rec, ensure_ascii=False, indent=2))
+        return
+
+    summary = fetch_all_curriculums(force=args.force, base_dir=args.base_dir)
     if summary["failed"] > 0:
         logger.error("%d files failed to download.", summary["failed"])
         sys.exit(1)

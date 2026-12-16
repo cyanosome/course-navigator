@@ -76,14 +76,16 @@ class PostgresRequirementsLoader:
                         general_education_credits, general_designated_credits,
                         foreign_language_credits, foreign_lang_first_credits, foreign_lang_second_credits,
                         major_credits, major_required_credits, major_elective_required_credits,
-                        thesis_requirements, rules_notes
+                        thesis_requirements, rules_notes,
+                        annual_credit_cap, online_credit_cap, wide_elective_credits, elective_required_groups_json
                     ) VALUES (
                         %(requirement_id)s, %(academic_year)s, %(faculty_code)s, %(faculty_name)s,
                         %(department_code)s, %(department_name)s, %(total_credits)s,
                         %(general_education_credits)s, %(general_designated_credits)s,
                         %(foreign_language_credits)s, %(foreign_lang_first_credits)s, %(foreign_lang_second_credits)s,
                         %(major_credits)s, %(major_required_credits)s, %(major_elective_required_credits)s,
-                        %(thesis_requirements)s, %(rules_notes)s
+                        %(thesis_requirements)s, %(rules_notes)s,
+                        %(annual_credit_cap)s, %(online_credit_cap)s, %(wide_elective_credits)s, %(elective_required_groups_json)s
                     )
                     ON CONFLICT (requirement_id) DO UPDATE SET
                         total_credits = EXCLUDED.total_credits,
@@ -96,7 +98,11 @@ class PostgresRequirementsLoader:
                         major_required_credits = EXCLUDED.major_required_credits,
                         major_elective_required_credits = EXCLUDED.major_elective_required_credits,
                         thesis_requirements = EXCLUDED.thesis_requirements,
-                        rules_notes = EXCLUDED.rules_notes;
+                        rules_notes = EXCLUDED.rules_notes,
+                        annual_credit_cap = EXCLUDED.annual_credit_cap,
+                        online_credit_cap = EXCLUDED.online_credit_cap,
+                        wide_elective_credits = EXCLUDED.wide_elective_credits,
+                        elective_required_groups_json = EXCLUDED.elective_required_groups_json;
                     """,
                     {
                         "requirement_id": grad_data["requirement_id"],
@@ -116,6 +122,10 @@ class PostgresRequirementsLoader:
                         "major_elective_required_credits": grad_data["major_elective_required_credits"],
                         "thesis_requirements": Jsonb(grad_data["thesis_requirements"]),
                         "rules_notes": grad_data.get("rules_notes", []),
+                        "annual_credit_cap": grad_data.get("annual_credit_cap"),
+                        "online_credit_cap": grad_data.get("online_credit_cap"),
+                        "wide_elective_credits": grad_data.get("wide_elective_credits", 0.0),
+                        "elective_required_groups_json": Jsonb(grad_data.get("elective_required_groups") or {}),
                     },
                 )
                 logger.info("Upserted graduation requirement: %s", grad_data["requirement_id"])
@@ -132,6 +142,7 @@ class PostgresRequirementsLoader:
                     assigned_year = item.get("assigned_year")
                     bulletin_code = item.get("bulletin_code")
                     field_cat = item.get("field_category")
+                    el_group = item.get("elective_required_group")
 
                     for s_id in item.get("matched_syllabus_ids", []):
                         records_to_insert.append((
@@ -144,6 +155,7 @@ class PostgresRequirementsLoader:
                             assigned_year,
                             bulletin_code,
                             field_cat,
+                            el_group,
                         ))
 
                 if records_to_insert:
@@ -152,15 +164,16 @@ class PostgresRequirementsLoader:
                         INSERT INTO course_requirements (
                             syllabus_id, department_code, department_name,
                             subject_name_bulletin, requirement_type, credits,
-                            assigned_year, bulletin_code, field_category
-                        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                            assigned_year, bulletin_code, field_category, elective_required_group
+                        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                         ON CONFLICT (syllabus_id, department_code) DO UPDATE SET
                             subject_name_bulletin = EXCLUDED.subject_name_bulletin,
                             requirement_type = EXCLUDED.requirement_type,
                             credits = EXCLUDED.credits,
                             assigned_year = EXCLUDED.assigned_year,
                             bulletin_code = EXCLUDED.bulletin_code,
-                            field_category = EXCLUDED.field_category;
+                            field_category = EXCLUDED.field_category,
+                            elective_required_group = EXCLUDED.elective_required_group;
                         """,
                         records_to_insert,
                     )

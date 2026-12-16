@@ -29,8 +29,20 @@ def create_requirements_tables(conn: psycopg.Connection) -> None:
                 major_elective_required_credits NUMERIC(4,1) NOT NULL,
                 thesis_requirements JSONB NOT NULL,
                 rules_notes TEXT[] DEFAULT '{}',
+                annual_credit_cap INTEGER,
+                online_credit_cap INTEGER,
+                wide_elective_credits NUMERIC(4,1) DEFAULT 0.0,
+                elective_required_groups_json JSONB DEFAULT '{}'::jsonb,
                 created_at TIMESTAMPTZ DEFAULT NOW()
             );
+            """
+        )
+        cur.execute(
+            """
+            ALTER TABLE graduation_requirements ADD COLUMN IF NOT EXISTS annual_credit_cap INTEGER;
+            ALTER TABLE graduation_requirements ADD COLUMN IF NOT EXISTS online_credit_cap INTEGER;
+            ALTER TABLE graduation_requirements ADD COLUMN IF NOT EXISTS wide_elective_credits NUMERIC(4,1) DEFAULT 0.0;
+            ALTER TABLE graduation_requirements ADD COLUMN IF NOT EXISTS elective_required_groups_json JSONB DEFAULT '{}'::jsonb;
             """
         )
 
@@ -47,9 +59,15 @@ def create_requirements_tables(conn: psycopg.Connection) -> None:
                 assigned_year INTEGER,
                 bulletin_code VARCHAR(50),
                 field_category VARCHAR(50),
+                elective_required_group VARCHAR(16),
                 created_at TIMESTAMPTZ DEFAULT NOW(),
                 PRIMARY KEY (syllabus_id, department_code)
             );
+            """
+        )
+        cur.execute(
+            """
+            ALTER TABLE course_requirements ADD COLUMN IF NOT EXISTS elective_required_group VARCHAR(16);
             """
         )
 

@@ -21,6 +21,7 @@ from psycopg.types.json import Jsonb
 from src.loaders.postgres.db import get_connection
 from src.loaders.postgres.schema import create_courses_table
 from src.loaders.postgres.verify_data import diff_with_json
+from src.schema.canonical_graph import generate_uuidv7
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 DEFAULT_JSON_PATH = (
@@ -36,6 +37,8 @@ DEFAULT_JSON_PATH = (
 UPSERT_COURSE_SQL = """
 INSERT INTO courses (
     syllabus_id,
+    course_uuid,
+    university_code,
     academic_year,
     course_code,
     timetable_code,
@@ -73,8 +76,12 @@ INSERT INTO courses (
     reference_notes,
     notes,
     detail_url,
-    relative_ref_path
+    relative_ref_path,
+    delivery_mode,
+    registration_method,
+    paired_slots
 ) VALUES (
+    %s, %s, %s, %s, %s,
     %s, %s, %s, %s, %s,
     %s, %s, %s, %s, %s,
     %s, %s, %s, %s, %s,
@@ -85,6 +92,8 @@ INSERT INTO courses (
     %s, %s, %s, %s
 )
 ON CONFLICT (syllabus_id) DO UPDATE SET
+    course_uuid = COALESCE(courses.course_uuid, EXCLUDED.course_uuid),
+    university_code = COALESCE(EXCLUDED.university_code, courses.university_code),
     academic_year = EXCLUDED.academic_year,
     course_code = EXCLUDED.course_code,
     timetable_code = EXCLUDED.timetable_code,
@@ -123,6 +132,9 @@ ON CONFLICT (syllabus_id) DO UPDATE SET
     notes = EXCLUDED.notes,
     detail_url = EXCLUDED.detail_url,
     relative_ref_path = EXCLUDED.relative_ref_path,
+    delivery_mode = EXCLUDED.delivery_mode,
+    registration_method = EXCLUDED.registration_method,
+    paired_slots = EXCLUDED.paired_slots,
     updated_at = CURRENT_TIMESTAMP;
 """
 
@@ -165,13 +177,18 @@ class PostgresCourseLoader:
         self.close()
 
     @staticmethod
-    def entry_to_row(entry: Dict[str, Any]) -> Tuple[Any, ...]:
-        """Convert a single course dict to the 39-column tuple for UPSERT_COURSE_SQL."""
+    def entry_to_row(entry: Dict[str, Any], university_code: Optional[str] = None) -> Tuple[Any, ...]:
+        """Convert a single course dict to the 44-column tuple for UPSERT_COURSE_SQL."""
         instructors = entry.get("instructors") or []
         schedule_sessions = entry.get("schedule_sessions") or []
+        paired_slots = entry.get("paired_slots") or []
+        course_uuid = entry.get("course_uuid") or str(generate_uuidv7())
+        univ_code = entry.get("university_code") or university_code
 
         return (
             entry.get("syllabus_id"),
+            course_uuid,
+            univ_code,
             entry.get("academic_year"),
             entry.get("course_code"),
             entry.get("timetable_code"),
@@ -210,6 +227,9 @@ class PostgresCourseLoader:
             entry.get("notes"),
             entry.get("detail_url"),
             entry.get("relative_ref_path"),
+            entry.get("delivery_mode"),
+            entry.get("registration_method"),
+            Jsonb(paired_slots),
         )
 
     def load_from_json(

@@ -4,16 +4,11 @@ Responsible for ingesting structured course and curriculum data into target data
 (e.g., Neo4j Graph Database, PostgreSQL Relational Database).
 """
 
-from src.loaders.graph.loader import (
-    get_driver,
-    ensure_constraints,
-    load_courses_batch,
-    load_from_file,
-)
+from src.loaders.graph.curriculum_loader import Neo4jCurriculumLoader, GraphLoadReport
+from src.loaders.graph.requirements_loader import Neo4jRequirementsLoader
 
 __all__ = [
-    "get_driver",
-    "ensure_constraints",
-    "load_courses_batch",
-    "load_from_file",
+    "Neo4jCurriculumLoader",
+    "Neo4jRequirementsLoader",
+    "GraphLoadReport",
 ]
