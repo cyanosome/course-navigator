@@ -3,7 +3,7 @@
 - **ステータス**: 提案中 (Proposed)
 - **起票日**: 2026-11-10
 - **決定者 / 議論の場**: cyanosome, Antigravity
-- **関連リンク**: [ADR-0002](0002-use-polyglot-persistence-postgres-and-neo4j.md), [ADR-0016](0016-neo4j-curriculum-dag-and-course-loader-architecture.md), [ADR-0017](0017-postgres-schema-and-verification-tool-for-course-ingestion.md), `docs/experiments/vector-vs-graph-evaluation.md`
+- **関連リンク**: [ADR-0002](0002-use-polyglot-persistence-postgres-and-neo4j.md), [ADR-0016](0016-neo4j-curriculum-dag-and-course-loader-architecture.md), [ADR-0017](0017-postgres-schema-and-verification-tool-for-course-ingestion.md), `experiments/exp03_kansai_2026/reports/vector-vs-graph-evaluation.md`
 
 ---
 
@@ -16,7 +16,7 @@
 
 2. **マルチ大学・オントロジー統合への展開課題**:
    - 今後のロードマップにおいて、長崎大学、駒澤大学、関西大学など **「複数大学のシラバスデータを同一データベース基盤へ同居させる」** 計画が存在する。
-   - さらに、「ACM/IEEE CS2023 国際標準オントロジー」を共通ハブとし、大学シラバスと学外Web公開教材（Coursera、edX 等）を有機的に結びつける多層知識グラフの構築を目標としている（`docs/experiments/vector-vs-graph-evaluation.md`）。
+   - さらに、「ACM/IEEE CS2023 国際標準オントロジー」を共通ハブとし、大学シラバスと学外Web公開教材（Coursera、edX 等）を有機的に結びつける多層知識グラフの構築を目標としている（`experiments/exp03_kansai_2026/reports/vector-vs-graph-evaluation.md`）。
 
 ### 課題と分析・意見 (Opinions / Assessment)
 - **大学ローカル採番への依存リスク**:
