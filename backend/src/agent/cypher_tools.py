@@ -39,8 +39,8 @@ async def search_courses_hybrid(query: str, top_k: int = 5) -> dict[str, Any]:
         return {"results": [], "error": "Neo4j ドライバが初期化されていません。"}
 
     try:
-        query_embedding = await embedding.get_embedding(query)
         async with driver.session() as session:
+            query_embedding = await embedding.get_embedding(query, session=session)
             items = await cypher_search_repo.search_hybrid(
                 session=session,
                 query_embedding=query_embedding,

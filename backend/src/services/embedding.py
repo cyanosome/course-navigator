@@ -6,7 +6,9 @@ and integrates standalone CLI diagnostics.
 
 import argparse
 import asyncio
+from dataclasses import dataclass
 import logging
+import math
 import os
 import sys
 from typing import Any, Dict, List, Optional
@@ -20,10 +22,40 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
 DEFAULT_DIMENSION = 768
+DEFAULT_INDEX_NAME = "course_embedding_index"
+
+
+@dataclass(frozen=True)
+class EmbeddingProfile:
+    embedding_key: str
+    provider: str
+    model: str
+    dimension: int
+    similarity: str = "cosine"
+    query_task_type: Optional[str] = None
+    normalized: bool = True
+
+
+EMBEDDING_PROFILES: Dict[str, EmbeddingProfile] = {
+    "google-genai:gemini-embedding-001:d768:cosine:norm": EmbeddingProfile(
+        embedding_key="google-genai:gemini-embedding-001:d768:cosine:norm",
+        provider="google-genai",
+        model="gemini-embedding-001",
+        dimension=768,
+        similarity="cosine",
+        query_task_type=None,
+        normalized=True,
+    ),
+}
 
 
 class GeminiApiUnavailableError(RuntimeError):
     """Raised when Gemini Embedding API is unreachable or returns an error."""
+    pass
+
+
+class EmbeddingSpaceMismatchError(GeminiApiUnavailableError):
+    """Raised when Neo4j EmbeddingSpace is incompatible with Backend embedding configuration."""
     pass
 
 
@@ -98,6 +130,8 @@ class EmbeddingService:
         api_key: Optional[str] = None,
         model: str = DEFAULT_EMBEDDING_MODEL,
         dimension: int = DEFAULT_DIMENSION,
+        task_type: Optional[str] = None,
+        normalized: bool = True,
     ):
         if api_key is not None:
             raw_key = api_key
@@ -105,7 +139,9 @@ class EmbeddingService:
             raw_key = os.getenv("GEMINI_API_KEY") or getattr(config, "GEMINI_API_KEY", "")
         self.api_key = sanitize_key(raw_key)
         self.model = model.removeprefix("models/")
-        self.dimension = dimension
+        self.dimension = int(dimension)
+        self.task_type = task_type
+        self.normalized = normalized
         self._client: Optional[genai.Client] = None
 
     @property
@@ -120,10 +156,21 @@ class EmbeddingService:
         return self._client
 
     def _get_embed_config(self) -> Any:
-        """Create EmbedContentConfig enforcing output dimension."""
+        """Create EmbedContentConfig enforcing output dimension (and optional task_type)."""
+        kwargs: Dict[str, Any] = {"output_dimensionality": self.dimension}
+        if self.task_type:
+            kwargs["task_type"] = self.task_type
         if hasattr(types, "EmbedContentConfig"):
-            return types.EmbedContentConfig(output_dimensionality=self.dimension)
-        return {"output_dimensionality": self.dimension}
+            return types.EmbedContentConfig(**kwargs)
+        return kwargs
+
+    def _maybe_normalize(self, values: List[float]) -> List[float]:
+        if not self.normalized:
+            return values
+        norm = math.sqrt(sum(v * v for v in values))
+        if norm == 0.0:
+            return values
+        return [v / norm for v in values]
 
     async def get_embedding(self, text: str) -> List[float]:
         """Generate embedding vector for a single query text asynchronously."""
@@ -143,7 +190,7 @@ class EmbeddingService:
                 raise GeminiApiUnavailableError(
                     f"Unexpected embedding dimension: expected {self.dimension}, got {len(values)}"
                 )
-            return values
+            return self._maybe_normalize(list(values))
 
         try:
             return await asyncio.to_thread(_call_sdk)
@@ -174,7 +221,7 @@ class EmbeddingService:
                     raise GeminiApiUnavailableError(
                         f"Unexpected embedding dimension: expected {self.dimension}, got {len(emb.values)}"
                     )
-                results.append(emb.values)
+                results.append(self._maybe_normalize(list(emb.values)))
             return results
 
         try:
@@ -189,7 +236,59 @@ class EmbeddingService:
 default_embedding_service = EmbeddingService()
 
 
-async def get_embedding(text: str) -> List[float]:
+async def resolve_embedding_service_for_session(
+    session: Any,
+    index_name: str = DEFAULT_INDEX_NAME,
+) -> EmbeddingService:
+    """Resolve EmbeddingService from Neo4j (:EmbeddingSpace) metadata with Fail-Fast validation."""
+    result = await session.run(
+        """
+        MATCH (es:EmbeddingSpace {index_name: $index_name})
+        RETURN es.embedding_key AS embedding_key,
+               es.provider AS provider,
+               es.model AS model,
+               es.dimension AS dimension,
+               es.query_task_type AS query_task_type,
+               es.normalized AS normalized
+        LIMIT 1;
+        """,
+        {"index_name": index_name},
+    )
+    record = await result.single()
+    if not record:
+        return default_embedding_service
+
+    embedding_key = record.get("embedding_key")
+    if isinstance(embedding_key, str) and embedding_key in EMBEDDING_PROFILES:
+        profile = EMBEDDING_PROFILES[embedding_key]
+        return EmbeddingService(
+            model=profile.model,
+            dimension=profile.dimension,
+            task_type=profile.query_task_type,
+            normalized=profile.normalized,
+        )
+
+    provider = record.get("provider")
+    model = record.get("model")
+    dimension = record.get("dimension")
+    if provider == "google-genai" and model and dimension:
+        return EmbeddingService(
+            model=str(model),
+            dimension=int(dimension),
+            task_type=record.get("query_task_type"),
+            normalized=bool(record.get("normalized", True)),
+        )
+
+    raise EmbeddingSpaceMismatchError(
+        f"Unsupported Neo4j EmbeddingSpace '{index_name}': "
+        f"embedding_key={embedding_key!r}, provider={provider!r}, model={model!r}, dimension={dimension!r}"
+    )
+
+
+async def get_embedding(text: str, session: Any = None) -> List[float]:
+    if session is not None:
+        service = await resolve_embedding_service_for_session(session)
+        return await service.get_embedding(text)
     return await default_embedding_service.get_embedding(text)
 
 

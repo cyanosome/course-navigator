@@ -34,7 +34,7 @@ async def search_courses(request_data: CourseSearchRequest, request: Request) ->
     async with driver.session() as session:
         if request_data.mode == SearchMode.HYBRID:
             try:
-                query_embedding = await embedding.get_embedding(request_data.query)
+                query_embedding = await embedding.get_embedding(request_data.query, session=session)
             except embedding.GeminiApiUnavailableError as e:
                 raise HTTPException(status_code=503, detail=str(e))
             results = await cypher_search_repo.search_hybrid(
