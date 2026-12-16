@@ -34,6 +34,17 @@ jobs:
       - run: uv run python -c "import api.main"
       - run: uv run pytest tests -q -m "not db and not llm"
 
+  experiments:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: experiments
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync
+      - run: uv run pytest -q -m "not db and not llm"
+
   docs:
     runs-on: ubuntu-latest
     steps:
