@@ -23,8 +23,7 @@
 ```text
 course-navigator/
 ├── backend/                        # 本番アプリ本体のみ（src/api, src/agent, src/course_core, seed/, tests/）
-├── db/                             # 本番・共通 DB 定義
-├── ingestion/                      # データ取得・パース・ロード
+├── db/                             # 本番・共通 DB 定義・投入ローダー（loader/）
 ├── docs/                           # アーキテクチャ・ADR・ロードマップ・フロントエンド設計文書
 └── experiments/                    # 実験用・単位完結基盤（トップレベルへ集約）
     ├── pyproject.toml              # 実験用依存定義（backend を editable 参照）

@@ -50,8 +50,8 @@ course-navigator/
 ├── db/                   # データベース層
 │   ├── compose.yaml      # DB層 Compose設定 (PostgreSQL, Neo4j + APOC)
 │   ├── postgres/         # PostgreSQL 設定・Dockerfile
-│   └── neo4j/            # Neo4j 設定・Dockerfile
-├── ingestion/            # シラバス・カリキュラムデータ収集・GraphRAG構築バッチ
+│   ├── neo4j/            # Neo4j 設定・Dockerfile
+│   └── loader/           # DB 投入ローダー & 整合性検証 CLI（データは別リポから取得）
 └── proxy/                # リバースプロキシ層 (Traefik v3.6)
     ├── compose.yaml      # Traefik Compose設定
     └── traefik.yaml      # ルーティング・SSL設定
