@@ -227,7 +227,7 @@ E1 の 7章には無いが、本文を E1 の画面（`redesign.md` 4〜8章と�
 1. **開いた時点で、最初の提案がもう出ている（操作0回）。** 学科の履修系統図から機械的に選んだ「まず見ておきたい科目」3件（系統図で多くの方向につながる枠の科目）を、理由つきで出す〔C23〕。好みはまだ聞かない。
 2. **好みは文章で聞かない。** 3年次の科目のまとまり（系統図の枠）をもとにした4つの「方向」から1タップで選ぶと（既定を含めてチップは5個）、その方向へ至る科目が1年→2年→3年の順に並ぶ。自由記述は任意で、入口の主役にしない。
 3. **どの提案にも「なぜ」の1行と根拠の種類を付ける。** 1タップでシラバスの抜粋・授業計画・原文リンク・前後の枠に届く。
-4. **入口の導線では LLM を待たせない。** 今の LLM 回答は、シード20科目での実測で中央値 約30秒（リポの `docs/experiments/2026-10-11_node-design-comparison.md`、LLM がグラフを探索する構成で 29.7 秒・32.9 秒）から1問 53〜93 秒（`docs/experiments/2026-10-11_test3-2-e2e.md`）かかる。関西大学の実データでは測っていない〔T3〕。学科1つ分の系統図は小さい（21枠・70科目・25本の線）ので、フロントに丸ごと持たせて即時に計算する。LLM は自由記述のときだけ使い、待つ間も他の操作ができるようにする。
+4. **入口の導線では LLM を待たせない。** 今の LLM 回答は、シード20科目での実測で中央値 約30秒（リポの `experiments/exp01_seed_and_nodes/docs/2026-10-11_node-design-comparison.md`、LLM がグラフを探索する構成で 29.7 秒・32.9 秒）から1問 53〜93 秒（`experiments/exp01_seed_and_nodes/docs/2026-10-11_test3-2-e2e.md`）かかる。関西大学の実データでは測っていない〔T3〕。学科1つ分の系統図は小さい（21枠・70科目・25本の線）ので、フロントに丸ごと持たせて即時に計算する。LLM は自由記述のときだけ使い、待つ間も他の操作ができるようにする。
 5. **バックエンドに新しく求める API は0。** ただし入口の導線には学科データ（取り込みの出力の JSON 2つ）の受け渡しが要り、この2つはリポに無い（著作権の方針で除外。未決 U2）〔T2〕。自由記述には、エージェントの関西大学データへの対応（9.3 の E1。origin/main にまだ無い）が要る〔T4〕。自由記述の回答を見やすくする任意の改善が1つある（B1）。
 
 コンペの審査での値: **K1 = 0**（学科入りのリンクから開いた場合。学科なしで開くと 1）、**K2 = 2**（審査役 A の数え方。学科データの受け渡しと E1 を数えた）。応募時の自己申告（K2 = 0）から改めた〔ED1〕。
@@ -636,7 +636,7 @@ S3 の途中で「この授業は難しい？」と打った場合は、送る�
 | 行き先は2つ | Material 3 のナビゲーションバーは3〜5個の行き先を想定している（Compose の NavigationBar の説明）。https://kotlinlang.org/api/compose-multiplatform/material3/androidx.compose.material3/-navigation-bar.html 。本案はその範囲より少ない。Material 3 を元にした SAP Fiori for Android の指針は2〜5個を認めている。https://www.sap.com/design-system/fiori-design-android/v26-1/components/m3-standard-components/navigation-bar/usage 。数合わせのために、使う頻度の低い画面（このAIについて）をナビに入れることはしない。2つの下部ナビが不自然に見える場合の代わりは「見出しの下に固定した2つのタブ」。ただし親指から遠いので第一案にはしない |
 | 「候補に入れる」はナビに置かない | タブバーは移動のためのもので、操作（アクション）のためのものではない（Apple Human Interface Guidelines, Tab bars）。https://developer.apple.com/design/human-interface-guidelines/tab-bars |
 | チャットを独立タブにしない | 独立させると、白紙の入力欄が1つの行き先として目立ち、言葉にできない人の行き止まりになる（3.5） |
-| 自分の言葉で探す欄を一覧のいちばん上に常に出す〔V2-36〕 | 入口のコンペ（今の形と3案、盲検の審査役2人）で、a が合計点で勝ち、「入口がすぐ分かる」「何を書けばよいか分かる」で2人とも1位にした（[実験報告](../experiments/2026-11-04_frontend-nl-entry-competition.md)）。検索は印でなく入力欄で見せる（NN/g「Search: Visible and Simple」。https://www.nngroup.com/articles/search-visible-and-simple/ ）。入力中にチップを隠すのはオーナーの指示（2026-11-04）で、審査で挙がった a の気がかり（書いているあいだも「おすすめ」が選ばれたままで紛らわしい、注意・［探す］・チップが上にたまる。同じ報告の 10.4）への手当てにもなる |
+| 自分の言葉で探す欄を一覧のいちばん上に常に出す〔V2-36〕 | 入口のコンペ（今の形と3案、盲検の審査役2人）で、a が合計点で勝ち、「入口がすぐ分かる」「何を書けばよいか分かる」で2人とも1位にした（[実験報告](competitions/2026-11-04_frontend-nl-entry-competition.md)）。検索は印でなく入力欄で見せる（NN/g「Search: Visible and Simple」。https://www.nngroup.com/articles/search-visible-and-simple/ ）。入力中にチップを隠すのはオーナーの指示（2026-11-04）で、審査で挙がった a の気がかり（書いているあいだも「おすすめ」が選ばれたままで紛らわしい、注意・［探す］・チップが上にたまる。同じ報告の 10.4）への手当てにもなる |
 
 **375px での配置**
 
@@ -1592,7 +1592,7 @@ v2 では一覧の＋から詳細を見ずに候補に入れられ、詳細は�
 ### 11.4 判定のしかた
 
 - 参加者は多くても数十人の見込みなので、割合だけでなく「x / n 人」で書く。
-- 目安は調査の前に決めて記録し（事前登録）、あとから変えない。リポの `docs/experiments/` の書き方（目的・仮説・環境・手順・結果・限界）にそろえる。
+- 目安は調査の前に決めて記録し（事前登録）、あとから変えない。リポの `experiments/` の書き方（目的・仮説・環境・手順・結果・限界）にそろえる。
 - この章の目安は UX の出来を見るためのもので、論文の仮説（グラフ構造の効果）の検定とは分ける。
 
 ---
@@ -1625,5 +1625,5 @@ v2 では一覧の＋から詳細を見ずに候補に入れられ、詳細は�
 
 リポ内の根拠（読み取り専用で確認。確定版では origin/main 14f8d57 を正とする。応募時は下の2つのブランチで見ていたが、どちらも origin/main に取り込み済み〔T1〕）:
 
-- API とエージェント（応募時は `origin/test/agent-communication`）: `backend/src/api/routers/agent.py`、`backend/src/agent/runner.py`、`backend/src/agent/schemas.py`、`backend/src/agent/prompts/compose_answer.md`、`backend/src/agent/intent_rules.py`、`docs/experiments/2026-10-11_test3-2-e2e.md`、`docs/experiments/2026-10-11_node-design-comparison.md`〔T3〕
+- API とエージェント（応募時は `origin/test/agent-communication`）: `backend/src/api/routers/agent.py`、`backend/src/agent/runner.py`、`backend/src/agent/schemas.py`、`backend/src/agent/prompts/compose_answer.md`、`backend/src/agent/intent_rules.py`、`experiments/exp01_seed_and_nodes/docs/2026-10-11_test3-2-e2e.md`、`experiments/exp01_seed_and_nodes/docs/2026-10-11_node-design-comparison.md`〔T3〕
 - 取り込み（応募時は `origin/dev/ingestion-kansai`）: `docs/adr/0016-neo4j-curriculum-dag-and-course-loader-architecture.md`、`ingestion/src/transformers/kansai/curriculum_tree_parser.py`、`ingestion/src/transformers/kansai/schema.py`、`ingestion/tests/test_curriculum_tree_parser.py`、`ingestion/.gitignore`〔T2〕

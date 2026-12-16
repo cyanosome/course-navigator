@@ -2,7 +2,7 @@
 
 コースナビ（大学1年生向けの履修選択支援 AI。スマホと PC の日本語 Web アプリ）の DESIGN.md コンペで、審査を機械的に進めるための道具一式。依頼主の要望は「Claude などでよく使われるフォントやデザインは使わない。書体と色は、使う理由を検証してから採用する」。
 
-このフォルダ（`frontend/tools/design-check/`）は、2026-11-03 のデザインシステム・コンペの作業フォルダから写したもの。コンペの経緯と結果は `docs/experiments/2026-11-03_frontend-design-competition.md`、確定したデザインシステムは `docs/frontend/DESIGN.md` にある。根拠の元データ（`_evidence/`）とフォントのファイルはリポに入れていない。
+このフォルダ（`frontend/tools/design-check/`）は、2026-11-03 のデザインシステム・コンペの作業フォルダから写したもの。コンペの経緯と結果は `docs/frontend/competitions/2026-11-03_frontend-design-competition.md`、確定したデザインシステムは `docs/frontend/DESIGN.md` にある。根拠の元データ（`_evidence/`）とフォントのファイルはリポに入れていない。
 
 ## ファイル
 
