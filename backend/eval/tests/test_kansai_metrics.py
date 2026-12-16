@@ -3,14 +3,20 @@
 import pytest
 
 from eval.kansai_metrics import (
+    bpref,
+    condensed_ndcg_at_k,
     csr_at_k,
+    deduplicate_by_subject,
     forbidden_at_k,
+    judged_at_k,
     match_semester,
     match_year,
     ndcg_at_k,
     ppc_at_k,
     pvr_at_k,
     recall_at_k,
+    residual_at_k,
+    seminar_violation_rate,
 )
 
 
@@ -62,3 +68,20 @@ def test_ppc_csr_and_forbidden():
     assert match_year("１〜４年次", "２年次") is True
     assert match_semester("通年", "春") is True
     assert csr_at_k(["C1", "C2", "C3"], meta, "２年次", "春", k=3) == pytest.approx(2 / 3)
+
+
+def test_subject_dedup_incomplete_metrics_and_seminar_violation():
+    sid_map = {"c1": "S1", "c2": "S1", "c3": "S2", "c4": "S3"}
+    assert deduplicate_by_subject(["c1", "c2", "c3", "c4"], sid_map) == ["S1", "S2", "S3"]
+
+    grades = {"S1": 2, "S2": 1, "S3": 0}
+    judged = {"S1", "S2", "S3"}
+    ranked = ["U1", "S1", "U2", "S2", "S3"]
+
+    assert judged_at_k(ranked, judged, k=4) == pytest.approx(0.5)
+    # Condensed list removes U1, U2 -> ["S1", "S2", "S3"], which is ideal for {S1:2, S2:1, S3:0}
+    assert condensed_ndcg_at_k(ranked, grades, judged, k=4) == pytest.approx(1.0)
+    assert residual_at_k(ranked, grades, judged, k=4, max_grade=2) > 0.0
+    assert residual_at_k(["S1", "S2", "S3"], grades, judged, k=3, max_grade=2) == pytest.approx(0.0)
+    assert bpref(ranked, grades, judged) == pytest.approx(1.0)
+    assert seminar_violation_rate(["c1", "sem1", "c3", "sem2"], {"sem1", "sem2"}, k=4) == pytest.approx(0.5)

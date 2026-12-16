@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from typing import Any
@@ -37,20 +38,33 @@ def _to_float(val: Any) -> float:
     return float(val)
 
 
-def _extract_slots(term_schedule: str | None) -> list[str]:
-    if not term_schedule:
-        return []
-    return [f"{m.group(1)}{m.group(2)}" for m in _SLOT_TOKEN_RE.finditer(str(term_schedule))]
+def _extract_slots(term_schedule: str | None, paired_slots: Any = None) -> list[str]:
+    slots: list[str] = []
+    if term_schedule:
+        slots.extend(f"{m.group(1)}{m.group(2)}" for m in _SLOT_TOKEN_RE.finditer(str(term_schedule)))
+    if paired_slots:
+        if isinstance(paired_slots, str):
+            try:
+                paired_slots = json.loads(paired_slots)
+            except Exception:
+                paired_slots = [paired_slots]
+        if isinstance(paired_slots, (list, tuple)):
+            for ps in paired_slots:
+                for m in _SLOT_TOKEN_RE.finditer(str(ps).replace("・", "")):
+                    tok = f"{m.group(1)}{m.group(2)}"
+                    if tok not in slots:
+                        slots.append(tok)
+    return slots
 
 
-def _expand_semesters(semester: str | None) -> list[str]:
+def _expand_semesters(semester: str | None, *, use_zenki_kouki: bool = False) -> list[str]:
     s = (semester or "").strip()
     if s == "通年":
-        return ["春", "秋"]
-    if "春" in s:
-        return ["春"]
-    if "秋" in s:
-        return ["秋"]
+        return ["前期", "後期"] if use_zenki_kouki else ["春", "秋"]
+    if "前期" in s or "春" in s:
+        return ["前期"] if use_zenki_kouki else ["春"]
+    if "後期" in s or "秋" in s:
+        return ["後期"] if use_zenki_kouki else ["秋"]
     return [s] if s else []
 
 
@@ -58,11 +72,11 @@ def _classify_credit_bucket(row: Mapping[str, Any]) -> str:
     """科目行と course_requirements メタデータから単位バケットを決定論的に分類する。"""
     req_type = row.get("requirement_type") or row.get("kind")
     bcode = str(row.get("bulletin_code") or "")
-    field = row.get("field_category")
+    field = str(row.get("field_category") or "")
     name = str(row.get("subject_name") or "")
 
-    # 一般教養・指定科目 (bulletin_code が GEC* または field_category が付与された基盤科目)
-    if bcode.startswith("GEC") or field:
+    # 一般教養・指定科目 (関西大: bulletin_code が GEC* または 専門以外の field_category)
+    if bcode.startswith("GEC") or (field and not field.startswith("【専門") and not field.startswith("【卒業")):
         return "general_designated"
     if req_type == "required":
         return "major_required"
@@ -128,19 +142,33 @@ def compute_plan_status(
         k: round(comp_totals[k] + plan_totals[k], 1) for k in comp_totals
     }
 
-    # rules_notes: 指定科目 12 単位超過分は専門選択科目に算入できる
-    gen_des_req = _to_float(grad_req.get("general_designated_credits") or 12.0)
-    excess_gen_des = max(0.0, round(projected["general_designated"] - gen_des_req, 1))
-    projected_major_elective_effective = round(projected["major_elective"] + excess_gen_des, 1)
+    dept_code = str(grad_req.get("department_code") or "031")
+    is_gms = dept_code == "GM"
 
-    total_req = _to_float(grad_req.get("total_credits") or 128.0)
-    gen_total_req = _to_float(grad_req.get("general_education_credits") or 20.0)
-    fl_req = _to_float(grad_req.get("foreign_language_credits") or 12.0)
-    major_req_total = _to_float(grad_req.get("major_credits") or 96.0)
-    major_compulsory_req = _to_float(grad_req.get("major_required_credits") or 53.0)
-    major_el_req_req = _to_float(grad_req.get("major_elective_required_credits") or 30.0)
+    # rules_notes: 指定科目超過分(関西) / 選択必修超過分→選択→広域選択(駒澤GMS)
+    gen_des_req = _to_float(grad_req.get("general_designated_credits") or (0.0 if is_gms else 12.0))
+    total_req = _to_float(grad_req.get("total_credits") or (132.0 if is_gms else 128.0))
+    gen_total_req = _to_float(grad_req.get("general_education_credits") or (14.0 if is_gms else 20.0))
+    fl_req = _to_float(grad_req.get("foreign_language_credits") or (0.0 if is_gms else 12.0))
+    major_req_total = _to_float(grad_req.get("major_credits") or (98.0 if is_gms else 96.0))
+    major_compulsory_req = _to_float(grad_req.get("major_required_credits") or (22.0 if is_gms else 53.0))
+    major_el_req_req = _to_float(grad_req.get("major_elective_required_credits") or (12.0 if is_gms else 30.0))
 
-    projected_gen_effective = round(min(projected["general_designated"], gen_des_req) + projected["general_other"], 1)
+    if is_gms:
+        excess_gen_des = 0.0
+        excess_el_req = max(0.0, round(projected["major_elective_required"] - major_el_req_req, 1))
+        projected_major_elective_effective = round(projected["major_elective"] + excess_el_req, 1)
+        major_elective_target = max(0.0, round(major_req_total - major_compulsory_req - major_el_req_req, 1))
+        wide_req = _to_float(grad_req.get("wide_elective_credits") or 20.0)
+        wide_earned = max(0.0, round(projected_major_elective_effective - major_elective_target, 1))
+        projected_gen_effective = round(projected["general_designated"] + projected["general_other"], 1)
+    else:
+        excess_gen_des = max(0.0, round(projected["general_designated"] - gen_des_req, 1))
+        projected_major_elective_effective = round(projected["major_elective"] + excess_gen_des, 1)
+        wide_req = 0.0
+        wide_earned = 0.0
+        projected_gen_effective = round(min(projected["general_designated"], gen_des_req) + projected["general_other"], 1)
+
     projected_major_total = round(
         projected["major_required"] + projected["major_elective_required"] + projected_major_elective_effective,
         1,
@@ -155,6 +183,8 @@ def compute_plan_status(
         "major_required_credits": max(0.0, round(major_compulsory_req - projected["major_required"], 1)),
         "major_elective_required_credits": max(0.0, round(major_el_req_req - projected["major_elective_required"], 1)),
     }
+    if is_gms:
+        remaining["wide_elective_credits"] = max(0.0, round(wide_req - wide_earned, 1))
 
     # 未達必修 / 未達選択必修・特別研究着手要件の集計
     comp_sids = {str(r["syllabus_id"]) for r in completed_rows}
@@ -211,7 +241,10 @@ def compute_plan_status(
         missing_mandatory = [
             req_name
             for req_name in mandatory
-            if not any(req_name in tn for tn in taken_names)
+            if not any(
+                unicodedata.normalize("NFKC", req_name).lower() in unicodedata.normalize("NFKC", tn).lower()
+                for tn in taken_names
+            )
         ]
         cond_courses = unearned_count <= max_courses
         cond_credits = unearned_credits <= max_credits
@@ -243,11 +276,12 @@ def compute_plan_status(
         taken_names=proj_names,
     )
 
-    # 時間割（planned_rows）の空きコマ・曜限重複チェック
-    occupied: dict[str, dict[str, list[dict[str, Any]]]] = {"春": defaultdict(list), "秋": defaultdict(list)}
+    # 時間割（planned_rows）の空きコマ・曜限重複チェック（週2回 paired_slots 対応）
+    sem_keys = ("前期", "後期") if is_gms else ("春", "秋")
+    occupied: dict[str, dict[str, list[dict[str, Any]]]] = {s: defaultdict(list) for s in sem_keys}
     for r in planned_rows:
-        sems = _expand_semesters(r.get("semester"))
-        slots = _extract_slots(r.get("term_schedule"))
+        sems = _expand_semesters(r.get("semester"), use_zenki_kouki=is_gms)
+        slots = _extract_slots(r.get("term_schedule"), r.get("paired_slots"))
         for sem in sems:
             if sem not in occupied:
                 occupied[sem] = defaultdict(list)
@@ -262,19 +296,80 @@ def compute_plan_status(
 
     conflicts: list[dict[str, Any]] = []
     free_slots: dict[str, list[str]] = {}
-    for sem in ("春", "秋"):
+    for sem in sem_keys:
         sem_occ = occupied.get(sem, {})
         free_slots[sem] = [sl for sl in _ALL_STANDARD_SLOTS if sl not in sem_occ]
         for sl, entries in sorted(sem_occ.items()):
             if len(entries) > 1:
                 conflicts.append({"semester": sem, "slot": sl, "courses": entries})
 
+    # 選択必修①〜④、年間上限、オンライン68単位上限、抽選/登録方法リスク（RDB制約値から計算）
+    el_groups_req = grad_req.get("elective_required_groups_json") or {}
+    if isinstance(el_groups_req, str):
+        el_groups_req = json.loads(el_groups_req)
+    el_groups_status: dict[str, dict[str, float]] = {}
+    if el_groups_req:
+        earned_by_grp: dict[str, float] = defaultdict(float)
+        for r in (*completed_rows, *planned_rows):
+            grp = str(r.get("elective_required_group") or "").strip()
+            if grp:
+                earned_by_grp[grp] = round(earned_by_grp[grp] + _to_float(r.get("credits")), 1)
+        for grp, req_cr in sorted(el_groups_req.items()):
+            req_f = _to_float(req_cr)
+            earned_f = round(earned_by_grp.get(str(grp), 0.0), 1)
+            el_groups_status[str(grp)] = {
+                "required": req_f,
+                "earned": earned_f,
+                "remaining": max(0.0, round(req_f - earned_f, 1)),
+            }
+
+    annual_cap = grad_req.get("annual_credit_cap")
+    annual_cap_status = None
+    if annual_cap is not None:
+        cap_i = int(annual_cap)
+        annual_cap_status = {
+            "planned_total_credits": plan_totals["total"],
+            "annual_credit_cap": cap_i,
+            "exceeded": plan_totals["total"] > cap_i,
+        }
+
+    online_cap = grad_req.get("online_credit_cap")
+    online_cap_status = None
+    if online_cap is not None:
+        ocap_i = int(online_cap)
+        online_earned = round(
+            sum(
+                _to_float(r.get("credits"))
+                for r in (*completed_rows, *planned_rows)
+                if r.get("delivery_mode") in ("online_hybrid", "online_ondemand")
+            ),
+            1,
+        )
+        online_cap_status = {
+            "online_credits": online_earned,
+            "online_credit_cap": ocap_i,
+            "exceeded": online_earned > ocap_i,
+        }
+
+    registration_risks: list[str] = []
+    for r in planned_rows:
+        tt = str(r.get("teaching_type") or "")
+        rm = str(r.get("registration_method") or "")
+        if "◎抽" in tt:
+            registration_risks.append(f"{r.get('subject_name')} ({r.get('syllabus_id')}): 抽選科目(◎抽)")
+        if rm in ("A", "B", "C"):
+            registration_risks.append(f"{r.get('subject_name')} ({r.get('syllabus_id')}): 履修方法{rm}（事前クラス分け/選抜対象）")
+
     return {
-        "department_code": grad_req.get("department_code", "031"),
+        "department_code": dept_code,
         "completed_credits": comp_totals,
         "planned_credits": plan_totals,
         "projected_credits": {**projected, "excess_general_designated_overflow": excess_gen_des},
         "remaining_credits": remaining,
+        "elective_required_groups_status": el_groups_status,
+        "annual_credit_cap_status": annual_cap_status,
+        "online_credit_cap_status": online_cap_status,
+        "registration_risks": registration_risks,
         "thesis_eligibility_completed_only": thesis_completed_only,
         "thesis_eligibility_with_planned": thesis_with_planned,
         "unfulfilled_required_courses_after_plan": unfulfilled_required_with_plan[:25],
@@ -294,8 +389,9 @@ async def _fetch_grad_req_and_master(department_code: str) -> tuple[dict[str, An
         async with pool.acquire() as conn:
             tables = await postgres_requirements_repo.requirements_tables_exist(conn)
             if tables.graduation:
+                fac_code = "GMS" if department_code == "GM" else "320"
                 row = await postgres_requirements_repo.fetch_graduation_requirements(
-                    conn, 2026, "320", department_code
+                    conn, 2026, fac_code, department_code
                 )
                 if row is not None:
                     grad = dict(row)
@@ -307,7 +403,9 @@ async def _fetch_grad_req_and_master(department_code: str) -> tuple[dict[str, An
                             """
                             SELECT cr.syllabus_id, cr.subject_name_bulletin, cr.requirement_type,
                                    cr.credits, cr.assigned_year, cr.bulletin_code, cr.field_category,
-                                   c.subject_name, c.course_code, c.year_range, c.semester, c.term_schedule
+                                   cr.elective_required_group,
+                                   c.subject_name, c.course_code, c.year_range, c.semester, c.term_schedule,
+                                   c.delivery_mode, c.registration_method, c.paired_slots
                             FROM course_requirements cr
                             JOIN courses c ON c.syllabus_id = cr.syllabus_id
                             WHERE cr.department_code = $1
@@ -326,6 +424,7 @@ async def _fetch_grad_req_and_master(department_code: str) -> tuple[dict[str, An
                                     "assigned_year": rr["assigned_year"],
                                     "bulletin_code": rr["bulletin_code"],
                                     "field_category": rr["field_category"],
+                                    "elective_required_group": rr["elective_required_group"],
                                     "matched_syllabus_ids": [],
                                 }
                             grouped[key]["matched_syllabus_ids"].append(str(rr["syllabus_id"]))
@@ -379,22 +478,34 @@ async def get_graduation_requirements(department_code: str = "031") -> dict[str,
     by_type_counts: dict[str, int] = defaultdict(int)
     for m in master:
         by_type_counts[str(m.get("requirement_type") or "unknown")] += 1
+    def _num(key: str, default: float) -> float:
+        val = grad.get(key)
+        return float(val) if val is not None else default
+
+    el_groups = grad.get("elective_required_groups_json") or {}
+    if isinstance(el_groups, str):
+        el_groups = json.loads(el_groups)
+
     return {
         "requirement_id": grad.get("requirement_id"),
         "academic_year": grad.get("academic_year"),
         "faculty_name": grad.get("faculty_name"),
         "department_name": grad.get("department_name"),
         "credit_requirements": {
-            "total_credits": float(grad.get("total_credits") or 128.0),
-            "general_education_credits": float(grad.get("general_education_credits") or 20.0),
-            "general_designated_credits": float(grad.get("general_designated_credits") or 12.0),
-            "foreign_language_credits": float(grad.get("foreign_language_credits") or 12.0),
-            "foreign_lang_first_credits": float(grad.get("foreign_lang_first_credits") or 8.0),
-            "foreign_lang_second_credits": float(grad.get("foreign_lang_second_credits") or 4.0),
-            "major_credits": float(grad.get("major_credits") or 96.0),
-            "major_required_credits": float(grad.get("major_required_credits") or 53.0),
-            "major_elective_required_credits": float(grad.get("major_elective_required_credits") or 30.0),
+            "total_credits": _num("total_credits", 128.0),
+            "general_education_credits": _num("general_education_credits", 20.0),
+            "general_designated_credits": _num("general_designated_credits", 12.0),
+            "foreign_language_credits": _num("foreign_language_credits", 12.0),
+            "foreign_lang_first_credits": _num("foreign_lang_first_credits", 8.0),
+            "foreign_lang_second_credits": _num("foreign_lang_second_credits", 4.0),
+            "major_credits": _num("major_credits", 96.0),
+            "major_required_credits": _num("major_required_credits", 53.0),
+            "major_elective_required_credits": _num("major_elective_required_credits", 30.0),
+            "wide_elective_credits": _num("wide_elective_credits", 0.0),
         },
+        "annual_credit_cap": int(grad["annual_credit_cap"]) if grad.get("annual_credit_cap") is not None else None,
+        "online_credit_cap": int(grad["online_credit_cap"]) if grad.get("online_credit_cap") is not None else None,
+        "elective_required_groups": el_groups,
         "thesis_requirements": grad.get("thesis_requirements") or {},
         "rules_notes": list(grad.get("rules_notes") or []),
         "classified_master_subject_counts": dict(by_type_counts),
@@ -423,11 +534,11 @@ async def lookup_course_classifications(
                         "SELECT c.syllabus_id, c.course_code, c.subject_name, c.credits, c.year_range, "
                         "c.semester, c.term_schedule, c.department_codes, "
                         + (
-                            "cr.requirement_type, cr.assigned_year, cr.bulletin_code, cr.field_category "
+                            "cr.requirement_type, cr.assigned_year, cr.bulletin_code, cr.field_category, cr.elective_required_group "
                             "FROM courses c LEFT JOIN course_requirements cr "
                             "ON cr.syllabus_id = c.syllabus_id AND cr.department_code = $2 "
                             if tables.course
-                            else "NULL::text AS requirement_type, NULL::int AS assigned_year, NULL::text AS bulletin_code, NULL::text AS field_category FROM courses c "
+                            else "NULL::text AS requirement_type, NULL::int AS assigned_year, NULL::text AS bulletin_code, NULL::text AS field_category, NULL::text AS elective_required_group FROM courses c "
                         )
                         + "WHERE c.syllabus_id = $1 OR c.course_code = $1 LIMIT 10"
                     )
@@ -437,11 +548,11 @@ async def lookup_course_classifications(
                         "SELECT c.syllabus_id, c.course_code, c.subject_name, c.credits, c.year_range, "
                         "c.semester, c.term_schedule, c.department_codes, "
                         + (
-                            "cr.requirement_type, cr.assigned_year, cr.bulletin_code, cr.field_category "
+                            "cr.requirement_type, cr.assigned_year, cr.bulletin_code, cr.field_category, cr.elective_required_group "
                             "FROM courses c LEFT JOIN course_requirements cr "
                             "ON cr.syllabus_id = c.syllabus_id AND cr.department_code = $2 "
                             if tables.course
-                            else "NULL::text AS requirement_type, NULL::int AS assigned_year, NULL::text AS bulletin_code, NULL::text AS field_category FROM courses c "
+                            else "NULL::text AS requirement_type, NULL::int AS assigned_year, NULL::text AS bulletin_code, NULL::text AS field_category, NULL::text AS elective_required_group FROM courses c "
                         )
                         + "WHERE c.subject_name ILIKE $1 ORDER BY c.syllabus_id LIMIT 10"
                     )
@@ -465,14 +576,17 @@ async def lookup_course_classifications(
                 """
                 UNWIND $sids AS sid
                 MATCH (c:Course {syllabus_id: sid})
-                OPTIONAL MATCH (c)-[rp:REQUIRES_PREREQUISITE]->(pc:Course)
+                OPTIONAL MATCH (c)-[:INSTANCE_OF]->(:Subject)-[rp:REQUIRES_PREREQUISITE|RECOMMENDS_PREREQUISITE|COREQUISITE_OR_SERIES|INCOMPATIBLE_WITH]->(psub:Subject)
+                OPTIONAL MATCH (c)-[rp_dir:REQUIRES_PREREQUISITE]->(pc:Course)
                 OPTIONAL MATCH (c)-[:BELONGS_TO_GROUP]->(g:CourseGroup)
                 OPTIONAL MATCH (pg:CourseGroup)-[:PREREQUISITE_FOR]->(g)
+                OPTIONAL MATCH (c)-[:PART_OF_SEMINAR]->(sem:Seminar)
                 RETURN c.syllabus_id AS syllabus_id,
-                       collect(DISTINCT pc.name) AS direct_prereq_names,
-                       collect(DISTINCT rp.rule) AS direct_prereq_rules,
+                       collect(DISTINCT CASE WHEN type(rp) = 'REQUIRES_PREREQUISITE' THEN psub.name WHEN rp_dir IS NOT NULL THEN pc.name ELSE null END) AS direct_prereq_names,
+                       collect(DISTINCT coalesce(rp.evidence, rp_dir.rule)) AS direct_prereq_rules,
                        collect(DISTINCT g.label) AS group_labels,
-                       collect(DISTINCT pg.label) AS prereq_group_labels
+                       collect(DISTINCT pg.label) AS prereq_group_labels,
+                       collect(DISTINCT sem.name) AS seminar_names
                 """,
                 sids=list(by_sid),
             )
@@ -483,6 +597,7 @@ async def lookup_course_classifications(
                     by_sid[sid]["direct_prereq_rules"] = [x for x in nr["direct_prereq_rules"] if x]
                     by_sid[sid]["group_labels"] = [x for x in nr["group_labels"] if x]
                     by_sid[sid]["prereq_group_labels"] = [x for x in nr["prereq_group_labels"] if x]
+                    by_sid[sid]["seminar_names"] = [x for x in nr["seminar_names"] if x]
 
     return {
         "department_code": department_code,
@@ -518,8 +633,11 @@ async def summarize_plan_status(
         extra_meta: dict[str, dict[str, Any]] = {}
         if tables.course and all_ids:
             mrows = await conn.fetch(
-                "SELECT syllabus_id, bulletin_code, field_category, assigned_year "
-                "FROM course_requirements WHERE department_code = $1 AND syllabus_id = ANY($2::text[])",
+                "SELECT c.syllabus_id, c.delivery_mode, c.registration_method, c.paired_slots, c.teaching_type, "
+                "cr.bulletin_code, cr.field_category, cr.assigned_year, cr.elective_required_group "
+                "FROM courses c LEFT JOIN course_requirements cr "
+                "ON cr.syllabus_id = c.syllabus_id AND cr.department_code = $1 "
+                "WHERE c.syllabus_id = ANY($2::text[])",
                 department_code,
                 all_ids,
             )

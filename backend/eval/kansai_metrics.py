@@ -190,3 +190,105 @@ def forbidden_at_k(ranked: Sequence[str], forbidden_codes: Collection[str], k: i
 def mean_defined(values: Sequence[float | None]) -> float | None:
     vals = [v for v in values if v is not None]
     return statistics.fmean(vals) if vals else None
+
+
+def deduplicate_by_subject(
+    ranked_sids: Sequence[str],
+    sid_to_subject_key: Mapping[str, str],
+) -> list[str]:
+    """Project :Course syllabus_ids to logical :Subject keys preserving first appearance (Copy Inflation fix)."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for sid in ranked_sids:
+        key = sid_to_subject_key.get(str(sid), str(sid))
+        if key not in seen:
+            seen.add(key)
+            out.append(key)
+    return out
+
+
+def judged_at_k(
+    ranked: Sequence[str],
+    judged_items: Collection[str],
+    k: int = 10,
+) -> float | None:
+    """Fraction of top-K items present in the judged pool."""
+    top = list(ranked[:k])
+    if not top:
+        return None
+    jset = set(judged_items)
+    return sum(1 for item in top if item in jset) / len(top)
+
+
+def condensed_ndcg_at_k(
+    ranked: Sequence[str],
+    relevance_grades: Mapping[str, int],
+    judged_items: Collection[str],
+    k: int = 10,
+) -> float | None:
+    """Sakai (SIGIR 2007) condensed nDCG'@K: compute nDCG@K after removing unjudged items."""
+    jset = set(judged_items)
+    condensed = [item for item in ranked if item in jset]
+    return ndcg_at_k(condensed, relevance_grades, k)
+
+
+def residual_at_k(
+    ranked: Sequence[str],
+    relevance_grades: Mapping[str, int],
+    judged_items: Collection[str],
+    k: int = 10,
+    max_grade: int = 2,
+) -> float | None:
+    """Moffat residual upper bound: max possible nDCG@K gain if all unjudged top-K items were max_grade."""
+    top = list(ranked[:k])
+    if not top:
+        return None
+    base = ndcg_at_k(top, relevance_grades, k) or 0.0
+    jset = set(judged_items)
+    optimistic_grades = dict(relevance_grades)
+    for item in top:
+        if item not in jset:
+            optimistic_grades[item] = max_grade
+    upper = ndcg_at_k(top, optimistic_grades, k) or 0.0
+    return max(0.0, upper - base)
+
+
+def bpref(
+    ranked: Sequence[str],
+    relevance_grades: Mapping[str, int],
+    judged_items: Collection[str],
+) -> float | None:
+    """Buckley & Voorhees (2004) bpref (reference only: overestimates unpooled systems under biased pools)."""
+    jset = set(judged_items)
+    rel_set = {item for item, g in relevance_grades.items() if g > 0 and item in jset}
+    nonrel_set = {item for item in jset if relevance_grades.get(item, 0) == 0}
+    r_count = len(rel_set)
+    if r_count == 0:
+        return None
+    n_count = len(nonrel_set)
+    if n_count == 0:
+        return 1.0
+    denom = min(r_count, n_count)
+    nonrel_seen = 0
+    total = 0.0
+    for item in ranked:
+        if item not in jset:
+            continue
+        if item in nonrel_set:
+            nonrel_seen += 1
+        elif item in rel_set:
+            total += 1.0 - (min(nonrel_seen, r_count) / denom)
+    return total / r_count
+
+
+def seminar_violation_rate(
+    ranked_sids: Sequence[str],
+    seminar_sids: Collection[str],
+    k: int = 10,
+) -> float | None:
+    """Fraction of top-K recommended :Course IDs that belong to selective :Seminar stages."""
+    top = list(ranked_sids[:k])
+    if not top:
+        return None
+    sem_set = set(seminar_sids)
+    return sum(1 for sid in top if str(sid) in sem_set) / len(top)

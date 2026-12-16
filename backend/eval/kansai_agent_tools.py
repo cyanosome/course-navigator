@@ -60,10 +60,14 @@ class VectorHit(BaseModel):
     semester: str | None = None
     term_schedule: str | None = None
     credits: float | None = None
+    delivery_mode: str | None = None
+    registration_method: str | None = None
     score: float
     groups: list[str] = Field(default_factory=list)
     prereq_groups: list[str] = Field(default_factory=list)
     direct_prereqs: list[str] = Field(default_factory=list)
+    course_relations: list[dict[str, Any]] = Field(default_factory=list)
+    seminars: list[str] = Field(default_factory=list)
     description_preview: str = ""
 
 
@@ -86,15 +90,18 @@ async def _embed_query_cached(query: str) -> list[float]:
 
     pool = deps.db_pool()
     if pool is not None:
-        async with pool.acquire() as conn:
-            row = await conn.fetchrow(
-                f"SELECT embedding::text AS vec FROM {EVAL_QUERY_EMBEDDING_TABLE} WHERE text_sha256 = $1 LIMIT 1",
-                sha,
-            )
-            if row and row["vec"]:
-                vec = [float(x) for x in json.loads(row["vec"])]
-                _VECTOR_CACHE[sha] = vec
-                return vec
+        try:
+            async with pool.acquire() as conn:
+                row = await conn.fetchrow(
+                    f"SELECT embedding::text AS vec FROM {EVAL_QUERY_EMBEDDING_TABLE} WHERE text_sha256 = $1 LIMIT 1",
+                    sha,
+                )
+                if row and row["vec"]:
+                    vec = [float(x) for x in json.loads(row["vec"])]
+                    _VECTOR_CACHE[sha] = vec
+                    return vec
+        except Exception:
+            pass
 
     global _GENAI_CLIENT
     if _GENAI_CLIENT is None:
@@ -109,21 +116,24 @@ async def _embed_query_cached(query: str) -> list[float]:
 
     if pool is not None:
         qid = f"adhoc_{sha[:16]}"
-        async with pool.acquire() as conn:
-            await conn.execute(
-                f"""
-                INSERT INTO {EVAL_QUERY_EMBEDDING_TABLE} (question_id, text_sha256, model, dims, embedding)
-                VALUES ($1, $2, $3, $4, $5::vector)
-                ON CONFLICT (question_id) DO UPDATE SET
-                    text_sha256 = EXCLUDED.text_sha256,
-                    embedding = EXCLUDED.embedding
-                """,
-                qid,
-                sha,
-                EMBEDDING_MODEL,
-                EMBEDDING_DIMENSIONS,
-                vector_literal(vec),
-            )
+        try:
+            async with pool.acquire() as conn:
+                await conn.execute(
+                    f"""
+                    INSERT INTO {EVAL_QUERY_EMBEDDING_TABLE} (question_id, text_sha256, model, dims, embedding)
+                    VALUES ($1, $2, $3, $4, $5::vector)
+                    ON CONFLICT (question_id) DO UPDATE SET
+                        text_sha256 = EXCLUDED.text_sha256,
+                        embedding = EXCLUDED.embedding
+                    """,
+                    qid,
+                    sha,
+                    EMBEDDING_MODEL,
+                    EMBEDDING_DIMENSIONS,
+                    vector_literal(vec),
+                )
+        except Exception:
+            pass
     return vec
 
 
@@ -141,10 +151,14 @@ def _rows_to_hits(rows: list[dict[str, Any]], *, limit: int) -> list[VectorHit]:
                 semester=r.get("semester"),
                 term_schedule=r.get("term_schedule"),
                 credits=float(r["credits"]) if r.get("credits") is not None else None,
+                delivery_mode=r.get("delivery_mode"),
+                registration_method=r.get("registration_method"),
                 score=round(float(r.get("score") or 0.0), 4),
                 groups=list(r.get("groups") or []),
                 prereq_groups=list(r.get("prereq_groups") or []),
                 direct_prereqs=list(r.get("direct_prereqs") or []),
+                course_relations=[rel for rel in (r.get("course_relations") or []) if rel and rel.get("target")],
+                seminars=list(r.get("seminars") or []),
                 description_preview=desc,
             )
         )
@@ -246,13 +260,18 @@ async def search_hybrid(
       AND ($sched = '' OR coalesce(c.term_schedule, '') CONTAINS $sched)
     OPTIONAL MATCH (c)-[:BELONGS_TO_GROUP]->(g:CourseGroup)
     OPTIONAL MATCH (pg:CourseGroup)-[:PREREQUISITE_FOR*1..2]->(g)
-    OPTIONAL MATCH (c)-[rp:REQUIRES_PREREQUISITE]->(pc:Course)
+    OPTIONAL MATCH (c)-[:INSTANCE_OF]->(sub:Subject)-[rp:REQUIRES_PREREQUISITE|RECOMMENDS_PREREQUISITE|COREQUISITE_OR_SERIES|INCOMPATIBLE_WITH]->(psub:Subject)
+    OPTIONAL MATCH (c)-[rp_dir:REQUIRES_PREREQUISITE]->(pc:Course)
+    OPTIONAL MATCH (c)-[:PART_OF_SEMINAR]->(sem:Seminar)
     RETURN c.syllabus_id AS syllabus_id, c.course_code AS course_code, c.name AS title,
            c.class_name AS class_name, c.year_range AS year_range, c.semester AS semester,
            c.term_schedule AS term_schedule, c.credits AS credits, c.description AS description,
+           c.delivery_mode AS delivery_mode, c.registration_method AS registration_method,
            collect(DISTINCT g.label) AS groups,
            collect(DISTINCT pg.label) AS prereq_groups,
-           collect(DISTINCT pc.name) AS direct_prereqs,
+           collect(DISTINCT CASE WHEN type(rp) = 'REQUIRES_PREREQUISITE' THEN psub.name WHEN rp_dir IS NOT NULL THEN pc.name ELSE null END) AS direct_prereqs,
+           collect(DISTINCT CASE WHEN psub IS NOT NULL THEN {{type: type(rp), target: psub.name, evidence: coalesce(rp.evidence, ''), reason: coalesce(rp.reason, '')}} WHEN pc IS NOT NULL THEN {{type: type(rp_dir), target: pc.name, evidence: coalesce(rp_dir.rule, ''), reason: ''}} ELSE null END) AS course_relations,
+           collect(DISTINCT sem.name) AS seminars,
            score
     ORDER BY score DESC, syllabus_id ASC
     LIMIT 25
@@ -266,13 +285,18 @@ async def search_hybrid(
       AND ($sched = '' OR coalesce(c.term_schedule, '') CONTAINS $sched)
     OPTIONAL MATCH (c)-[:BELONGS_TO_GROUP]->(g:CourseGroup)
     OPTIONAL MATCH (pg:CourseGroup)-[:PREREQUISITE_FOR*1..2]->(g)
-    OPTIONAL MATCH (c)-[:REQUIRES_PREREQUISITE]->(pc:Course)
+    OPTIONAL MATCH (c)-[:INSTANCE_OF]->(sub:Subject)-[rp:REQUIRES_PREREQUISITE|RECOMMENDS_PREREQUISITE|COREQUISITE_OR_SERIES|INCOMPATIBLE_WITH]->(psub:Subject)
+    OPTIONAL MATCH (c)-[rp_dir:REQUIRES_PREREQUISITE]->(pc:Course)
+    OPTIONAL MATCH (c)-[:PART_OF_SEMINAR]->(sem:Seminar)
     RETURN c.syllabus_id AS syllabus_id, c.course_code AS course_code, c.name AS title,
            c.class_name AS class_name, c.year_range AS year_range, c.semester AS semester,
            c.term_schedule AS term_schedule, c.credits AS credits, c.description AS description,
+           c.delivery_mode AS delivery_mode, c.registration_method AS registration_method,
            collect(DISTINCT g.label) AS groups,
            collect(DISTINCT pg.label) AS prereq_groups,
-           collect(DISTINCT pc.name) AS direct_prereqs,
+           collect(DISTINCT CASE WHEN type(rp) = 'REQUIRES_PREREQUISITE' THEN psub.name WHEN rp_dir IS NOT NULL THEN pc.name ELSE null END) AS direct_prereqs,
+           collect(DISTINCT CASE WHEN psub IS NOT NULL THEN {{type: type(rp), target: psub.name, evidence: coalesce(rp.evidence, ''), reason: coalesce(rp.reason, '')}} WHEN pc IS NOT NULL THEN {{type: type(rp_dir), target: pc.name, evidence: coalesce(rp_dir.rule, ''), reason: ''}} ELSE null END) AS course_relations,
+           collect(DISTINCT sem.name) AS seminars,
            score
     ORDER BY score DESC, syllabus_id ASC
     LIMIT 20
@@ -310,21 +334,28 @@ async def search_hybrid(
         OPTIONAL MATCH (sg)<-[:BELONGS_TO_GROUP]-(sib:Course)
         OPTIONAL MATCH (pg:CourseGroup)-[:PREREQUISITE_FOR*1..2]->(sg)<-[:BELONGS_TO_GROUP]-(_)
         OPTIONAL MATCH (pg)<-[:BELONGS_TO_GROUP]-(pre:Course)
-        OPTIONAL MATCH (s)-[:REQUIRES_PREREQUISITE]->(dp:Course)
-        WITH collect(DISTINCT sim) + collect(DISTINCT sib) + collect(DISTINCT pre) + collect(DISTINCT dp) AS cands
+        OPTIONAL MATCH (s)-[:INSTANCE_OF]->(:Subject)-[:REQUIRES_PREREQUISITE]->(:Subject)<-[:INSTANCE_OF]-(dp:Course)
+        OPTIONAL MATCH (s)-[:REQUIRES_PREREQUISITE]->(dp_dir:Course)
+        OPTIONAL MATCH (s)-[:PART_OF_SEMINAR]->(:Seminar)<-[:PART_OF_SEMINAR]-(sem_sib:Course)
+        WITH collect(DISTINCT sim) + collect(DISTINCT sib) + collect(DISTINCT pre) + collect(DISTINCT dp) + collect(DISTINCT dp_dir) + collect(DISTINCT sem_sib) AS cands
         UNWIND cands AS c
         WITH DISTINCT c WHERE c IS NOT NULL
           AND (size($years) = 0 OR c.year_range IN $years)
           AND (size($sems) = 0 OR c.semester IN $sems)
           AND ($sched = '' OR coalesce(c.term_schedule, '') CONTAINS $sched)
         OPTIONAL MATCH (c)-[:BELONGS_TO_GROUP]->(g:CourseGroup)
-        OPTIONAL MATCH (c)-[rp:REQUIRES_PREREQUISITE]->(pc:Course)
+        OPTIONAL MATCH (c)-[:INSTANCE_OF]->(sub:Subject)-[rp:REQUIRES_PREREQUISITE|RECOMMENDS_PREREQUISITE|COREQUISITE_OR_SERIES|INCOMPATIBLE_WITH]->(psub:Subject)
+        OPTIONAL MATCH (c)-[rp_dir:REQUIRES_PREREQUISITE]->(pc:Course)
+        OPTIONAL MATCH (c)-[:PART_OF_SEMINAR]->(sem:Seminar)
         RETURN c.syllabus_id AS syllabus_id, c.course_code AS course_code, c.name AS title,
                c.class_name AS class_name, c.year_range AS year_range, c.semester AS semester,
                c.term_schedule AS term_schedule, c.credits AS credits, c.description AS description,
+               c.delivery_mode AS delivery_mode, c.registration_method AS registration_method,
                collect(DISTINCT g.label) AS groups,
                [] AS prereq_groups,
-               collect(DISTINCT pc.name) AS direct_prereqs
+               collect(DISTINCT CASE WHEN type(rp) = 'REQUIRES_PREREQUISITE' THEN psub.name WHEN rp_dir IS NOT NULL THEN pc.name ELSE null END) AS direct_prereqs,
+               collect(DISTINCT CASE WHEN psub IS NOT NULL THEN {type: type(rp), target: psub.name, evidence: coalesce(rp.evidence, ''), reason: coalesce(rp.reason, '')} WHEN pc IS NOT NULL THEN {type: type(rp_dir), target: pc.name, evidence: coalesce(rp_dir.rule, ''), reason: ''} ELSE null END) AS course_relations,
+               collect(DISTINCT sem.name) AS seminars
         LIMIT 30
         """
         if seed_sids:
@@ -372,18 +403,20 @@ _COMMON_CORE_PROMPT = """\
 3. **引用コード**: 回答文では `科目名 [syllabus_id]`（例: `物理化学１ [162246]`）形式で挙げ、言及した全ての `syllabus_id` を漏れなく `cited_codes` に含めること。`course_code` や `group_id` は入れないこと。
 4. **未提供情報**: 卒業要件・必修判定のデータはこの設定では参照せず、主観的評判（「楽単」等）も述べないこと。
 5. **プランの微修正**: 「## 今のプラン」が無い場合は `add` と `remove` を空にすること。
+6. **選抜制ゼミ科目の扱い**: `基礎セミナー`・`入門演習`・`応用演習`・`卒業研究`（`:Seminar` 紐付き科目）は選抜・配属制の特殊科目であるため、学生から明示的にゼミ・卒業研究について尋ねられた場合を除き、通常の興味・分野別の講義相談では一般講義を優先推薦しゼミ科目は推薦候補に含めないこと。
 """
 
 _GRAPH_SCHEMA_PROMPT = """\
 ## 利用可能な検索手順（Neo4j 公式 MCP: Pure Graph）
 - `read-cypher` / `get-schema` を使って Neo4j を探索してください（ベクトル検索ツールはありません）。
 - 主なノードとプロパティ（Cypher の波括弧ではなく各ノードのプロパティとして参照）:
-  - `:Course`: `syllabus_id`, `course_code`, `name`, `title`, `subtitle`, `description`, `credits`, `year_range`, `class_name`, `semester`, `term_schedule`
+  - `:Course`（開講クラス単位）: `course_uuid`, `course_key`, `syllabus_id`, `university_code`, `academic_year`, `course_code`, `name`, `title`, `subtitle`, `description`, `objectives`, `credits`, `year_range`, `class_name`, `semester`, `term_schedule`, `delivery_mode`, `registration_method`, `teaching_type`
+  - `:Subject`（論理科目マスタ単位）: `subject_key`, `name`, `normalized_name`, `university_code`, `academic_year`, `credits`, `req_type`
+  - `:Seminar`（教員ごとのゼミ・研究室縦断グループ単位）: `seminar_key`, `name`（例: `小林 透ゼミ`）, `instructor_name`, `university_code`, `academic_year`, `stages`
   - `:CourseGroup`: `group_id`, `label`, `academic_year`
-  - `:DiplomaPolicy`: `code`, `name`
   - `:Faculty`: `name` / `:Department`: `code` / `:Professor`: `name`
-- 主なエッジ: `(:Course)-[:BELONGS_TO_GROUP]->(:CourseGroup)`, `(:CourseGroup)-[:PREREQUISITE_FOR]->(:CourseGroup)`, `(:Course)-[:REQUIRES_PREREQUISITE]->(:Course)`, `(:Course)-[:OFFERED_BY]->(:Faculty)`, `(:Course)-[:TAUGHT_BY]->(:Professor)`。
-- キーワードや属性で候補を絞り込み、前提関係・系統図の繋がりは `BELONGS_TO_GROUP`・`PREREQUISITE_FOR`・`REQUIRES_PREREQUISITE` を辿って取得してください。
+- 主なエッジ: `(:Course)-[:INSTANCE_OF]->(:Subject)`, `(:Subject)-[:REQUIRES_PREREQUISITE|RECOMMENDS_PREREQUISITE|COREQUISITE_OR_SERIES|INCOMPATIBLE_WITH]->(:Subject)`（`rel.evidence` がシラバス/要項の一次原文、`rel.reason` が解釈理由）, `(:Course)-[:PART_OF_SEMINAR]->(:Seminar)`（`r.stage` で演習段階を保持）, `(:Seminar)-[:LED_BY]->(:Professor)`, `(:Course)-[:BELONGS_TO_GROUP]->(:CourseGroup)`, `(:CourseGroup)-[:PREREQUISITE_FOR]->(:CourseGroup)`, `(:Course)-[:OFFERED_BY]->(:Faculty)`, `(:Course)-[:TAUGHT_BY]->(:Professor)`。
+- キーワードや属性で候補クラス `:Course` を絞り込み、前提関係は `(:Course)-[:INSTANCE_OF]->(:Subject)-[...]->(:Subject)` で辿り、別クラス（曜限変更）は `(s:Subject)<-[:INSTANCE_OF]-(alt:Course)` で取得してください。「〇〇ゼミ」の1〜4年次横断検索には `(:Seminar {name: ...})<-[:PART_OF_SEMINAR]-(c:Course)` または `(:Seminar)-[:LED_BY]->(:Professor)` を参照してください。回答の根拠には `rel.evidence`（一次原文）を優先引用してください。
 """
 
 _VECTOR_ONLY_PROMPT = """\
@@ -411,13 +444,15 @@ def build_exp_a_agent(
     model: str,
     temperature: float,
     mcp_toolset: Any | None = None,
+    core_prompt: str | None = None,
 ) -> Any:
     """実験 A の 4 条件それぞれに対応する LlmAgent を直交構築する。"""
+    base_core = core_prompt if core_prompt is not None else _COMMON_CORE_PROMPT
     if condition == "A1_pure_graph_mcp":
         return build_mcp_agent(
             model=model,
             temperature=temperature,
-            instruction=_COMMON_CORE_PROMPT + "\n" + _GRAPH_SCHEMA_PROMPT,
+            instruction=base_core + "\n" + _GRAPH_SCHEMA_PROMPT,
             enable_mcp=True,
             toolset=mcp_toolset,
             extra_tools=[courses_tools.get_course_details],
@@ -427,7 +462,7 @@ def build_exp_a_agent(
         return build_mcp_agent(
             model=model,
             temperature=temperature,
-            instruction=_COMMON_CORE_PROMPT + "\n" + _VECTOR_ONLY_PROMPT,
+            instruction=base_core + "\n" + _VECTOR_ONLY_PROMPT,
             enable_mcp=False,
             extra_tools=[search_vector, courses_tools.get_course_details],
             output_schema=PlanAnswerPayload,
@@ -436,7 +471,7 @@ def build_exp_a_agent(
         return build_mcp_agent(
             model=model,
             temperature=temperature,
-            instruction=_COMMON_CORE_PROMPT + "\n" + _VECTOR_META_PROMPT,
+            instruction=base_core + "\n" + _VECTOR_META_PROMPT,
             enable_mcp=False,
             extra_tools=[search_vector_meta, courses_tools.get_course_details],
             output_schema=PlanAnswerPayload,
@@ -445,7 +480,7 @@ def build_exp_a_agent(
         return build_mcp_agent(
             model=model,
             temperature=temperature,
-            instruction=_COMMON_CORE_PROMPT + "\n" + _HYBRID_GRAPHRAG_PROMPT,
+            instruction=base_core + "\n" + _HYBRID_GRAPHRAG_PROMPT,
             enable_mcp=True,
             toolset=mcp_toolset,
             extra_tools=[search_hybrid, courses_tools.get_course_details],

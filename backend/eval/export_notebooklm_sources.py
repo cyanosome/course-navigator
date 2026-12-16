@@ -16,8 +16,16 @@ DEFAULT_SPECS_100 = EVAL_DIR / "specs" / "kansai_100_specs.json"
 DEFAULT_SPECS_20 = EVAL_DIR / "specs" / "kansai_20_constraints_specs.json"
 
 
-def _course_partition(course: dict[str, Any]) -> str:
-    """1,029 科目を NotebookLM 向けに読みやすい 3 パートへ分割する。"""
+def _course_partition(course: dict[str, Any], university_code: str = "kansai") -> str:
+    """科目を NotebookLM 向けに読みやすい 3 パートへ分割する。"""
+    if university_code == "komazawa":
+        name = str(course.get("subject_name") or "")
+        if any(k in name for k in ("データ", "プログラミング", "情報", "Web", "コンピュータ", "クラウド", "ソフトウェア", "ICT", "統計")):
+            return "part1_info_data_digital"
+        if any(k in name for k in ("経済", "経営", "マーケティング", "ビジネス", "法", "政治", "国際", "グローバル", "ガバナンス", "キャリア")):
+            return "part2_biz_policy_intl"
+        return "part3_media_culture_english"
+
     depts = set(course.get("department_codes") or [])
     facs = set(course.get("faculties") or [])
     name = str(course.get("subject_name") or "")
@@ -180,32 +188,45 @@ def export_notebooklm_bundle(
     resolved_dir = data_dir or default_data_dir()
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    partitions: dict[str, list[dict[str, Any]]] = {
-        "part1_chem_energy_eng": [],
-        "part2_arch_urban_env": [],
-        "part3_common_lang_other": [],
-    }
+    univ_code = bundle.curriculum_graph.get("university_code") or ("komazawa" if "駒澤" in str(bundle.curriculum_graph.get("university", "")) else "kansai")
+    if univ_code == "komazawa":
+        partitions: dict[str, list[dict[str, Any]]] = {
+            "part1_info_data_digital": [],
+            "part2_biz_policy_intl": [],
+            "part3_media_culture_english": [],
+        }
+        titles = {
+            "part1_info_data_digital": "駒澤大学 GMS 2026 専門教育シラバス Part 1（情報・データ・デジタル系）",
+            "part2_biz_policy_intl": "駒澤大学 GMS 2026 専門教育シラバス Part 2（ビジネス・経済・法・国際系）",
+            "part3_media_culture_english": "駒澤大学 GMS 2026 専門教育シラバス Part 3（メディア・文化・演習・英語系）",
+        }
+    else:
+        partitions = {
+            "part1_chem_energy_eng": [],
+            "part2_arch_urban_env": [],
+            "part3_common_lang_other": [],
+        }
+        titles = {
+            "part1_chem_energy_eng": "関西大学 2026 シラバス集 Part 1（エネルギー環境・化学工学系中心）",
+            "part2_arch_urban_env": "関西大学 2026 シラバス集 Part 2（建築・都市システム・環境都市工学系）",
+            "part3_common_lang_other": "関西大学 2026 シラバス集 Part 3（共通教養・外国語・スポーツ・その他）",
+        }
     for c in bundle.courses:
-        partitions[_course_partition(c)].append(c)
+        partitions[_course_partition(c, univ_code)].append(c)
 
-    titles = {
-        "part1_chem_energy_eng": "関西大学 2026 シラバス集 Part 1（エネルギー環境・化学工学系中心）",
-        "part2_arch_urban_env": "関西大学 2026 シラバス集 Part 2（建築・都市システム・環境都市工学系）",
-        "part3_common_lang_other": "関西大学 2026 シラバス集 Part 3（共通教養・外国語・スポーツ・その他）",
-    }
     counts: dict[str, int] = {}
     written_files: list[str] = []
     for key, rows in partitions.items():
         rows_sorted = sorted(rows, key=lambda r: (str(r.get("course_code", "")), str(r.get("syllabus_id", ""))))
         header = [f"# {titles[key]}", f"収録件数: {len(rows_sorted)} 件", ""]
         body = [_format_course_markdown(r) for r in rows_sorted]
-        target = out_dir / f"kansai_syllabi_{key}.md"
+        target = out_dir / f"{univ_code}_syllabi_{key}.md"
         target.write_text("\n".join(header + body), "utf-8")
         counts[key] = len(rows_sorted)
         written_files.append(str(target))
 
     cur_md = _build_curriculum_and_requirements_md(bundle.curriculum_graph, bundle.bulletin_requirements, resolved_dir)
-    cur_path = out_dir / "kansai_curriculum_and_requirements.md"
+    cur_path = out_dir / f"{univ_code}_curriculum_and_requirements.md"
     cur_path.write_text(cur_md, "utf-8")
     written_files.append(str(cur_path))
 

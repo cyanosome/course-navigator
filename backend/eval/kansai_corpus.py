@@ -37,16 +37,17 @@ DIRECT_PREREQ_RULES = (
 
 
 def default_data_dir() -> Path:
-    env_dir = os.getenv("KANSAI_DATA_DIR")
+    env_dir = os.getenv("EVAL_DATA_DIR") or os.getenv("KANSAI_DATA_DIR")
     if env_dir:
         return Path(env_dir)
+    univ = os.getenv("EVAL_UNIVERSITY", "kansai").strip().lower()
     return (
         Path(__file__).resolve().parents[2]
         / "ingestion"
         / "data"
         / "parsed"
         / "university"
-        / "kansai"
+        / univ
         / "2026"
     )
 
@@ -62,10 +63,16 @@ class KansaiCorpusBundle:
 
 def load_kansai_bundle(data_dir: Path | None = None) -> KansaiCorpusBundle:
     root = data_dir or default_data_dir()
-    courses = json.loads((root / "courses_detail.json").read_text("utf-8"))
+    courses_file = root / "gms_specialized_courses_detail.json"
+    if not courses_file.exists():
+        courses_file = root / "courses_detail.json"
+    req_file = root / "bulletin_gms_requirements.json"
+    if not req_file.exists():
+        req_file = root / "bulletin_cee_requirements.json"
+    courses = json.loads(courses_file.read_text("utf-8"))
     emb_json = json.loads((root / "course_embeddings.json").read_text("utf-8"))
     graph_json = json.loads((root / "curriculum_group_graph.json").read_text("utf-8"))
-    req_json = json.loads((root / "bulletin_cee_requirements.json").read_text("utf-8"))
+    req_json = json.loads(req_file.read_text("utf-8"))
     return KansaiCorpusBundle(
         courses=courses,
         embeddings_meta={

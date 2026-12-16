@@ -44,11 +44,11 @@ def _year_candidates(target_year: str | None) -> list[str]:
     if not target_year:
         return []
     if target_year == "１年次":
-        return ["１年次", "１〜４年次"]
+        return ["１年次", "１〜２年次", "１〜４年次"]
     if target_year == "２年次":
-        return ["２年次", "１〜４年次", "２〜４年次"]
+        return ["２年次", "１〜２年次", "２〜３年次", "１〜４年次", "２〜４年次"]
     if target_year == "３年次":
-        return ["３年次", "１〜４年次", "２〜４年次", "３・４年次"]
+        return ["３年次", "２〜３年次", "１〜４年次", "２〜４年次", "３・４年次"]
     if target_year == "４年次":
         return ["４年次", "１〜４年次", "２〜４年次", "３・４年次"]
     return [target_year]
@@ -57,10 +57,10 @@ def _year_candidates(target_year: str | None) -> list[str]:
 def _semester_candidates(target_sem: str | None) -> list[str]:
     if not target_sem:
         return []
-    if target_sem == "春":
-        return ["春", "通年", "春集", "春（隔・ク）"]
-    if target_sem == "秋":
-        return ["秋", "通年", "秋集", "秋（隔・ク）"]
+    if target_sem in ("春", "前期", "前期(春)", "前期（春）"):
+        return ["前期(春)", "前期", "春", "通年", "春集", "春（隔・ク）"]
+    if target_sem in ("秋", "後期", "後期(秋)", "後期（秋）"):
+        return ["後期(秋)", "後期", "秋", "通年", "秋集", "秋（隔・ク）"]
     return [target_sem, "通年"]
 
 
