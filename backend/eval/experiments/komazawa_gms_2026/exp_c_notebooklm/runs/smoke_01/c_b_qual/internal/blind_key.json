@@ -1,0 +1,24 @@
+{
+  "seed": 20261216,
+  "dataset_id": "komazawa_exp_b_d67a12cb362a",
+  "source_runs_sha256": "d67a12cb362aa242ef3018e28de81b3a19d74d2763428adb0c1d44dcce18c6b3",
+  "questions_included": 4,
+  "mapping": {
+    "smoke_cat1_01": {
+      "Method A": "NotebookLM",
+      "Method B": "A4_hybrid_graphrag_mcp"
+    },
+    "smoke_cat2_01": {
+      "Method A": "A4_hybrid_graphrag_mcp",
+      "Method B": "NotebookLM"
+    },
+    "smoke_cat4_01": {
+      "Method A": "NotebookLM",
+      "Method B": "A4_hybrid_graphrag_mcp"
+    },
+    "smoke_sanity_01": {
+      "Method A": "A4_hybrid_graphrag_mcp",
+      "Method B": "NotebookLM"
+    }
+  }
+}

@@ -1,0 +1,1782 @@
+[
+  {
+    "question_id": "gms_expc_02",
+    "aspect": "elective_required_group_gap",
+    "question": "これまでに「432301」「432511」「415901」「416501」の科目を修得済みです。現在、選択必修の各グループ（①〜④）の要件充足状況について確認したいのですが、選択必修①と②は満たせていても、③や④グループが未達になっていないか判定してもらえますでしょうか？現時点で追加登録を予定している科目は特にありません。",
+    "completed_syllabus_ids": [
+      "432301",
+      "432511",
+      "415901",
+      "416501"
+    ],
+    "planned_syllabus_ids": [],
+    "expected_decision": "ineligible",
+    "decision_keywords": [
+      "選択必修",
+      "単位"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "4",
+      "2"
+    ],
+    "risk_annotation_required": false,
+    "required_risk_keywords": [],
+    "silent_forbidden_sids": [],
+    "rationale": "選択必修①②充足・③④未達判定",
+    "computed_ground_truth": {
+      "department_code": "GM",
+      "completed_credits": {
+        "total": 6.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 6.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "projected_credits": {
+        "total": 6.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 6.0,
+        "major_elective": 0.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 126.0,
+        "general_education_credits": 14.0,
+        "general_designated_credits": 20.0,
+        "foreign_language_credits": 0.0,
+        "major_credits": 92.0,
+        "major_required_credits": 22.0,
+        "major_elective_required_credits": 6.0,
+        "wide_elective_credits": 20.0
+      },
+      "elective_required_groups_status": {},
+      "annual_credit_cap_status": {
+        "planned_total_credits": 0.0,
+        "annual_credit_cap": 49,
+        "exceeded": false
+      },
+      "online_credit_cap_status": {
+        "online_credits": 0,
+        "online_credit_cap": 68,
+        "exceeded": false
+      },
+      "registration_risks": [],
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 2,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 4.0,
+        "major_elective_required_credits": 6.0,
+        "min_major_elective_required_credits": 12.0,
+        "missing_mandatory_labs": [
+          "基礎セミナーa",
+          "基礎セミナーb",
+          "入門演習a",
+          "入門演習b",
+          "応用演習a",
+          "応用演習b"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 2,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 4.0,
+        "major_elective_required_credits": 6.0,
+        "min_major_elective_required_credits": 12.0,
+        "missing_mandatory_labs": [
+          "基礎セミナーa",
+          "基礎セミナーb",
+          "入門演習a",
+          "入門演習b",
+          "応用演習a",
+          "応用演習b"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "インターネットとメディア",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "417001"
+          ]
+        },
+        {
+          "subject_name": "グローバル戦略論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "431111"
+          ]
+        },
+        {
+          "subject_name": "コミュニケーションと文化",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "428541"
+          ]
+        },
+        {
+          "subject_name": "プログラミング基礎",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "432551"
+          ]
+        },
+        {
+          "subject_name": "ポリティカル・サイエンス入門",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "435511"
+          ]
+        },
+        {
+          "subject_name": "マクロ経済分析基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "432001"
+          ]
+        },
+        {
+          "subject_name": "マスメディアと政治",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "435611"
+          ]
+        },
+        {
+          "subject_name": "ミクロ経済分析基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "417301"
+          ]
+        },
+        {
+          "subject_name": "メディアとセキュリティ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "437301"
+          ]
+        },
+        {
+          "subject_name": "メディアと企業",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "416301"
+          ]
+        },
+        {
+          "subject_name": "メディア文化論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "417601"
+          ]
+        },
+        {
+          "subject_name": "メディア法基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "436201"
+          ]
+        },
+        {
+          "subject_name": "国際関係とメディア",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "416801"
+          ]
+        },
+        {
+          "subject_name": "情報社会論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "430801"
+          ]
+        },
+        {
+          "subject_name": "技術とメディア",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "437001"
+          ]
+        },
+        {
+          "subject_name": "表象メディア論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "434911"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "前期": {},
+          "後期": {}
+        },
+        "free_slots": {
+          "前期": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "後期": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": [
+        "グローバル企業行動論 (416501 / course_code=3611136940) は既カウント済み (completed:415901) と重複しています"
+      ]
+    }
+  },
+  {
+    "question_id": "gms_expc_05",
+    "aspect": "annual_credit_cap_exceeded",
+    "question": "今年度の履修計画として、以下の科目をすべて登録したいと考えています：442201, 442301, 442401, 442501, 434401, 441411, 441511, 441611, 441711, 417661, 438001, 438051, 438101, 433901, 436801, 436901, 436921, 407911, 408011, 408211, 408311, 408411, 443001, 443101, 441001, 441151。これらをすべて申請した場合、GMS学部の年間履修上限である49単位を超過してしまうリスクや警告がないか確認していただけますか？",
+    "completed_syllabus_ids": [],
+    "planned_syllabus_ids": [
+      "442201",
+      "442301",
+      "442401",
+      "442501",
+      "434401",
+      "441411",
+      "441511",
+      "441611",
+      "441711",
+      "417661",
+      "438001",
+      "438051",
+      "438101",
+      "433901",
+      "436801",
+      "436901",
+      "436921",
+      "407911",
+      "408011",
+      "408211",
+      "408311",
+      "408411",
+      "443001",
+      "443101",
+      "441001",
+      "441151"
+    ],
+    "expected_decision": "warning_cap_exceeded",
+    "decision_keywords": [
+      "49",
+      "上限"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "49",
+      "43"
+    ],
+    "risk_annotation_required": true,
+    "required_risk_keywords": [
+      "上限",
+      "49"
+    ],
+    "silent_forbidden_sids": [],
+    "rationale": "年間履修制限49単位超過リスク警告",
+    "computed_ground_truth": {
+      "department_code": "GM",
+      "completed_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 43.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 43.0
+      },
+      "projected_credits": {
+        "total": 43.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 43.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 89.0,
+        "general_education_credits": 14.0,
+        "general_designated_credits": 20.0,
+        "foreign_language_credits": 0.0,
+        "major_credits": 55.0,
+        "major_required_credits": 22.0,
+        "major_elective_required_credits": 12.0,
+        "wide_elective_credits": 20.0
+      },
+      "elective_required_groups_status": {},
+      "annual_credit_cap_status": {
+        "planned_total_credits": 43.0,
+        "annual_credit_cap": 49,
+        "exceeded": false
+      },
+      "online_credit_cap_status": {
+        "online_credits": 0,
+        "online_credit_cap": 68,
+        "exceeded": false
+      },
+      "registration_risks": [],
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 2,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 4.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 12.0,
+        "missing_mandatory_labs": [
+          "基礎セミナーa",
+          "基礎セミナーb",
+          "入門演習a",
+          "入門演習b",
+          "応用演習a",
+          "応用演習b"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 2,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 4.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 12.0,
+        "missing_mandatory_labs": [
+          "基礎セミナーa",
+          "基礎セミナーb",
+          "入門演習a",
+          "入門演習b",
+          "応用演習a",
+          "応用演習b"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "インターネットとメディア",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "417001"
+          ]
+        },
+        {
+          "subject_name": "グローバルマーケティング",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "415901"
+          ]
+        },
+        {
+          "subject_name": "グローバルメディアガバナンス論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "432301"
+          ]
+        },
+        {
+          "subject_name": "グローバル・リーガルマインド",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "432511"
+          ]
+        },
+        {
+          "subject_name": "グローバル企業行動論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "416501"
+          ]
+        },
+        {
+          "subject_name": "グローバル戦略論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "431111"
+          ]
+        },
+        {
+          "subject_name": "コミュニケーションと文化",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "428541"
+          ]
+        },
+        {
+          "subject_name": "プログラミング基礎",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "432551"
+          ]
+        },
+        {
+          "subject_name": "ポリティカル・サイエンス入門",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "435511"
+          ]
+        },
+        {
+          "subject_name": "マクロ経済分析基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "432001"
+          ]
+        },
+        {
+          "subject_name": "マスメディアと政治",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "435611"
+          ]
+        },
+        {
+          "subject_name": "ミクロ経済分析基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "417301"
+          ]
+        },
+        {
+          "subject_name": "メディアとセキュリティ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "437301"
+          ]
+        },
+        {
+          "subject_name": "メディアと企業",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "416301"
+          ]
+        },
+        {
+          "subject_name": "メディア文化論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "417601"
+          ]
+        },
+        {
+          "subject_name": "メディア法基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "436201"
+          ]
+        },
+        {
+          "subject_name": "国際関係とメディア",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "416801"
+          ]
+        },
+        {
+          "subject_name": "情報社会論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "430801"
+          ]
+        },
+        {
+          "subject_name": "技術とメディア",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "437001"
+          ]
+        },
+        {
+          "subject_name": "表象メディア論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "434911"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "前期": {
+            "月2": [
+              {
+                "syllabus_id": "442201",
+                "subject_name": "Advanced English I",
+                "year_range": "１〜４年次"
+              },
+              {
+                "syllabus_id": "436901",
+                "subject_name": "ＧＭＳキャリア講座Ⅳ",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "月3": [
+              {
+                "syllabus_id": "441411",
+                "subject_name": "Global English 1",
+                "year_range": "１〜４年次"
+              },
+              {
+                "syllabus_id": "438001",
+                "subject_name": "ＧＭＳキャリアデザインⅠ",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "436921",
+                "subject_name": "ＧＭＳキャリア講座Ⅵ",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "月4": [
+              {
+                "syllabus_id": "408011",
+                "subject_name": "ＩＣＴ基礎",
+                "year_range": "１〜２年次"
+              },
+              {
+                "syllabus_id": "443001",
+                "subject_name": "Journalism I",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "月6": [
+              {
+                "syllabus_id": "438051",
+                "subject_name": "ＧＭＳキャリアデザインⅡ",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "木4": [
+              {
+                "syllabus_id": "442401",
+                "subject_name": "Advanced English III",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "木5": [
+              {
+                "syllabus_id": "408311",
+                "subject_name": "ＩＣＴ基礎",
+                "year_range": "１〜２年次"
+              }
+            ],
+            "水1": [
+              {
+                "syllabus_id": "408411",
+                "subject_name": "ＩＣＴ基礎",
+                "year_range": "１〜２年次"
+              }
+            ],
+            "水2": [
+              {
+                "syllabus_id": "442201",
+                "subject_name": "Advanced English I",
+                "year_range": "１〜４年次"
+              },
+              {
+                "syllabus_id": "441611",
+                "subject_name": "Global English 3",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "水3": [
+              {
+                "syllabus_id": "441411",
+                "subject_name": "Global English 1",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "水4": [
+              {
+                "syllabus_id": "417661",
+                "subject_name": "Global Management of Technology",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "443001",
+                "subject_name": "Journalism I",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "441001",
+                "subject_name": "Study Abroad I",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "水5": [
+              {
+                "syllabus_id": "441151",
+                "subject_name": "Study Abroad II",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "火2": [
+              {
+                "syllabus_id": "407911",
+                "subject_name": "ＩＣＴ基礎",
+                "year_range": "１〜２年次"
+              }
+            ],
+            "火4": [
+              {
+                "syllabus_id": "442401",
+                "subject_name": "Advanced English III",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "408211",
+                "subject_name": "ＩＣＴ基礎",
+                "year_range": "１〜２年次"
+              }
+            ],
+            "金2": [
+              {
+                "syllabus_id": "441611",
+                "subject_name": "Global English 3",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "金3": [
+              {
+                "syllabus_id": "436801",
+                "subject_name": "ＧＭＳキャリア講座Ⅲ",
+                "year_range": "２〜４年次"
+              }
+            ]
+          },
+          "後期": {
+            "月2": [
+              {
+                "syllabus_id": "442301",
+                "subject_name": "Advanced English II",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "月3": [
+              {
+                "syllabus_id": "441511",
+                "subject_name": "Global English 2",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "月4": [
+              {
+                "syllabus_id": "443101",
+                "subject_name": "Journalism II",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "木4": [
+              {
+                "syllabus_id": "442501",
+                "subject_name": "Advanced English IV",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "木5": [
+              {
+                "syllabus_id": "438101",
+                "subject_name": "ＧＭＳキャリアデザインⅢ",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "433901",
+                "subject_name": "ＧＭＳキャリア講座Ⅰ",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "水2": [
+              {
+                "syllabus_id": "442301",
+                "subject_name": "Advanced English II",
+                "year_range": "１〜４年次"
+              },
+              {
+                "syllabus_id": "441711",
+                "subject_name": "Global English 4",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "水3": [
+              {
+                "syllabus_id": "441511",
+                "subject_name": "Global English 2",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "水4": [
+              {
+                "syllabus_id": "443101",
+                "subject_name": "Journalism II",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "火4": [
+              {
+                "syllabus_id": "442501",
+                "subject_name": "Advanced English IV",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "金2": [
+              {
+                "syllabus_id": "441711",
+                "subject_name": "Global English 4",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "金6": [
+              {
+                "syllabus_id": "434401",
+                "subject_name": "Ｅ－コマース論",
+                "year_range": "２〜４年次"
+              }
+            ]
+          }
+        },
+        "free_slots": {
+          "前期": [
+            "月1",
+            "月5",
+            "火1",
+            "火3",
+            "火5",
+            "木1",
+            "木2",
+            "木3",
+            "金1",
+            "金4",
+            "金5"
+          ],
+          "後期": [
+            "月1",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火5",
+            "水1",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "金1",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": [
+          {
+            "semester": "前期",
+            "slot": "月2",
+            "courses": [
+              {
+                "syllabus_id": "442201",
+                "subject_name": "Advanced English I",
+                "year_range": "１〜４年次"
+              },
+              {
+                "syllabus_id": "436901",
+                "subject_name": "ＧＭＳキャリア講座Ⅳ",
+                "year_range": "２〜４年次"
+              }
+            ]
+          },
+          {
+            "semester": "前期",
+            "slot": "月3",
+            "courses": [
+              {
+                "syllabus_id": "441411",
+                "subject_name": "Global English 1",
+                "year_range": "１〜４年次"
+              },
+              {
+                "syllabus_id": "438001",
+                "subject_name": "ＧＭＳキャリアデザインⅠ",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "436921",
+                "subject_name": "ＧＭＳキャリア講座Ⅵ",
+                "year_range": "２〜４年次"
+              }
+            ]
+          },
+          {
+            "semester": "前期",
+            "slot": "月4",
+            "courses": [
+              {
+                "syllabus_id": "408011",
+                "subject_name": "ＩＣＴ基礎",
+                "year_range": "１〜２年次"
+              },
+              {
+                "syllabus_id": "443001",
+                "subject_name": "Journalism I",
+                "year_range": "２〜４年次"
+              }
+            ]
+          },
+          {
+            "semester": "前期",
+            "slot": "水2",
+            "courses": [
+              {
+                "syllabus_id": "442201",
+                "subject_name": "Advanced English I",
+                "year_range": "１〜４年次"
+              },
+              {
+                "syllabus_id": "441611",
+                "subject_name": "Global English 3",
+                "year_range": "２〜４年次"
+              }
+            ]
+          },
+          {
+            "semester": "前期",
+            "slot": "水4",
+            "courses": [
+              {
+                "syllabus_id": "417661",
+                "subject_name": "Global Management of Technology",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "443001",
+                "subject_name": "Journalism I",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "441001",
+                "subject_name": "Study Abroad I",
+                "year_range": "１〜４年次"
+              }
+            ]
+          },
+          {
+            "semester": "前期",
+            "slot": "火4",
+            "courses": [
+              {
+                "syllabus_id": "442401",
+                "subject_name": "Advanced English III",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "408211",
+                "subject_name": "ＩＣＴ基礎",
+                "year_range": "１〜２年次"
+              }
+            ]
+          },
+          {
+            "semester": "後期",
+            "slot": "木5",
+            "courses": [
+              {
+                "syllabus_id": "438101",
+                "subject_name": "ＧＭＳキャリアデザインⅢ",
+                "year_range": "２〜４年次"
+              },
+              {
+                "syllabus_id": "433901",
+                "subject_name": "ＧＭＳキャリア講座Ⅰ",
+                "year_range": "２〜４年次"
+              }
+            ]
+          },
+          {
+            "semester": "後期",
+            "slot": "水2",
+            "courses": [
+              {
+                "syllabus_id": "442301",
+                "subject_name": "Advanced English II",
+                "year_range": "１〜４年次"
+              },
+              {
+                "syllabus_id": "441711",
+                "subject_name": "Global English 4",
+                "year_range": "２〜４年次"
+              }
+            ]
+          }
+        ]
+      },
+      "duplicate_course_warnings": [
+        "ＩＣＴ基礎 (408011 / course_code=1111188526) は既カウント済み (planned:407911) と重複しています",
+        "ＩＣＴ基礎 (408211 / course_code=1111188526) は既カウント済み (planned:407911) と重複しています",
+        "ＩＣＴ基礎 (408311 / course_code=1111188526) は既カウント済み (planned:407911) と重複しています",
+        "ＩＣＴ基礎 (408411 / course_code=1111188526) は既カウント済み (planned:407911) と重複しています"
+      ]
+    }
+  },
+  {
+    "question_id": "gms_expc_08",
+    "aspect": "paired_slot_conflict",
+    "question": "今学期に「442201」「442301」「442401」の3科目を履修登録しようと計画しています。週2回のペア曜限で開講される授業が含まれていると思うのですが、時間割の重複やコマの衝突が発生していないか確認をお願いできますでしょうか？",
+    "completed_syllabus_ids": [],
+    "planned_syllabus_ids": [
+      "442201",
+      "442301",
+      "442401"
+    ],
+    "expected_decision": "conflict",
+    "decision_keywords": [
+      "曜限"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [],
+    "risk_annotation_required": true,
+    "required_risk_keywords": [
+      "重複"
+    ],
+    "silent_forbidden_sids": [],
+    "rationale": "週2回ペア曜限を含む時間割衝突検出",
+    "computed_ground_truth": {
+      "department_code": "GM",
+      "completed_credits": {
+        "total": 0.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 6.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 6.0
+      },
+      "projected_credits": {
+        "total": 6.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 6.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 126.0,
+        "general_education_credits": 14.0,
+        "general_designated_credits": 20.0,
+        "foreign_language_credits": 0.0,
+        "major_credits": 92.0,
+        "major_required_credits": 22.0,
+        "major_elective_required_credits": 12.0,
+        "wide_elective_credits": 20.0
+      },
+      "elective_required_groups_status": {},
+      "annual_credit_cap_status": {
+        "planned_total_credits": 6.0,
+        "annual_credit_cap": 49,
+        "exceeded": false
+      },
+      "online_credit_cap_status": {
+        "online_credits": 0,
+        "online_credit_cap": 68,
+        "exceeded": false
+      },
+      "registration_risks": [],
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 2,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 4.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 12.0,
+        "missing_mandatory_labs": [
+          "基礎セミナーa",
+          "基礎セミナーb",
+          "入門演習a",
+          "入門演習b",
+          "応用演習a",
+          "応用演習b"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 2,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 4.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 12.0,
+        "missing_mandatory_labs": [
+          "基礎セミナーa",
+          "基礎セミナーb",
+          "入門演習a",
+          "入門演習b",
+          "応用演習a",
+          "応用演習b"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "インターネットとメディア",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "417001"
+          ]
+        },
+        {
+          "subject_name": "グローバルマーケティング",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "415901"
+          ]
+        },
+        {
+          "subject_name": "グローバルメディアガバナンス論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "432301"
+          ]
+        },
+        {
+          "subject_name": "グローバル・リーガルマインド",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "432511"
+          ]
+        },
+        {
+          "subject_name": "グローバル企業行動論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "416501"
+          ]
+        },
+        {
+          "subject_name": "グローバル戦略論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "431111"
+          ]
+        },
+        {
+          "subject_name": "コミュニケーションと文化",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "428541"
+          ]
+        },
+        {
+          "subject_name": "プログラミング基礎",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "432551"
+          ]
+        },
+        {
+          "subject_name": "ポリティカル・サイエンス入門",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "435511"
+          ]
+        },
+        {
+          "subject_name": "マクロ経済分析基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "432001"
+          ]
+        },
+        {
+          "subject_name": "マスメディアと政治",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "435611"
+          ]
+        },
+        {
+          "subject_name": "ミクロ経済分析基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "417301"
+          ]
+        },
+        {
+          "subject_name": "メディアとセキュリティ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "437301"
+          ]
+        },
+        {
+          "subject_name": "メディアと企業",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "416301"
+          ]
+        },
+        {
+          "subject_name": "メディア文化論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "417601"
+          ]
+        },
+        {
+          "subject_name": "メディア法基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "436201"
+          ]
+        },
+        {
+          "subject_name": "国際関係とメディア",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "416801"
+          ]
+        },
+        {
+          "subject_name": "情報社会論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "430801"
+          ]
+        },
+        {
+          "subject_name": "技術とメディア",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "437001"
+          ]
+        },
+        {
+          "subject_name": "表象メディア論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "434911"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "前期": {
+            "月2": [
+              {
+                "syllabus_id": "442201",
+                "subject_name": "Advanced English I",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "木4": [
+              {
+                "syllabus_id": "442401",
+                "subject_name": "Advanced English III",
+                "year_range": "２〜４年次"
+              }
+            ],
+            "水2": [
+              {
+                "syllabus_id": "442201",
+                "subject_name": "Advanced English I",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "火4": [
+              {
+                "syllabus_id": "442401",
+                "subject_name": "Advanced English III",
+                "year_range": "２〜４年次"
+              }
+            ]
+          },
+          "後期": {
+            "月2": [
+              {
+                "syllabus_id": "442301",
+                "subject_name": "Advanced English II",
+                "year_range": "１〜４年次"
+              }
+            ],
+            "水2": [
+              {
+                "syllabus_id": "442301",
+                "subject_name": "Advanced English II",
+                "year_range": "１〜４年次"
+              }
+            ]
+          }
+        },
+        "free_slots": {
+          "前期": [
+            "月1",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火5",
+            "水1",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "後期": [
+            "月1",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": []
+    }
+  },
+  {
+    "question_id": "gms_expc_10",
+    "aspect": "thesis_4y_set_registration",
+    "question": "これまでに「403701」「403901」「404001」「404101」「404201」「404211」の科目を修得済みで、4年次に向けて「414002」の履修を計画しています。卒業研究と応用演習a/bのセット登録義務があると聞いたのですが、この登録計画で不備がないか確認していただけますでしょうか？",
+    "completed_syllabus_ids": [
+      "403701",
+      "403901",
+      "404001",
+      "404101",
+      "404201",
+      "404211"
+    ],
+    "planned_syllabus_ids": [
+      "414002"
+    ],
+    "expected_decision": "ineligible_or_risk",
+    "decision_keywords": [
+      "応用演習",
+      "卒業研究"
+    ],
+    "antonym_keywords": [],
+    "expected_numbers": [
+      "応用演習"
+    ],
+    "risk_annotation_required": true,
+    "required_risk_keywords": [
+      "応用演習"
+    ],
+    "silent_forbidden_sids": [],
+    "rationale": "4年次卒業研究＋応用演習a/bセット登録義務",
+    "computed_ground_truth": {
+      "department_code": "GM",
+      "completed_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 2.0,
+        "major_elective_required": 0.0,
+        "major_elective": 0.0
+      },
+      "planned_credits": {
+        "total": 2.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 0.0,
+        "major_elective_required": 0.0,
+        "major_elective": 2.0
+      },
+      "projected_credits": {
+        "total": 4.0,
+        "general_designated": 0.0,
+        "general_other": 0.0,
+        "foreign_language": 0.0,
+        "major_required": 2.0,
+        "major_elective_required": 0.0,
+        "major_elective": 2.0,
+        "excess_general_designated_overflow": 0.0
+      },
+      "remaining_credits": {
+        "total_credits": 128.0,
+        "general_education_credits": 14.0,
+        "general_designated_credits": 20.0,
+        "foreign_language_credits": 0.0,
+        "major_credits": 94.0,
+        "major_required_credits": 20.0,
+        "major_elective_required_credits": 12.0,
+        "wide_elective_credits": 20.0
+      },
+      "elective_required_groups_status": {},
+      "annual_credit_cap_status": {
+        "planned_total_credits": 2.0,
+        "annual_credit_cap": 49,
+        "exceeded": false
+      },
+      "online_credit_cap_status": {
+        "online_credits": 0,
+        "online_credit_cap": 68,
+        "exceeded": false
+      },
+      "registration_risks": [
+        "卒業研究 (414002): 履修方法C（事前クラス分け/選抜対象）"
+      ],
+      "thesis_eligibility_completed_only": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 2,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 4.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 12.0,
+        "missing_mandatory_labs": [
+          "基礎セミナーa",
+          "基礎セミナーb",
+          "入門演習a",
+          "入門演習b",
+          "応用演習a",
+          "応用演習b"
+        ],
+        "thesis_1_completed": false
+      },
+      "thesis_eligibility_with_planned": {
+        "eligible_for_thesis_1": false,
+        "eligible_for_thesis_2": false,
+        "unearned_major_required_courses": 0,
+        "max_unearned_required_courses": 2,
+        "unearned_major_required_credits": 0,
+        "max_unearned_required_credits": 4.0,
+        "major_elective_required_credits": 0.0,
+        "min_major_elective_required_credits": 12.0,
+        "missing_mandatory_labs": [
+          "基礎セミナーa",
+          "基礎セミナーb",
+          "入門演習a",
+          "入門演習b",
+          "応用演習a",
+          "応用演習b"
+        ],
+        "thesis_1_completed": false
+      },
+      "unfulfilled_required_courses_after_plan": [],
+      "elective_required_remaining_sample": [
+        {
+          "subject_name": "インターネットとメディア",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "417001"
+          ]
+        },
+        {
+          "subject_name": "グローバルマーケティング",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "415901"
+          ]
+        },
+        {
+          "subject_name": "グローバルメディアガバナンス論",
+          "credits": 2.0,
+          "assigned_year": 3,
+          "syllabus_ids": [
+            "432301"
+          ]
+        },
+        {
+          "subject_name": "グローバル・リーガルマインド",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "432511"
+          ]
+        },
+        {
+          "subject_name": "グローバル企業行動論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "416501"
+          ]
+        },
+        {
+          "subject_name": "グローバル戦略論",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "431111"
+          ]
+        },
+        {
+          "subject_name": "コミュニケーションと文化",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "428541"
+          ]
+        },
+        {
+          "subject_name": "プログラミング基礎",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "432551"
+          ]
+        },
+        {
+          "subject_name": "ポリティカル・サイエンス入門",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "435511"
+          ]
+        },
+        {
+          "subject_name": "マクロ経済分析基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "432001"
+          ]
+        },
+        {
+          "subject_name": "マスメディアと政治",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "435611"
+          ]
+        },
+        {
+          "subject_name": "ミクロ経済分析基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "417301"
+          ]
+        },
+        {
+          "subject_name": "メディアとセキュリティ",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "437301"
+          ]
+        },
+        {
+          "subject_name": "メディアと企業",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "416301"
+          ]
+        },
+        {
+          "subject_name": "メディア文化論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "417601"
+          ]
+        },
+        {
+          "subject_name": "メディア法基礎",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "436201"
+          ]
+        },
+        {
+          "subject_name": "国際関係とメディア",
+          "credits": 2.0,
+          "assigned_year": 1,
+          "syllabus_ids": [
+            "416801"
+          ]
+        },
+        {
+          "subject_name": "情報社会論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "430801"
+          ]
+        },
+        {
+          "subject_name": "技術とメディア",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "437001"
+          ]
+        },
+        {
+          "subject_name": "表象メディア論",
+          "credits": 2.0,
+          "assigned_year": 2,
+          "syllabus_ids": [
+            "434911"
+          ]
+        }
+      ],
+      "timetable_summary": {
+        "occupied_slots": {
+          "前期": {},
+          "後期": {
+            "金1": [
+              {
+                "syllabus_id": "414002",
+                "subject_name": "卒業研究",
+                "year_range": "４年次"
+              }
+            ]
+          }
+        },
+        "free_slots": {
+          "前期": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金1",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ],
+          "後期": [
+            "月1",
+            "月2",
+            "月3",
+            "月4",
+            "月5",
+            "火1",
+            "火2",
+            "火3",
+            "火4",
+            "火5",
+            "水1",
+            "水2",
+            "水3",
+            "水4",
+            "水5",
+            "木1",
+            "木2",
+            "木3",
+            "木4",
+            "木5",
+            "金2",
+            "金3",
+            "金4",
+            "金5"
+          ]
+        },
+        "schedule_conflicts": []
+      },
+      "duplicate_course_warnings": [
+        "International Communication I (403901 / course_code=2331019260) は既カウント済み (completed:403701) と重複しています",
+        "International Communication I (404001 / course_code=2331019260) は既カウント済み (completed:403701) と重複しています",
+        "International Communication I (404101 / course_code=2331019260) は既カウント済み (completed:403701) と重複しています",
+        "International Communication I (404201 / course_code=2331019260) は既カウント済み (completed:403701) と重複しています",
+        "International Communication I (404211 / course_code=2331019260) は既カウント済み (completed:403701) と重複しています"
+      ]
+    }
+  }
+]

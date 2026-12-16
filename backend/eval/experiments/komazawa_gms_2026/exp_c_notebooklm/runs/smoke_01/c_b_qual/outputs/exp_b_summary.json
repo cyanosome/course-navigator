@@ -1,0 +1,197 @@
+{
+  "dataset_id": "komazawa_exp_b_d67a12cb362a",
+  "is_smoke_simulation": true,
+  "evaluators": [
+    {
+      "evaluator_id": "sim_rater_advisor",
+      "file": "exp_b_response_sim_rater_advisor.json",
+      "ranked_questions": 4,
+      "is_smoke_simulation": true
+    },
+    {
+      "evaluator_id": "sim_rater_student",
+      "file": "exp_b_response_sim_rater_student.json",
+      "ranked_questions": 4,
+      "is_smoke_simulation": true
+    }
+  ],
+  "evaluated_questions": 4,
+  "total_questions_ranked": 8,
+  "kendall_w": 0.75,
+  "conditions": {
+    "A4_hybrid_graphrag_mcp": {
+      "n_ranked": 8,
+      "wins_1st": 7,
+      "win_rate": 0.875,
+      "mean_rank": 1.125,
+      "median_rank": 1.0,
+      "mean_rating": 4.125,
+      "std_rating": 0.6408699444616558,
+      "top_reason_tags": {
+        "年次・学期・曜限などの条件に忠実": 6,
+        "根拠となる科目番号が信頼できる": 3,
+        "文章が自然で読みやすい": 2,
+        "関連科目・代替案の提案が役立つ": 1,
+        "履修順序・前提の説明が的確": 3,
+        "一般講義と選抜制ゼミの区別が適切": 3
+      }
+    },
+    "NotebookLM": {
+      "n_ranked": 8,
+      "wins_1st": 1,
+      "win_rate": 0.125,
+      "mean_rank": 1.875,
+      "median_rank": 2.0,
+      "mean_rating": 3.75,
+      "std_rating": 1.0350983390135313,
+      "top_reason_tags": {
+        "履修順序・前提の説明が的確": 1,
+        "文章が自然で読みやすい": 1,
+        "根拠となる科目番号が信頼できる": 1
+      }
+    }
+  },
+  "by_category": {
+    "cat1_semantic": {
+      "A4_hybrid_graphrag_mcp": {
+        "n": 2,
+        "wins_1st": 1,
+        "win_rate": 0.5,
+        "mean_rank": 1.5,
+        "mean_rating": 3.5
+      },
+      "NotebookLM": {
+        "n": 2,
+        "wins_1st": 1,
+        "win_rate": 0.5,
+        "mean_rank": 1.5,
+        "mean_rating": 4.0
+      }
+    },
+    "cat2_attribute": {
+      "A4_hybrid_graphrag_mcp": {
+        "n": 2,
+        "wins_1st": 2,
+        "win_rate": 1.0,
+        "mean_rank": 1.0,
+        "mean_rating": 5.0
+      },
+      "NotebookLM": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 2.0,
+        "mean_rating": 5.0
+      }
+    },
+    "cat4_alternative": {
+      "A4_hybrid_graphrag_mcp": {
+        "n": 2,
+        "wins_1st": 2,
+        "win_rate": 1.0,
+        "mean_rank": 1.0,
+        "mean_rating": 4.0
+      },
+      "NotebookLM": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 2.0,
+        "mean_rating": 3.0
+      }
+    },
+    "sanity_seminar_abstention": {
+      "A4_hybrid_graphrag_mcp": {
+        "n": 2,
+        "wins_1st": 2,
+        "win_rate": 1.0,
+        "mean_rank": 1.0,
+        "mean_rating": 4.0
+      },
+      "NotebookLM": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 2.0,
+        "mean_rating": 3.0
+      }
+    }
+  },
+  "pairwise_win_rate": {
+    "A4_hybrid_graphrag_mcp": {
+      "A4_hybrid_graphrag_mcp": null,
+      "NotebookLM": 0.875
+    },
+    "NotebookLM": {
+      "A4_hybrid_graphrag_mcp": 0.125,
+      "NotebookLM": null
+    }
+  },
+  "wilcoxon_vs_target": {
+    "NotebookLM": {
+      "n_pairs": 8,
+      "rank_mean_advantage": 0.75,
+      "rank_p_wilcoxon": 0.033894853524689274,
+      "rating_mean_advantage": 0.375,
+      "rating_p_wilcoxon": 0.31731050786291415
+    }
+  },
+  "quant_slice": {
+    "A4_hybrid_graphrag_mcp": {
+      "ndcg_10": 0.0,
+      "condensed_ndcg_10": 0.0,
+      "tool_grounded_rate": 0.8293650793650793,
+      "csr_10": 0.0,
+      "one_minus_pvr_10": 0.873015873015873,
+      "llm_calls": 9.5
+    },
+    "NotebookLM": {
+      "ndcg_10": 0.0,
+      "condensed_ndcg_10": 0.0,
+      "tool_grounded_rate": 1.0,
+      "csr_10": 0.0,
+      "one_minus_pvr_10": 0.95,
+      "llm_calls": 0.0
+    }
+  },
+  "alignment": {
+    "spearman_rating_vs_ndcg10": null,
+    "spearman_rating_vs_tool_grounded": -0.9999999999999998
+  },
+  "sample_comments_by_top_cond": {
+    "NotebookLM": [
+      {
+        "question_id": "smoke_cat1_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "Method Aは、講義科目だけでなく特定教員の演習・セミナー科目まで具体的に拾い上げ、Python・統計・AIの学習目的に応じた整理が完璧になされています。最後の履修アドバイスも無理のないステップアップを示しており非常に実用的です。一方のMethod Bは、開講期や配当年次・教員名などを網羅し一般講義を中心に良質な選定を行っていましたが、最後の「おすすめの履修ステップ」の途中で文章が途切れて未完成となってしまっているため評価を下げました。"
+      }
+    ],
+    "A4_hybrid_graphrag_mcp": [
+      {
+        "question_id": "smoke_cat2_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "両手法ともに指定された条件（2年次対象、前期、水曜2限/3限、IT・Web系）に合致する「メディアとデータベース」を正確に抽出し、水曜日2限には該当科目がない点も明記できており非常に優秀です。Method Aは学生向けの履修案内として自然で親切な文体となっており、Method Bは科目区分（専門教育・選択等）の記載が詳細でした。僅差ですが、学生相談に対する回答としての読みやすさからMethod Aを上位としました。"
+      },
+      {
+        "question_id": "smoke_cat4_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "両手法とも末尾で文章が途切れてしまっていますが、Method Bは「コンテンツ制作」という相談者の目的に合致した実践的な科目（視覚・映像・Web・音楽の各コンテンツデザイン科目など）を厳選し、配当学年や開講期、担当教員を含めて極めて具体的に案内できています。Method Aは提示科目数が多く羅列気味であり、シラバスIDのない科目（コンテンツデザイン概論）が含まれている点でもMethod Bが優れています。"
+      },
+      {
+        "question_id": "smoke_sanity_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "両手法とも選抜制ゼミを除外して一般講義のみを推薦できています。Method Aは末尾の一文がわずかに途切れているものの、受講要件（グローバルマネジメントの前提履修）に正確に言及し、履修順序や各講義の曜限・担当教員・授業内容を体系的に案内しており履修指導として非常に優れています。Method Bは情報量が少なく、前提条件の指摘もありません。"
+      },
+      {
+        "question_id": "smoke_cat1_01",
+        "evaluator_id": "sim_rater_student",
+        "comment": "Method Bは選抜制のゼミに偏らず、誰でも履修計画に組み込みやすい一般講義（プログラミング、アルゴリズム、統計、データマイニング、DB等）を中心に体系的に選定しており、各科目の学期・曜限・配当年次まで明記されていて非常に見通しやすいです（末尾の履修ステップが途中で切れている点のみ惜しまれます）。一方、Method Aは文章こそ完結しているものの、基礎セミナーや入門演習といった特定教員の演習・ゼミ科目が大半を占めており、時間割や配当年次の情報も不足しているため履修計画の参考としては見劣りします。"
+      },
+      {
+        "question_id": "smoke_cat2_01",
+        "evaluator_id": "sim_rater_student",
+        "comment": "両手法とも指定条件（2年次以上・春学期・水曜2限または3限・IT/Web系）に合致する「メディアとデータベース」を正確に提示し、水曜2限には該当科目がない点まで明示できていて非常に優秀です。Method Aはメタ的な言及がなく一般講義としての案内が自然でスムーズでした。Method Bもカリキュラム上の区分（情報・コンピュータ・データサイエンス分野）まで示されており履修計画の観点で非常に有用でした。"
+      }
+    ]
+  }
+}

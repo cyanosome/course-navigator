@@ -1,0 +1,36 @@
+{
+  "seed": 20261216,
+  "dataset_id": "komazawa_exp_b_dd6511f2b154",
+  "source_runs_sha256": "dd6511f2b154e316182851ef88c01c71a95d59de97e7f31f82a519d1d8fdcd0d",
+  "questions_included": 5,
+  "mapping": {
+    "smoke_cat1_01": {
+      "Method A": "A2_pure_vector_tool",
+      "Method B": "A3_vector_metadata_tool",
+      "Method C": "A4_hybrid_graphrag_mcp",
+      "Method D": "A1_pure_graph_mcp"
+    },
+    "smoke_cat2_01": {
+      "Method A": "A1_pure_graph_mcp",
+      "Method B": "A4_hybrid_graphrag_mcp",
+      "Method C": "A3_vector_metadata_tool"
+    },
+    "smoke_cat3_01": {
+      "Method A": "A1_pure_graph_mcp",
+      "Method B": "A3_vector_metadata_tool",
+      "Method C": "A2_pure_vector_tool"
+    },
+    "smoke_cat4_01": {
+      "Method A": "A3_vector_metadata_tool",
+      "Method B": "A2_pure_vector_tool",
+      "Method C": "A4_hybrid_graphrag_mcp",
+      "Method D": "A1_pure_graph_mcp"
+    },
+    "smoke_sanity_01": {
+      "Method A": "A2_pure_vector_tool",
+      "Method B": "A3_vector_metadata_tool",
+      "Method C": "A1_pure_graph_mcp",
+      "Method D": "A4_hybrid_graphrag_mcp"
+    }
+  }
+}

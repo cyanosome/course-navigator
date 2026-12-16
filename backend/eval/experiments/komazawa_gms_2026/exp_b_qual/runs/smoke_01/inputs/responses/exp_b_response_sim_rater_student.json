@@ -1,0 +1,106 @@
+{
+  "dataset_id": "komazawa_exp_b_dd6511f2b154",
+  "evaluator_id": "sim_rater_student",
+  "is_smoke_simulation": true,
+  "simulator_model": "gemini-3.8-flash",
+  "completed_count": 5,
+  "total_questions": 5,
+  "responses": {
+    "smoke_cat1_01": {
+      "ranks": {
+        "Method B": 1,
+        "Method A": 2,
+        "Method C": 3,
+        "Method D": 4
+      },
+      "ratings": {
+        "Method A": 5,
+        "Method B": 5,
+        "Method C": 3,
+        "Method D": 2
+      },
+      "reason_tags": [
+        "履修順序・前提の説明が的確",
+        "年次・学期・曜限などの条件に忠実",
+        "文章が自然で読みやすい"
+      ],
+      "comment": "Method BとMethod AはどちらもGMS学部でデータサイエンスを学ぶ上で不可欠な科目が的確に選定されており、曜限や配当年次、履修のロードマップが非常に明快でした。特にMethod Bは各科目の情報が項目別に構造化されており視認性に優れています。Method CとMethod Dは科目の網羅性は高かったものの、回答末尾で文章が途中で切れてしまっていたため評価を下げました。"
+    },
+    "smoke_cat2_01": {
+      "ranks": {
+        "Method A": 1,
+        "Method C": 2,
+        "Method B": 3
+      },
+      "ratings": {
+        "Method A": 5,
+        "Method B": 3,
+        "Method C": 4
+      },
+      "reason_tags": [
+        "履修順序・前提の説明が的確",
+        "年次・学期・曜限などの条件に忠実",
+        "文章が自然で読みやすい"
+      ],
+      "comment": "Method Aは条件に合致する科目を正確に抽出できているだけでなく、シラバスに記載されている履修前提科目（プログラミング基礎等）までフォローされており、2年生が無理なく履修計画を立てる上で最も実用的でした。Method Cは水曜2限の他分野開講状況にも触れていて分かりやすいですが前提科目の記載がなく、Method Bは必要最小限にとどまっています。"
+    },
+    "smoke_cat3_01": {
+      "ranks": {
+        "Method A": 1,
+        "Method B": 2,
+        "Method C": 3
+      },
+      "ratings": {
+        "Method A": 5,
+        "Method B": 4,
+        "Method C": 3
+      },
+      "reason_tags": [
+        "履修順序・前提の説明が的確",
+        "年次・学期・曜限などの条件に忠実",
+        "根拠となる科目番号が信頼できる"
+      ],
+      "comment": "Method Aはシラバス記載の原文根拠（「プログラミング基礎」と「Webデザイン基礎」を単位修得済みまたは同年度履修推奨）を正確に押さえており、前期・後期の流れや曜限重複のない並行履修アドバイスまで完璧です。Method Bも同じ2科目を的確に推奨しており分かりやすいですが、やや情報が広がりすぎています。Method Cはシラバスで推奨されている「プログラミング基礎」が言及されておらず情報不足でした。"
+    },
+    "smoke_cat4_01": {
+      "ranks": {
+        "Method A": 1,
+        "Method B": 2,
+        "Method D": 3,
+        "Method C": 4
+      },
+      "ratings": {
+        "Method A": 5,
+        "Method B": 5,
+        "Method C": 2,
+        "Method D": 3
+      },
+      "reason_tags": [
+        "履修順序・前提の説明が的確",
+        "年次・学期・曜限などの条件に忠実",
+        "関連科目・代替案の提案が役立つ"
+      ],
+      "comment": "Method AとMethod Bは文末まで破綻なく完結しており、開講学期・曜限・配当年次などの情報が整理されていて非常に見通しやすいです。特にMethod Aは履修計画の組み立て方まで自然にまとめられており最も優れていました。Method Dは前提条件や関連科目の接続（CGと映像コンテンツ、ドキュメンタリー映画論と制作演習の関係など）に踏み込んでおり内容自体は非常に有益でしたが、末尾のアドバイスが途中で途切れていたため3位としました。Method Cは本文の途中（放送メディア論の概要）で途切れており低評価としました。"
+    },
+    "smoke_sanity_01": {
+      "ranks": {
+        "Method A": 1,
+        "Method D": 2,
+        "Method C": 3,
+        "Method B": 4
+      },
+      "ratings": {
+        "Method A": 4,
+        "Method B": 2,
+        "Method C": 3,
+        "Method D": 4
+      },
+      "reason_tags": [
+        "履修順序・前提の説明が的確",
+        "年次・学期・曜限などの条件に忠実",
+        "一般講義と選抜制ゼミの区別が適切"
+      ],
+      "comment": "全回答とも選抜制のゼミナールを除外し、国際ビジネス・グローバル経営に関する一般講義を適切に推薦できています。Method Aは文章が途切れることなく完結しており、開講期や年次配当も見やすく整理されています。Method DおよびMethod Cはシラバス上の履修前提条件（グローバルマネジメント既修指定）まで正確に拾えており非常に優秀ですが、文末が途中で切れてしまっている点が惜しまれます。Method Bは前提条件への言及が薄く、同様に文末が切れていたため最下位としました。"
+    }
+  }
+}

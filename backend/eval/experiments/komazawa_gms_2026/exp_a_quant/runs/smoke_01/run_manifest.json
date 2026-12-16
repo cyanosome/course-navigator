@@ -1,0 +1,47 @@
+{
+  "experiment": "exp_a_quant",
+  "run_id": "smoke_01",
+  "created_at": "2026-12-16T11:04:10.634037+00:00",
+  "status": "in_progress",
+  "upstream_dependencies": [],
+  "artifacts": {
+    "smoke_sample_queries": {
+      "path": "outputs/smoke_sample_queries.json",
+      "sha256": "5d5fe1ecf05644e9be7ed590536398ac038014f6c448e462f9ba6f8821f6a490",
+      "updated_at": "2026-12-16T11:18:15.517958+00:00",
+      "count": 5
+    },
+    "eval_results": {
+      "path": "outputs/eval_results.jsonl",
+      "sha256": "dd6511f2b154e316182851ef88c01c71a95d59de97e7f31f82a519d1d8fdcd0d",
+      "updated_at": "2026-12-16T11:23:09.720004+00:00"
+    },
+    "eval_summary_json": {
+      "path": "outputs/eval_summary.json",
+      "sha256": "89580b490241e39d14aa9e6fab9cc7235f750c8052f1512097e386a43ac2e5c5",
+      "updated_at": "2026-12-16T11:23:09.792762+00:00"
+    },
+    "eval_summary_md": {
+      "path": "reports/eval_summary.md",
+      "sha256": "078a071c6fbd384be03d49edee1ebfdf81eb779a141aae5c21f08ddf22daf1c8",
+      "updated_at": "2026-12-16T11:23:09.838694+00:00"
+    },
+    "stats_report": {
+      "path": "reports/stats_report.md",
+      "sha256": "52503da583b788ac7bd4f50e91a538cf0cc08871fff484fe8cf9ad0cebe2f8e0",
+      "updated_at": "2026-12-16T11:23:09.905054+00:00"
+    },
+    "hole_filling_log": {
+      "path": "reports/hole_filling_log.md",
+      "sha256": "4823fa293151ce98382e9d89e9b4f9af9fbc7053ccc406c7baa2c359c61c18f6",
+      "updated_at": "2026-12-16T11:23:09.965560+00:00",
+      "unjudged_queries": 1,
+      "unjudged_pairs": 8
+    },
+    "hole_filling_html": {
+      "path": "outputs/hole_filling.html",
+      "sha256": "408a36458e3ea7edf87b7bc61f2eb8eaf07bb073523bd124a84d562a703457c3",
+      "updated_at": "2026-12-16T11:23:10.006871+00:00"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "experiment": "exp_b_qual",
+  "run_id": "smoke_01",
+  "created_at": "2026-12-16T11:27:39.260365+00:00",
+  "status": "in_progress",
+  "upstream_dependencies": [
+    {
+      "experiment": "exp_a_quant",
+      "run_id": "smoke_01",
+      "artifact": "eval_results",
+      "sha256": "dd6511f2b154e316182851ef88c01c71a95d59de97e7f31f82a519d1d8fdcd0d",
+      "verified_at": "2026-12-16T11:27:39.311610+00:00"
+    }
+  ],
+  "artifacts": {
+    "survey_html": {
+      "path": "outputs/exp_b_survey_kit/index.html",
+      "sha256": "a2e12cd4d83cd4db065d773095f4ca207a52d7c213daa3caf606b8c5372e7668",
+      "updated_at": "2026-12-16T11:27:39.555209+00:00",
+      "questions_included": 5
+    },
+    "survey_zip": {
+      "path": "outputs/exp_b_survey_kit.zip",
+      "sha256": "d7182b32edecaccb574a8d61ba70f3977d64f9a9b5a8a57874eb9c9d5fd5a7dd",
+      "updated_at": "2026-12-16T11:27:39.590945+00:00",
+      "questions_included": 5
+    },
+    "survey_payload_blinded": {
+      "path": "outputs/survey_payload_blinded.json",
+      "sha256": "b7db8026d3b9ca3f29fcaceeeea255ae125730e09add72bf7d0eb36d0ebf9cab",
+      "updated_at": "2026-12-16T11:27:39.628566+00:00"
+    },
+    "exp_b_summary_json": {
+      "path": "outputs/exp_b_summary.json",
+      "sha256": "e6486e929054933e744543196fca51d097df783046b7e5b506d66e5a073fe488",
+      "updated_at": "2026-12-16T11:29:30.292263+00:00"
+    },
+    "exp_b_summary_md": {
+      "path": "reports/exp_b_summary.md",
+      "sha256": "9778c3a083797e5a3f4c216b332a3f5bde570c10550c9bf16bc970c26d3473c2",
+      "updated_at": "2026-12-16T11:29:30.341532+00:00"
+    },
+    "quant_vs_qual_report": {
+      "path": "reports/quant_vs_qual_report.md",
+      "sha256": "e2398dff0be08a58a9146a08c0f615fa95bc512ac395e7135ea189afe929a456",
+      "updated_at": "2026-12-16T11:29:30.389128+00:00"
+    }
+  }
+}

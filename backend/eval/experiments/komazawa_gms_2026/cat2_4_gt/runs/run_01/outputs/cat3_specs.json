@@ -1,0 +1,483 @@
+[
+  {
+    "question_id": "gms_cat3_01",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:グローバル経営論",
+    "anchor_subject_name": "グローバル経営論",
+    "question": "将来「グローバル経営論」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:グローバルマネジメント": 2
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:グローバルマネジメント"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] グローバルマネジメント: グローバルマネジメントをすでに履修した学生に限ります。",
+      "[RECOMMENDS_PREREQUISITE] グローバルマネジメント: 3-gram=0.0415 / 前期「経営学の基礎知識を概論として」→ 後期「グローバル経営の論理を深めることを目的とします」"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=1科目）。"
+  },
+  {
+    "question_id": "gms_cat3_02",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:internationalcommunicationii",
+    "anchor_subject_name": "International Communication II",
+    "question": "将来「International Communication II」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:internationalcommunicationi": 2
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:internationalcommunicationi"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] International Communication I: 履修要項p.86明記: 「International CommunicationⅠ」の単位修得者のみ履修可能"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=1科目）。"
+  },
+  {
+    "question_id": "gms_cat3_03",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:oralcommunicationii",
+    "anchor_subject_name": "Oral Communication II",
+    "question": "将来「Oral Communication II」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:oralcommunicationi": 2
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:oralcommunicationi"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] Oral Communication I: 履修要項p.86明記: 「Oral CommunicationⅠ」の単位修得者のみ履修可能（未修得時は9月取消）"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=1科目）。"
+  },
+  {
+    "question_id": "gms_cat3_04",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:oralcommunicationiii",
+    "anchor_subject_name": "Oral Communication III",
+    "question": "将来「Oral Communication III」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:oralcommunicationii": 2,
+      "komazawa:2026:oralcommunicationi": 1
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:oralcommunicationii"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] Oral Communication II: 履修要項p.86明記: 「Oral Communication Ⅱ」の単位修得者のみ履修可能"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=2科目）。"
+  },
+  {
+    "question_id": "gms_cat3_05",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:writtencommunicationii",
+    "anchor_subject_name": "Written Communication II",
+    "question": "将来「Written Communication II」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:writtencommunicationi": 2
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:writtencommunicationi"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] Written Communication I: 履修要項p.86明記: 「Written CommunicationⅠ」の単位修得者のみ履修可能"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=1科目）。"
+  },
+  {
+    "question_id": "gms_cat3_06",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:writtencommunicationiii",
+    "anchor_subject_name": "Written Communication III",
+    "question": "将来「Written Communication III」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:writtencommunicationii": 2,
+      "komazawa:2026:writtencommunicationi": 1
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:writtencommunicationii"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] Written Communication II: 履修要項p.86明記: 「Written Communication Ⅱ」の単位修得者のみ履修可能（未修得時は9月取消）"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=2科目）。"
+  },
+  {
+    "question_id": "gms_cat3_07",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:インターネットとメディア",
+    "anchor_subject_name": "インターネットとメディア",
+    "question": "将来「インターネットとメディア」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:ict基礎": 2,
+      "komazawa:2026:情報学基礎": 1
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:ict基礎"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] ＩＣＴ基礎: 情報リテラシー・情報リテラシー実習，または，ICT基礎を履修済みであること．"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=2科目）。"
+  },
+  {
+    "question_id": "gms_cat3_08",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:クラウドサービスとデータマイニング",
+    "anchor_subject_name": "クラウドサービスとデータマイニング",
+    "question": "将来「クラウドサービスとデータマイニング」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:ict基礎": 2,
+      "komazawa:2026:情報学基礎": 1
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:ict基礎"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] ＩＣＴ基礎: 情報リテラシー・情報リテラシー実習，または，ICT基礎を履修済みであること．"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=2科目）。"
+  },
+  {
+    "question_id": "gms_cat3_09",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:グローバル戦略論",
+    "anchor_subject_name": "グローバル戦略論",
+    "question": "将来「グローバル戦略論」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:グローバルマネジメント": 2
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:グローバルマネジメント"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] グローバルマネジメント: グローバルマネジメントをすでに履修した学生に限ります。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=1科目）。"
+  },
+  {
+    "question_id": "gms_cat3_10",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:ソーシャルコンピューティング概論",
+    "anchor_subject_name": "ソーシャルコンピューティング概論",
+    "question": "将来「ソーシャルコンピューティング概論」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:ict基礎": 2,
+      "komazawa:2026:情報学基礎": 1
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:ict基礎"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] ＩＣＴ基礎: 情報リテラシー・情報リテラシー実習，または，ICT基礎を履修済みであること．"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=2科目）。"
+  },
+  {
+    "question_id": "gms_cat3_11",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:音楽コンテンツデザイン",
+    "anchor_subject_name": "音楽コンテンツデザイン",
+    "question": "将来「音楽コンテンツデザイン」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:情報学基礎": 2,
+      "komazawa:2026:ict基礎": 1
+    },
+    "required_prereq_subject_keys": [
+      "komazawa:2026:情報学基礎"
+    ],
+    "evidences": [
+      "[REQUIRES_PREREQUISITE] 情報学基礎: 「情報学基礎」を履修済み（単位を取得済み）であること"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=2科目）。"
+  },
+  {
+    "question_id": "gms_cat3_12",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:ファイナンスと経営学i",
+    "anchor_subject_name": "ファイナンスと経営学Ｉ",
+    "question": "将来「ファイナンスと経営学Ｉ」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:コンテンツビジネス": 1,
+      "komazawa:2026:ファイナンスと経営学ii": 1,
+      "komazawa:2026:メディアと企業": 1,
+      "komazawa:2026:グローバル経営論": 1,
+      "komazawa:2026:企業会計の実務": 1,
+      "komazawa:2026:グローバルマネジメント": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] コンテンツビジネス: この科目は、「企業会計の実務」、及び「メディアと企業」「コンテンツビジネス」 「グローバル経営論」のいずれかを履修したうえで履修することが望ましい科目です。",
+      "[COREQUISITE_OR_SERIES] ファイナンスと経営学ＩＩ: この科目は、後期の「ファイナンスと経営学II」とのセットとして考えています。",
+      "[RECOMMENDS_PREREQUISITE] メディアと企業: この科目は、「企業会計の実務」、及び「メディアと企業」「コンテンツビジネス」 「グローバル経営論」のいずれかを履修したうえで履修することが望ましい科目です。",
+      "[RECOMMENDS_PREREQUISITE] グローバル経営論: この科目は、「企業会計の実務」、及び「メディアと企業」「コンテンツビジネス」 「グローバル経営論」のいずれかを履修したうえで履修することが望ましい科目です。",
+      "[RECOMMENDS_PREREQUISITE] 企業会計の実務: この科目は、「企業会計の実務」、及び「メディアと企業」「コンテンツビジネス」 「グローバル経営論」のいずれかを履修したうえで履修することが望ましい科目です。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=6科目）。"
+  },
+  {
+    "question_id": "gms_cat3_13",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:ファイナンスと経営学ii",
+    "anchor_subject_name": "ファイナンスと経営学ＩＩ",
+    "question": "将来「ファイナンスと経営学ＩＩ」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:コンテンツビジネス": 1,
+      "komazawa:2026:ファイナンスと経営学i": 1,
+      "komazawa:2026:メディアと企業": 1,
+      "komazawa:2026:グローバル経営論": 1,
+      "komazawa:2026:企業会計の実務": 1,
+      "komazawa:2026:グローバルマネジメント": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] コンテンツビジネス: この科目は、「企業会計の実務」、及び「メディアと企業」「コンテンツビジネス」「グローバル経営論」のいずれかを履修したうえで履修することが望ましい科目です。",
+      "[COREQUISITE_OR_SERIES] ファイナンスと経営学Ｉ: 3-gram=0.6437 / 前期・後期ともに「合わせて〜基礎的な内容を扱います」「セットとして考えています」の趣旨を明記",
+      "[RECOMMENDS_PREREQUISITE] メディアと企業: この科目は、「企業会計の実務」、及び「メディアと企業」「コンテンツビジネス」「グローバル経営論」のいずれかを履修したうえで履修することが望ましい科目です。",
+      "[RECOMMENDS_PREREQUISITE] グローバル経営論: この科目は、「企業会計の実務」、及び「メディアと企業」「コンテンツビジネス」「グローバル経営論」のいずれかを履修したうえで履修することが望ましい科目です。",
+      "[RECOMMENDS_PREREQUISITE] 企業会計の実務: この科目は、「企業会計の実務」、及び「メディアと企業」「コンテンツビジネス」「グローバル経営論」のいずれかを履修したうえで履修することが望ましい科目です。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=6科目）。"
+  },
+  {
+    "question_id": "gms_cat3_14",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:クラウドコンピューティング",
+    "anchor_subject_name": "クラウドコンピューティング",
+    "question": "将来「クラウドコンピューティング」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:ソフトウェア設計": 1,
+      "komazawa:2026:データ構造とアルゴリズム": 1,
+      "komazawa:2026:メディアとセキュリティ": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] ソフトウェア設計: 特に、「ソフトウェア設計」「データ構造とアルゴリズム」「メディアとセキュリティ」の履修を勧める。",
+      "[RECOMMENDS_PREREQUISITE] データ構造とアルゴリズム: 特に、「ソフトウェア設計」「データ構造とアルゴリズム」「メディアとセキュリティ」の履修を勧める。",
+      "[RECOMMENDS_PREREQUISITE] メディアとセキュリティ: 特に、「ソフトウェア設計」「データ構造とアルゴリズム」「メディアとセキュリティ」の履修を勧める。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=3科目）。"
+  },
+  {
+    "question_id": "gms_cat3_15",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:ソフトウェア設計",
+    "anchor_subject_name": "ソフトウェア設計",
+    "question": "将来「ソフトウェア設計」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:クラウドコンピューティング": 1,
+      "komazawa:2026:データ構造とアルゴリズム": 1,
+      "komazawa:2026:メディアとセキュリティ": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] クラウドコンピューティング: 特に、「データ構造とアルゴリズム」「メディアとセキュリティ」「クラウドコンピューティング」の履修を勧める。",
+      "[RECOMMENDS_PREREQUISITE] データ構造とアルゴリズム: 特に、「データ構造とアルゴリズム」「メディアとセキュリティ」「クラウドコンピューティング」の履修を勧める。",
+      "[RECOMMENDS_PREREQUISITE] メディアとセキュリティ: 特に、「データ構造とアルゴリズム」「メディアとセキュリティ」「クラウドコンピューティング」の履修を勧める。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=3科目）。"
+  },
+  {
+    "question_id": "gms_cat3_16",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:データ構造とアルゴリズム",
+    "anchor_subject_name": "データ構造とアルゴリズム",
+    "question": "将来「データ構造とアルゴリズム」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:クラウドコンピューティング": 1,
+      "komazawa:2026:ソフトウェア設計": 1,
+      "komazawa:2026:メディアとセキュリティ": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] クラウドコンピューティング: 特に、「ソフトウェア設計」、「クラウドコンピューティング」、「メディアとセキュリティ」の履修を勧める。",
+      "[RECOMMENDS_PREREQUISITE] ソフトウェア設計: 特に、「ソフトウェア設計」、「クラウドコンピューティング」、「メディアとセキュリティ」の履修を勧める。",
+      "[RECOMMENDS_PREREQUISITE] メディアとセキュリティ: 特に、「ソフトウェア設計」、「クラウドコンピューティング」、「メディアとセキュリティ」の履修を勧める。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=3科目）。"
+  },
+  {
+    "question_id": "gms_cat3_17",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:メディアとセキュリティ",
+    "anchor_subject_name": "メディアとセキュリティ",
+    "question": "将来「メディアとセキュリティ」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:クラウドコンピューティング": 1,
+      "komazawa:2026:ソフトウェア設計": 1,
+      "komazawa:2026:データ構造とアルゴリズム": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] クラウドコンピューティング: 特に、「ソフトウェア設計」「データ構造とアルゴリズム」「クラウドコンピューティング」の履修を勧める。",
+      "[RECOMMENDS_PREREQUISITE] ソフトウェア設計: 特に、「ソフトウェア設計」「データ構造とアルゴリズム」「クラウドコンピューティング」の履修を勧める。",
+      "[RECOMMENDS_PREREQUISITE] データ構造とアルゴリズム: 特に、「ソフトウェア設計」「データ構造とアルゴリズム」「クラウドコンピューティング」の履修を勧める。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=3科目）。"
+  },
+  {
+    "question_id": "gms_cat3_18",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:メディアとデータベース",
+    "anchor_subject_name": "メディアとデータベース",
+    "question": "将来「メディアとデータベース」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:ict基礎": 1,
+      "komazawa:2026:情報学基礎": 1,
+      "komazawa:2026:プログラミング基礎": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] ＩＣＴ基礎: 履修済みであることが望ましい授業 - 情報リテラシー，情報リテラシー実習，または，情報学基礎，ICT基礎 - プログラミング基礎",
+      "[RECOMMENDS_PREREQUISITE] プログラミング基礎: 履修済みであることが望ましい授業 - 情報リテラシー，情報リテラシー実習，または，情報学基礎，ICT基礎 - プログラミング基礎",
+      "[RECOMMENDS_PREREQUISITE] 情報学基礎: 履修済みであることが望ましい授業 - 情報リテラシー，情報リテラシー実習，または，情報学基礎，ICT基礎 - プログラミング基礎"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=3科目）。"
+  },
+  {
+    "question_id": "gms_cat3_19",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:先端技術と法",
+    "anchor_subject_name": "先端技術と法",
+    "question": "将来「先端技術と法」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:グローバル・リーガルマインド": 1,
+      "komazawa:2026:メディア法基礎": 1,
+      "komazawa:2026:メディア法応用": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] グローバル・リーガルマインド: 3-gram=0.2744 / 前期「基本的なリーガルマインドを身に着け」→ 後期「先端的な科学技術に関連してどのような法的課題が」",
+      "[RECOMMENDS_PREREQUISITE] メディア法基礎: また、本講義は、「グローバル・リーガルマインド」「メディア法基礎」「メディア法応用」で学んだ知識を前提として行うため、履修者はこれらを履修済みであることが望まし",
+      "[RECOMMENDS_PREREQUISITE] メディア法応用: 3-gram=0.3825 / 前期「情報の利活用と保護に関する法制度」→ 後期「先端的な科学技術に関連してどのような法的課題が」"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=3科目）。"
+  },
+  {
+    "question_id": "gms_cat3_20",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:データサイエンス分析実習",
+    "anchor_subject_name": "データサイエンス分析実習",
+    "question": "将来「データサイエンス分析実習」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:クラウドサービスとデータマイニング": 1,
+      "komazawa:2026:ict基礎": 1,
+      "komazawa:2026:プログラミング基礎": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] クラウドサービスとデータマイニング: 3-gram=0.1155 / 前期「データマイニングが重要となっている…活用する方法論」→ 後期「データサイエンス…実習により」",
+      "[RECOMMENDS_PREREQUISITE] プログラミング基礎: 3-gram=0.0942 / 前期「AIやデータサイエンスの分野で利用されることが多いプログラミング言語『Python』により、プログラミングの基礎を学ぶ」→"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=3科目）。"
+  },
+  {
+    "question_id": "gms_cat3_21",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:メディア法応用",
+    "anchor_subject_name": "メディア法応用",
+    "question": "将来「メディア法応用」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:グローバル・リーガルマインド": 1,
+      "komazawa:2026:メディア法基礎": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] グローバル・リーガルマインド: また、本講義は、「グローバル・リーガルマインド」「メディア法基礎」で学んだ知識を前提として行うため、履修者はこれらを履修済みであることが望ましい。",
+      "[RECOMMENDS_PREREQUISITE] メディア法基礎: また、本講義は、「グローバル・リーガルマインド」「メディア法基礎」で学んだ知識を前提として行うため、履修者はこれらを履修済みであることが望ましい。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=2科目）。"
+  },
+  {
+    "question_id": "gms_cat3_22",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:統合リスクマネジメント",
+    "anchor_subject_name": "統合リスクマネジメント",
+    "question": "将来「統合リスクマネジメント」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:グローバル経営論": 1,
+      "komazawa:2026:グローバルマネジメント": 1,
+      "komazawa:2026:企業会計の実務": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] グローバル経営論: この科目は、「企業会計の実務」及び「グローバル経営論」を履修したうえで履修することが望ましい科目です。",
+      "[RECOMMENDS_PREREQUISITE] 企業会計の実務: この科目は、「企業会計の実務」及び「グローバル経営論」を履修したうえで履修することが望ましい科目です。"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=3科目）。"
+  },
+  {
+    "question_id": "gms_cat3_23",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:webデザイン応用",
+    "anchor_subject_name": "Ｗｅｂデザイン応用",
+    "question": "将来「Ｗｅｂデザイン応用」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:webデザイン基礎": 1,
+      "komazawa:2026:プログラミング基礎": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[RECOMMENDS_PREREQUISITE] Ｗｅｂデザイン基礎: 「プログラミング基礎」と「Webデザイン基礎」を単位修得済み、または同年度に履修することが望ましい。",
+      "[RECOMMENDS_PREREQUISITE] プログラミング基礎: 3-gram=0.3079 / 前期「プログラミングに対する基礎的素養を定着させる」→ 後期「実際にWebサイトやアプリケーションを実装する」"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=2科目）。"
+  },
+  {
+    "question_id": "gms_cat3_24",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:advancedenglishii",
+    "anchor_subject_name": "Advanced English II",
+    "question": "将来「Advanced English II」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:advancedenglishi": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[COREQUISITE_OR_SERIES] Advanced English I: 3-gram=0.9864 / Advanced English 1と2で同一の学習目標・評価基準を共有した連続構成"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=1科目）。"
+  },
+  {
+    "question_id": "gms_cat3_25",
+    "category": "cat3_prereq",
+    "eval_granularity": "subject",
+    "anchor_subject_key": "komazawa:2026:advancedenglishiv",
+    "anchor_subject_name": "Advanced English IV",
+    "question": "将来「Advanced English IV」を履修したいと考えています。履修要項やシラバス上、事前にまたはセットで履修すべき必須前提・推奨科目と、その根拠を教えてください。",
+    "relevance_subject_grades": {
+      "komazawa:2026:advancedenglishiii": 1
+    },
+    "required_prereq_subject_keys": [],
+    "evidences": [
+      "[COREQUISITE_OR_SERIES] Advanced English III: 3-gram=0.9918 / Advanced English 3と4で同一の学習目標・評価基準を共有した連続構成"
+    ],
+    "gt_rationale": "非ゼミ:Subjectエッジに基づく1〜2ホップ前提・シリーズGT（対象=1科目）。"
+  }
+]

@@ -1,0 +1,3791 @@
+{
+  "university_code": "komazawa",
+  "academic_year": 2026,
+  "total_subjects_all": 160,
+  "total_courses_all": 382,
+  "excluded_seminar_subjects": 7,
+  "excluded_seminar_courses": 134,
+  "non_seminar_subjects_count": 153,
+  "non_seminar_courses_count": 248,
+  "subjects": [
+    {
+      "subject_key": "komazawa:2026:advancedenglishi",
+      "name": "Advanced English I",
+      "normalized_name": "advancedenglishi",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "ウルフ ジェームス Ｐ．"
+      ],
+      "description": "Advanced English 1 is designed to help English students further: (1) develop their academic reading fluency and comprehension; (2) broaden their knowledge of academic vocabulary; and (3) enhance their listening and speaking skills. The course covers a wide range of important topics from a variety of academic subjects. Students will be challenged to engage with the topics and provided with opportunities to communicate in English through discussions and an individual oral presentation. 注意：この科目を登録する前に以下の点を確認してください。 ▪︎１年生の場合はGMS必修英語科目の履修免除者であること。 ▪︎２、３、４年生の場合はTOEICのスコアが660点以上であることが望ましい。 Important notes: 1. （対応する免許教科）中一種免（英語）、高一種免（英語） 2. （科目区分）英語コミュニケーション 3. （区分上の必・選）選択",
+      "objectives": "As students progress through the course, they will develop greater academic reading fluency and comprehension, and more extensive vocabulary knowledge across a diverse range of topics. Moreover, through this experience, students will develop greater confidence and ability to discuss a variety of academic subjects and come to understand the type of language use that is appropriate for academic discourse. Thus, by the end of the course, students will be able to comprehend relatively difficult academic concepts and language, and confidently express themselves regarding these subjects. Advanced English 1 is the first in a series of four elective courses in GMS that focus on developing students’ reading, listening and vocabulary skills, while also providing opportunities for students to discuss serious academic issues. The Advanced English 1-4 courses are core courses in the Advanced Communication in English (ACE) Program in GMS. Advanced English 1 and 2 develop students’ abilities to comprehend academic reading and listening texts beyond the upper-intermediate level (CEFR B2+), while the Advanced English 3 and 4 courses develop these same skills at an advanced level (CEFR C1).",
+      "syllabus_ids": [
+        "442201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:advancedenglishii",
+      "name": "Advanced English II",
+      "normalized_name": "advancedenglishii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "ウルフ ジェームス Ｐ．"
+      ],
+      "description": "Advanced English 2 is designed to help English students further: (1) develop their academic reading fluency and comprehension; (2) broaden their knowledge of academic vocabulary; and (3) enhance their listening and speaking skills. The course covers a wide range of important topics from a variety of academic subjects. Students will be challenged to engage with the topics and provided with opportunities to communicate in English through discussions and an individual oral presentation at the end of the course. 注意：この科目を登録する前に以下の点を確認してください。 ▪︎１年生の場合はGMS必修英語科目の履修免除者であること。 ▪︎２、３、４年生の場合はTOEICのスコアが660点以上であることが望ましい。 Important notes: 1. （対応する免許教科）中一種免（英語）、高一種免（英語） 2. （科目区分）英語コミュニケーション 3. （区分上の必・選）選択",
+      "objectives": "As students progress through the course, they will develop greater academic reading fluency and comprehension, and more extensive vocabulary knowledge across a diverse range of topics. Moreover, through this experience, students will develop greater confidence and ability to discuss a variety of academic subjects and come to understand the type of language use that is appropriate for academic discourse. Thus, by the end of the course, students will be able to comprehend relatively difficult academic concepts and language, and confidently express themselves regarding these subjects. Advanced English 2 is the second in a series of four elective courses in GMS that focus on developing students’ reading, listening and vocabulary skills, while also providing opportunities for students to discuss serious academic issues. The Advanced English 1-4 courses are core courses in the Advanced Communication in English (ACE) Program in GMS. Advanced English 1 and 2 develop students’ abilities to comprehend academic reading and listening texts beyond the upper-intermediate level (CEFR B2+), while the Advanced English 3 and 4 courses develop these same skills at an advanced level (CEFR C1).",
+      "syllabus_ids": [
+        "442301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:advancedenglishiii",
+      "name": "Advanced English III",
+      "normalized_name": "advancedenglishiii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "カリフォード ジュリアンリチャード"
+      ],
+      "description": "Advanced English 3 is designed to help English students further: (1) develop their academic reading fluency and comprehension; (2) broaden their knowledge of academic vocabulary; and (3) enhance their listening and speaking skills. The course covers a wide range of important topics from a variety of academic subjects. Students will be challenged to engage with the topics and provided with opportunities to communicate in English through discussions and an individual oral presentation at the end of the course. 注意：この科目を登録する前に以下の点を確認してください。 ▪︎１年生は履修できません。 ▪︎２、３、４年生の場合はTOEICのスコアが860点以上であることが望ましい。 Important notes: 1. （対応する免許教科）中一種免（英語）、高一種免（英語） 2. （科目区分）英語コミュニケーション 3. （区分上の必・選）選択",
+      "objectives": "As students progress through the course, they will develop greater academic reading fluency and comprehension, and more extensive vocabulary knowledge across a diverse range of topics. Moreover, through this experience, students will develop greater confidence and ability to discuss a variety of academic subjects and come to understand the type of language use that is appropriate for academic discourse. Thus, by the end of the course, students will be able to comprehend relatively difficult academic concepts and language, and confidently express themselves regarding these subjects. Advanced English 3 is the third in a series of four elective courses in GMS that focus on developing students’ reading, listening and vocabulary skills, while also providing opportunities for students to discuss serious academic issues. The Advanced English 1-4 courses are core courses in the Advanced Communication in English (ACE) Program in GMS. Advanced English 1 and 2 develop students’ abilities to comprehend academic reading and listening texts beyond the upper-intermediate level (CEFR B2+), while the Advanced English 3 and 4 courses develop these same skills at an advanced level (CEFR C1).",
+      "syllabus_ids": [
+        "442401"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:advancedenglishiv",
+      "name": "Advanced English IV",
+      "normalized_name": "advancedenglishiv",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "カリフォード ジュリアンリチャード"
+      ],
+      "description": "Advanced English 4 is designed to help English students further: (1) develop their academic reading fluency and comprehension; (2) broaden their knowledge of academic vocabulary; and (3) enhance their listening and speaking skills. The course covers a wide range of important topics from a variety of academic subjects. Students will be challenged to engage with the topics and provided with opportunities to communicate in English through discussions and an individual oral presentation at the end of the course. 注意：この科目を登録する前に以下の点を確認してください。 ▪︎１年生は履修できません。 ▪︎２、３、４年生の場合はTOEICのスコアが860点以上であることが望ましい。 Important notes: 1. （対応する免許教科）中一種免（英語）、高一種免（英語） 2. （科目区分）英語コミュニケーション 3. （区分上の必・選）選択",
+      "objectives": "As students progress through the course, they will develop greater academic reading fluency and comprehension, and more extensive vocabulary knowledge across a diverse range of topics. Moreover, through this experience, students will develop greater confidence and ability to discuss a variety of academic subjects and come to understand the type of language use that is appropriate for academic discourse. Thus, by the end of the course, students will be able to comprehend relatively difficult academic concepts and language, and confidently express themselves regarding these subjects. Advanced English 4 is the fourth in a series of four elective courses in GMS that focus on developing students’ reading, listening and vocabulary skills, while also providing opportunities for students to discuss serious academic issues. The Advanced English 1-4 courses are core courses in the Advanced Communication in English (ACE) Program in GMS. Advanced English 1 and 2 develop students’ abilities to comprehend academic reading and listening texts beyond the upper-intermediate level (CEFR B2+), while the Advanced English 3 and 4 courses develop these same skills at an advanced level (CEFR C1).",
+      "syllabus_ids": [
+        "442501"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:e-コマース論",
+      "name": "Ｅ－コマース論",
+      "normalized_name": "e-コマース論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "山本 裕"
+      ],
+      "description": "eコマースとは，インターネットなどのネットワークを利用して、製品やサービスの広告，販売，決済，アフターサービスなどのビジネスを行う形態である。 本講義では，ネットビジネスの現状，インターネットを利用したマーケティング，および，Webサイトネットビジネスの現状，インターネットを利用したマーケティング，および，Webサイト構築などネットビジネスに必要な情報システム技術について、具体的な事例と考察を交えて学習する。 また、講義で習得した基本的なインターネットマーケティングに関する知識・事例をベースにグループでの商品企画を実施・発表・フィードバックを行う。",
+      "objectives": "◆ネットビジネスの現状，インターネットを利用したマーケティング，および，Webサイ ト構築に必要な情報システム技術を理解することにより，「消費者の立場からネットシ ョッピングの利用方法を工夫できる」「サービス提供者の立場からネットビジ ネスのアイデアを考えることができる」ようになることを目標とする。 ◆毎回の講義での、講義ポイントの考察（Q&A形式）や、各テーマに対する自分の見解の 整理（小レポート宿題）により、考えを自分の言葉で表現する力や、文章構成力、ドキ ュメント作成力を醸成する。 ◆4P/4Cの分析手法を通して、グループごとに分かれて商品企画をまとめプレゼンを実施 する。また考察として各商品企画に対して課題や改善点の議論と発表、フィードバックを通し て、商品企画の実践の糸口を学ぶ",
+      "syllabus_ids": [
+        "434401"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:globalenglish1",
+      "name": "Global English 1",
+      "normalized_name": "globalenglish1",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "ラダコビッチ カルビン"
+      ],
+      "description": "In this course, you will have the opportunity to improve your English skills as you learn about becoming a global citizen. In the 21st century, the world faces huge challenges which can only be solved by people from many nations coming together with a shared sense of humanity and a concern for justice for all. You will research, discuss, and present on some of the most pressing issues we face and will, it is hoped, develop your understanding of what it means to be a global citizen.",
+      "objectives": "In this course, you will: learn about 7 topics that are deeply connected to SDGs; develop your ability to present about challenging topics in English; develop your ability to discuss challenging topics in English; develop the ability to research topics for yourself.",
+      "syllabus_ids": [
+        "441411"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:globalenglish2",
+      "name": "Global English 2",
+      "normalized_name": "globalenglish2",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "ラダコビッチ カルビン"
+      ],
+      "description": "In this course, you will have the opportunity to improve your English skills as you learn about becoming a global citizen. In the 21st century, the world faces huge challenges which can only be solved by people from many nations coming together with a shared sense of humanity and a concern for justice for all. You will research, discuss, and present on some of the most pressing issues we face and will, it is hoped, develop your understanding of what it means to be a global citizen.",
+      "objectives": "In this course, you will: learn about 7 topics that are deeply connected to SDGs; develop your ability to present about challenging topics in English; develop your ability to discuss challenging topics in English; develop the ability to research topics for yourself.",
+      "syllabus_ids": [
+        "441511"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:globalenglish3",
+      "name": "Global English 3",
+      "normalized_name": "globalenglish3",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "クンス マシュー"
+      ],
+      "description": "In this class, students will have the opportunity to use English globally. 1.Research Each student will select a topic and do research(readings) on the topic. S/he will then give a brief PowerPoint presentation on that topic. 2. Interview Each student will interview English speakers living in Japan or abroad on the selected topic. S/he will then give a brief PowerPoint presentation on what s/he has found through the interview sessions. 3. Discussion Each student will hold a discussion session with English speakers on the selected topic. S/he will then give a brief PowerPoint presentation on what s/he has found through the discussion session. 4. Final presentation Each student will summarize the results they obtained through their readings, interview and discussion sessions, and present a conclusion.",
+      "objectives": "1. Students will be able to deepen their knowledge of their chosen topic. 2. Students will be able to interview and have discussions with English speakers on the topic they have selected. 3. Students will be able to give English presentations on the topic they have selected.",
+      "syllabus_ids": [
+        "441611"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:globalenglish4",
+      "name": "Global English 4",
+      "normalized_name": "globalenglish4",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "クンス マシュー"
+      ],
+      "description": "In this class, students will have the opportunity to use English globally. 1.Research Each student will select a topic and do research(readings) on the topic. That topic must be different from the topic s/he selected for Global English 3. S/he will then give a brief PowerPoint presentation on that topic. 2. Interview Each student will interview English speakers living in Japan or abroad on the selected topic. S/he will then give a brief PowerPoint presentation on what s/he has found through the interview sessions. 3. Discussion Each student will hold a discussion session with English speakers on the selected topic. S/he will then give a brief PowerPoint presentation on what s/he has found through the discussion session. 4. Final presentation Each student will summarize the results they obtained through their readings, interview and discussion sessions, and present a conclusion.",
+      "objectives": "1. Students will be able to deepen their knowledge of their chosen topic. 2. Students will be able to interview and have discussions with English speakers on the topic they have selected. 3. Students will be able to give English presentations on the topic they have selected.",
+      "syllabus_ids": [
+        "441711"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:globalmanagementoftechnology",
+      "name": "Global Management of Technology",
+      "normalized_name": "globalmanagementoftechnology",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "リンスキー、 Ｍ．"
+      ],
+      "description": "This course is an introduction to ideas about the nature of technology, the key theories of innovation, and how companies can manage and capture value from technology.",
+      "objectives": "This course is on the theme of technology and its management. The objectives of the course are to: 1) provide students with an overview of ideas about technology, our relationship to it, and obtaining value from it; 2) give students exposure to content-based classes in English; and 3) complement students' other courses on management and information technology.",
+      "syllabus_ids": [
+        "417661"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:gmsキャリアデザインi",
+      "name": "ＧＭＳキャリアデザインⅠ",
+      "normalized_name": "gmsキャリアデザインi",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "山口 浩"
+      ],
+      "description": "本科目では講師として、大手IT企業の人材開発部門での長い経験を持つキャリアカウンセラーである山口由美子氏をお迎えします。キャリア教育はえてして付け焼刃の就活テクニックの伝授に陥りがちですが、キャリアデザインは本来、一生を通じて取り組んでいくべき課題です。 大学・大学院は、最後の教育課程です。卒業後は多くの人が社会で働くことになるので、今は教育機関から社会へとスムーズに移行するための準備期間でもあります。この授業では、①大学での過ごし方と②社会で働くということについて、一緒に考えることで、皆さんが学生生活を有意義に過ごせるよう支援していきたいと思います。授業の中では、より長期的な人生を歩む上で必要となる考え方や、社会や働くということについての基本的な知見を提供し、「一生もののキャリアデザイン」の考え方を学びます。 これらを通じて、学生をキャリア・パスウェイ（キャリアの道筋）への橋渡しをおこない、学生がみずからのキャリアを見いだしていく手助けをすることが、この授業の目的です。 本科目は【SDGs の目標8 経済成長と雇用】に関連する授業です。 授業の一部をリアルタイム配信もしくはオンデマンド配信によるオンライン授業形式で行う可能性があります（オンライン授業は事前に予告します。ただし諸事情により、対面授業とオンライン授業を入れ替えることがあるかもしれません）。 対面授業、及びリアルタイム配信授業の模様は録画し、事後に配信します。 理解度を確認するため、授業時間中に小テストを行います。事後に録画を見て受けることもできますが、得点は下がります。オンデマンド配信授業回の小テストは受験可能期間を別途設定します。",
+      "objectives": "本科目は、当学部「卒業認定・学位授与の方針」DP2「幅広い教養、多様性の理解と尊重〔知識、理解、関心、意欲、態度、主体性、多様性、協働性〕」、及び「教育課程編成・実施の方針」「1．教育内容」「６）キャリアデザインの専門家を招き、卒業後のキャリアを自ら主体的にデザインしていくための科目を提供する。」に関連する科目です。 本科目の到達目標は、幅広い教養を身につけるとともに、キャリアデザインの考え方の基礎を知り、自身の大学生活の過ごし方、大学生活を終えたあとの働く自分を、必要に応じて考え、自身で決めることができるようになることです。在学中はもちろん、大学を卒業して社会の一員としてなってからも節目ごとに自身でキャリアをデザインできる、「一生もののキャリアデザイン」の考え方に触れ、活用していけるようになることをめざします。",
+      "syllabus_ids": [
+        "438001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:gmsキャリアデザインii",
+      "name": "ＧＭＳキャリアデザインⅡ",
+      "normalized_name": "gmsキャリアデザインii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "桂 裕徳"
+      ],
+      "description": "大学生の活字離れが進み、読解力や表現力の低下が懸念されている。新聞を教材にして記事を読み込むことで社会常識や経済の基礎を広く身に着けながら、より深い理解力を養う。読解力を高めながら、文章によって自分の意見を正しく表現できる力を磨く。授業では実際に課題を考察して書いてもらい、彼らが書いた文章を講評したりすることで実践的なスキルを習得することを目指す。日々起きているニュースを題材に受講生同士で議論を深めるなど授業の進め方も工夫し、情報リテラシーを高めていく。",
+      "objectives": "新聞を日々読む習慣を身に着けることで、社会に対する関心を広く持ってもらう。日々の事象について問題意識や疑問を持って受講生自らが調べ、考える力を高められるよう目指す。文章力を中心に自己表現力を磨くことで、正しく自分の意見を表すことができるスキルも習得できるようにする。",
+      "syllabus_ids": [
+        "438051"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:gmsキャリアデザインiii",
+      "name": "ＧＭＳキャリアデザインⅢ",
+      "normalized_name": "gmsキャリアデザインiii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "各務 洋子"
+      ],
+      "description": "本講義は、学生一人ひとりが自らの将来を主体的に考え、希望するキャリアを具体的に描く力を養うことを目的とする。1・2年生にとっては、社会や仕事への理解を深めながら、自身の関心や価値観を整理し、将来の方向性を描くきっかけとする。3年生にとっては、就職活動の真っ只中にある自身の経験と照らし合わせ、進路選択や意思決定を見直す機会とする。4年生にとっては、卒業後の働く姿を具体的にイメージし、社会人としての第一歩を考える場とする。 講義では、本学部の卒業生を中心として実務家を招き、大学時代の学びや学生生活、現在の仕事の内容やキャリア形成の過程について語ってもらう。多様な業界・企業で活躍する卒業生の実体験に触れることで、働くことの現実を具体的に理解し、自身のキャリアを現実的かつ柔軟に設計する力を身につける。",
+      "objectives": "本講義を通じて、学生は以下の能力を身に着けることを目標とする。 1．自身の価値観・関心・能力を言語化し、将来のキャリアの方向性を説明できる。 2．多様な業界・職種・働き方について理解し、社会や仕事を現実的に捉えられる。 3．大学での学びと将来のキャリアとの関係を理解し、主体的な行動計画を立案できる。 4．卒業後を見据え、変化の中でも自律的にキャリアを築く視点を持つことができる。",
+      "syllabus_ids": [
+        "438101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:gmsキャリア講座i",
+      "name": "ＧＭＳキャリア講座Ⅰ",
+      "normalized_name": "gmsキャリア講座i",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "石元 悠生"
+      ],
+      "description": "SNSをはじめとする多様な情報ツールが増え続ける中で、信頼できる情報をどのように見極めていくか。誰もが情報を発信できる時代となり、情報が溢れているのに必要な情報を見つけることが難しい時代とも言えます。昨今、あらゆる分野で生成AIの活用が拡大するにつれ、信頼できる 情報を共有することが重要となり、錯綜する複雑な情報を検証・整理して意味付けしていくことが求められます。この講義では、人がライフデザインを考える中で、 情報量ではなく、情報処理や情報の真偽を見極める「情報評価」の必要性を学びます。また、講義の後半は、報道、行政、政治、起業などの現場から一線のゲスト講師を迎え、「情報」と人間行動、そしてキャリア形成との関係性について考えていきます。本講義は、実務経験を持つ教員が情報の生成、流通、評価のプロセスを論理的に整理し、受講生自らが判断し、説明できる力を養うことを目的とします。",
+      "objectives": "情報に対する客観的な態度を持ち、意味や価値を理解すると同時にフェイクニュースから自身を守るため、情報の真偽を見極めるリテラシーの向上を目指します。どの講義でも ①インターネットも現実社会であると考える②情報の発信元の確認③類似する情報比較④ 事実と個人の意見（感想）か考える⑤主観や思い込みだけで情報を受け止めない⑥プライ バシー情報の扱いを学ぶーを基軸とすることで、受講生が正確な情報を収集し、それを書 く、話す、伝える（プレゼンテーション）ことができるようにします。また、情報と将来のキャリア形成の密接な関係性についてリアルに理解できるようにすると同時に、情報を評価した結果を第三者に説明し合意形成に資する形で伝える力を身につけることができるようにします。",
+      "syllabus_ids": [
+        "433901"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:gmsキャリア講座ii",
+      "name": "ＧＭＳキャリア講座Ⅱ",
+      "normalized_name": "gmsキャリア講座ii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:gmsキャリア講座iii",
+      "name": "ＧＭＳキャリア講座Ⅲ",
+      "normalized_name": "gmsキャリア講座iii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "平井 辰典",
+        "小林 透",
+        "藤代 一成",
+        "吉田 尚史"
+      ],
+      "description": "メディアを活用したビジネスを支える中核の技術としてメディア技術、システムソフトウェア、インターネット、セキュリティ、データベース、知的財産権などについてビジネスの視点から学び、同時に、グローバルなビジネスの創出・起業の基礎を技術的な視点から学習する。本講義では、第１線で活躍する幅広いゲストスピーカー（企業、官公庁、NPO法人等）から講義及びディスカッションを交えて行うことにより、実践的なビジネスについてケーススタディより学ぶ。",
+      "objectives": "本講義では、第一線で活躍するゲストスピーカーの講義により、メディアとインターネットの新しい時代の技術、ビジネスの最新動向を習得し、ゲストスピーカーの実体験に基づく講義から、情報に関する職業人の在り方を学ぶことを目的とする。 但し、下記のゲストスピーカーの専門分野は予定であり、依頼したゲストスピーカーの専門分野に応じて、分野を変更することがあります。",
+      "syllabus_ids": [
+        "436801"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:gmsキャリア講座iv",
+      "name": "ＧＭＳキャリア講座Ⅳ",
+      "normalized_name": "gmsキャリア講座iv",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "芝﨑 厚士"
+      ],
+      "description": "本講義では、国際文化交流・国際交流の分野で活躍する幅広いゲスト・スピーカーによるリレー講義を行う。具体的には、1972年に設立された、全世界で多種多様な国際文化交流事業を実施する、日本で唯一の専門機関である、独立行政法人国際交流基金(The Japan Foundation)に過去・現在勤務経験を持つ方々をお招きし、世界中で展開されている日本からの文化・芸術の発信、日本語教育、日本研究・国際対話を柱とする国際文化交流という仕事の実例や経験談、ワーク・ライフ・バランスなど職業人としてのあり方、キャリア形成などについて、講義およびディスカッションを実施する。",
+      "objectives": "本講義では、第一線で活躍するゲストスピーカーの講義により、グローバルな世界の中での国際文化交流の最新の動向を習得し、ゲストスピーカーの実体験に基づく講義から、グローバル・トランスナショナルな文化に関する職業人の在り方を学ぶことを目的とする。 ※下記のゲストスピーカーの専門分野は予定であり、依頼したゲストスピーカーの専門分野に応じて、分野を変更することがあります。 ※以下の各回のテーマはあくまで現時点での暫定的な順番を示したもので、講師の都合により変更がなされるという前提で提示しておきます",
+      "syllabus_ids": [
+        "436901"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:gmsキャリア講座vi",
+      "name": "ＧＭＳキャリア講座Ⅵ",
+      "normalized_name": "gmsキャリア講座vi",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "村田 大学"
+      ],
+      "description": "私たちは、世の中に必要とされるものを供給する活動に「仕事」として参加することで生計を立てています。 この供給活動を継続的に行うことを「事業」と言い、その主体を「企業」といいます。ここでいう企業は、いわゆる「民間企業」のみならず、幅広い事業主体を指します。 とはいえ、民間企業と公的機関とでは性格が異なります。また、皆さんが知っているような大企業の数は、世の中に存在する企業の0.1%程度にすぎません。そして大企業と中小企業では置かれている状況も異なります。 また企業は、「生き残る」ための経営課題に対処していかなければなりません。 経営は、経営課題を踏まえて戦略を策定し、その遂行に必要な態勢を整え、各現場が業務という具体的な形で実行していくという流れを経ます。ですので、経営課題は、仕事等にも影響を及ぼします。 この授業では、企業の基本的な分類（の特性）や経営課題を学んでいきます。「仕事」についての理解が深まりますので、皆さんが自身のキャリアを考えていく上で有益な知識と思います。",
+      "objectives": "①学生が、企業論の基本的な用語を理解すること。 ②学生が、各タイプの企業の特性を理解すること。 ②学生が、企業の行動（経営課題含む）を理解すること。",
+      "syllabus_ids": [
+        "436921"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ict基礎",
+      "name": "ＩＣＴ基礎",
+      "normalized_name": "ict基礎",
+      "req_type": "elective",
+      "credits": 1.0,
+      "year_range": "１〜２年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "鈴木 遼",
+        "本多 賢",
+        "明田 守正",
+        "角谷 啓太",
+        "服部 哲"
+      ],
+      "description": "コンピュータおよびネットワークに関しての基礎知識を具体化し深く体得するために、情報環境において種々の機能を利用し、その実態、問題点、将来性などを経験し考える機会を持つ。その中で、情報環境への対応の仕方だけでなく、その本質をよく理解し、新しい情報社会の支え手としての基礎知識、経験、見識、判断力を養う。",
+      "objectives": "コンピュータやネットワークが提供する様々な機能を効率的に利用するスキルの習得と、スキルを応用した情報収集・発信の実践を目標とする。",
+      "syllabus_ids": [
+        "407911",
+        "408011",
+        "408211",
+        "408311",
+        "408411"
+      ],
+      "offering_count": 5,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:internationalcommunicationi",
+      "name": "International Communication I",
+      "normalized_name": "internationalcommunicationi",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "１年次",
+      "group_labels": [
+        "【専門教育（基礎1）】1年次必修（英語・リテラシー・情報基礎・経営）"
+      ],
+      "instructors": [
+        "ファイラー チャールズ Ｊ．",
+        "中込 幸子",
+        "ウジョア バジェ ホルヘ ルイス",
+        "カリフォード ジュリアンリチャード",
+        "ローズ、 Ｓ．",
+        "ゴールド、 Ｆ．",
+        "瀧本 めぐみ"
+      ],
+      "description": "International Communication 1 develops students' skills in listening, speaking, reading, writing, vocabulary, and grammar to improve their TOEIC performance. The course covers diverse topics, including education, careers, the environment, and culture, while enhancing practical English communication for social and academic purposes. International Communication I (IC1)を履修する前に、以下の学生は必ず3月の抽選登録に参加しなければなりません。 1. これまでにIC1を不合格となった学生 2. 留学または休学のためにIC1を受講できなかった学生 3. 他大学からGMSに編入した学生 4. 駒澤大学内の他学部からGMSに転籍した学生 5. その他の理由で通常の時期より遅れてIC1を履修する学生 上の１−５に該当する学生がInternational Communication I を履修したい場合は、まず初めに必ずGMS抽選登録を行わなければなりません。詳細については３月にGMS PORTALに掲載されます。GMS抽選登録で当選した学生のみ大学の履修登録期間にKONECOでの登録をすることができます。抽選で当選していない学生がKONECOで登録をしてしまった場合は訂正期間で削除するかもしくはそれをしなかった場合は落第となります。",
+      "objectives": "As students move through the course, they will develop greater ability to use the language skills they are learning in the course, which should help them to be better prepared for the TOEIC Test. Moreover, due to the many opportunities for communicative practice, students should be able to perform a range of essential oral tasks in both social and academic contexts by the end of the course. Special Notes: 1. Students must keep smartphones in their bags unless the teacher permits their use for a specific activity. 2. Smartphones may not be used for WebClass quizzes or tests. 3. Students must bring a PC to every class. 4. PCs should remain closed unless needed (e.g., for a test).",
+      "syllabus_ids": [
+        "403701",
+        "403901",
+        "404001",
+        "404101",
+        "404201",
+        "404211",
+        "404301",
+        "404401",
+        "404501",
+        "404601",
+        "404701",
+        "404801",
+        "404821",
+        "404831",
+        "404841"
+      ],
+      "offering_count": 15,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:internationalcommunicationii",
+      "name": "International Communication II",
+      "normalized_name": "internationalcommunicationii",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "２年次",
+      "group_labels": [
+        "【専門教育（基礎1）】2年次必修（発展英語コミュニケーション）"
+      ],
+      "instructors": [
+        "ミーハン ケビン",
+        "ラダコビッチ カルビン",
+        "ファイラー チャールズ Ｊ．",
+        "ローズ、 Ｓ．",
+        "ゴールド、 Ｆ．",
+        "カリフォード ジュリアンリチャード",
+        "マコーミック ロジャー マイケル",
+        "ダーリン、 Ｍ．",
+        "クンス マシュー",
+        "キャンベル ジョナサン"
+      ],
+      "description": "International Communication 2 continues to develop students’ skills in listening, speaking, reading, writing, vocabulary, and grammar to improve their TOEIC performance. The course covers diverse topics, including role models, money and finance, personality, and technology, while enhancing practical English communication for social and academic purposes. International Communication II (IC2)を履修する前に、以下の学生は必ず3月の抽選登 録に参加しなければなりません。 1. これまでにIC2を不合格となった学生 2. 留学または休学のためにIC2を受講できなかった学生 3. 他大学からGMSに編入した学生 4. 駒澤大学内の他学部からGMSに転籍した学生 5. その他の理由で通常の時期より遅れてIC2を履修する学生 上の1−5に該当する学生がInternational Communication II を履修したい場合は、ま ず初めに必ずGMS抽選登録を行わなければなりません。詳細については3月にGMS PORTAL に掲載されます。GMS抽選登録で当選した学生のみ大学の履修登録期間にKONECOでの登録 をすることができます。抽選で当選していない学生がKONECOで登録をしてしまった場合 は訂正期間で削除するかもしくはそれをしなかった場合は落第となります。",
+      "objectives": "As students move through the course, they will develop greater ability to use the language skills they are learning in the course, which should help them to be better prepared for the TOEIC Test. Moreover, due to the many opportunities for communicative practice, students should be able to perform a range of essential oral tasks in both social and academic contexts by the end of the course.",
+      "syllabus_ids": [
+        "411101",
+        "411201",
+        "411301",
+        "411401",
+        "411501",
+        "411601",
+        "411611",
+        "411701",
+        "411801",
+        "411901",
+        "412001",
+        "412101",
+        "412201",
+        "412211",
+        "412221"
+      ],
+      "offering_count": 15,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:journalismi",
+      "name": "Journalism I",
+      "normalized_name": "journalismi",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "中込 幸子"
+      ],
+      "description": "(Overview) The class aims to introduce students to the key words and structure of modern English-language journalism, discuss issues related to journalism and media reporting, and help students actually write journalistic articles in English.",
+      "objectives": "(Objectives) The goal of this course is to build on the basic vocabulary and reading comprehension skills to read and listen to news in English. Students will also polish their practical reporting skills to enable them to work as interns in a real newsroom. They will also experience the process of writing an article; doing research, interviewing people, writing a draft and editing it after feedback.",
+      "syllabus_ids": [
+        "443001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:journalismii",
+      "name": "Journalism II",
+      "normalized_name": "journalismii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "中込 幸子"
+      ],
+      "description": "(Overview) The class aims to introduce students to the key words and structure of modern English-language journalism, discuss controversial issues in journalism and media reporting, and help students actually write journalistic articles in English.",
+      "objectives": "(Objectives) The goal of this course is to build on the basic vocabulary and reading comprehension skills to read and listen to news in English. Students will also polish their practical reporting skills to enable them to work as interns in a real newsroom. They will also experience the process of writing an article; doing research, interviewing people, writing a draft and editing it after feedback.",
+      "syllabus_ids": [
+        "443101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:oralcommunicationi",
+      "name": "Oral Communication I",
+      "normalized_name": "oralcommunicationi",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "１年次",
+      "group_labels": [
+        "【専門教育（基礎1）】1年次必修（英語・リテラシー・情報基礎・経営）"
+      ],
+      "instructors": [
+        "高 媛",
+        "平井 辰典",
+        "松前 恵環",
+        "西岡 洋子",
+        "梅田 道生",
+        "服部 哲",
+        "モハメツド、 Ｇ．"
+      ],
+      "description": "The goal of this course is the acquisition of communicative English proficiency for use in students’ daily lives. All lessons will be taught by a native-speaking instructor, and an English-only classroom environment will be maintained. Throughout the term, students will be encouraged to overcome their inhibitions by using English in a friendly and supportive environment. Through personalized conversations with their classmates, it is expected that the students will gain confidence in using English to communicate. The skills and knowledge that the students acquire in this course will enable them to initiate and maintain short conversations on familiar topics. In addition, students will be required to complete online assignments during class. These assignments will focus on grammar and enhance students' ability to use English in a meaningful context. While completing the online assignments, the students will also have an opportunity to review language and ask questions.",
+      "objectives": "The students will develop proficiency in using practical English in general everyday situations. This general English proficiency will be the basis for the future development of academic English skills. Various everyday topics will be introduced, and vocabulary and grammatical points related to these topics will be taught in an integrated way to help the students improve accuracy in production. Semi-authentic listening materials will be used to improve the students’ listening skills and also to provide a realistic context for each topic. A variety of activities will help the students develop conversation strategies such as responding with interest, adding information, and using follow-up questions. Pronunciation practice will be done in every lesson to improve the students’ enunciation of individual sounds as well as other features such as rhythm and intonation. The goal is to be able to produce intelligible English as opposed to “katakana” English. Basic presentation skills will be introduced throughout the term, and all students will make two presentations. The first will be an individual informative presentation, and the second will be a group persuasive presentation.",
+      "syllabus_ids": [
+        "400201",
+        "400301",
+        "400401",
+        "400501",
+        "400601",
+        "400701",
+        "400901",
+        "401001",
+        "401101",
+        "401201",
+        "401211",
+        "401221",
+        "401231",
+        "401241",
+        "401261"
+      ],
+      "offering_count": 15,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:oralcommunicationii",
+      "name": "Oral Communication II",
+      "normalized_name": "oralcommunicationii",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "１年次",
+      "group_labels": [
+        "【専門教育（基礎1）】1年次必修（英語・リテラシー・情報基礎・経営）"
+      ],
+      "instructors": [
+        "青柳 西蔵",
+        "高 媛",
+        "松前 恵環",
+        "梅田 道生",
+        "服部 哲",
+        "西岡 洋子",
+        "モハメツド、 Ｇ．"
+      ],
+      "description": "The goal of this course is the acquisition of communicative English proficiency in an academic context. All lessons will be taught by a native-speaking instructor, and an English-only classroom environment will be maintained. The students will be exposed to a variety of topics relevant to their academic lives. Not only will students improve their command of Academic English, but they will also gain knowledge about specific content areas. Various study skills, which are transferable to other areas of their education, will also be introduced. All lessons will be taught by a native English-speaking instructor, and an English-only classroom environment will be maintained. In addition, students will be required to complete online assignments during class. These assignments will focus on grammar and will enhance students' ability to use English in a meaningful context. While completing the online assignments, the students will also have an opportunity to review language and ask questions.",
+      "objectives": "The students will apply the oral communication skills learned in the previous term to an academic context and will continue to acquire new vocabulary and expressions through listening and speaking activities. In each lesson, the students will be introduced to a new academic topic through a recorded lecture or a recitation by the instructor. The students will learn effective listening strategies and acquire the skills and confidence necessary for understanding English-only lectures in their future academic careers. Some vocabulary-building activities will be included to enhance students’ understanding of the academic content. The students will participate in speaking activities based on the lesson topic, such as discussions, debates, short speeches, and group presentations. Activities to build study skills will be integrated into the lessons, and the students will acquire academic skills such as note-taking, asking questions, and critical thinking. Presentation skills will be developed throughout the term, and all students will make two presentations. The first will be an individual informative presentation, and the second will be a group persuasive presentation.",
+      "syllabus_ids": [
+        "401401",
+        "401501",
+        "401601",
+        "401701",
+        "401801",
+        "401901",
+        "402101",
+        "402201",
+        "402301",
+        "402401",
+        "402411",
+        "402421",
+        "402431",
+        "402441",
+        "402461"
+      ],
+      "offering_count": 15,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:oralcommunicationiii",
+      "name": "Oral Communication III",
+      "normalized_name": "oralcommunicationiii",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "２年次",
+      "group_labels": [
+        "【専門教育（基礎1）】2年次必修（発展英語コミュニケーション）"
+      ],
+      "instructors": [
+        "ミーハン ケビン",
+        "ラダコビッチ カルビン",
+        "ファイラー チャールズ Ｊ．",
+        "ローズ、 Ｓ．",
+        "ゴールド、 Ｆ．",
+        "カリフォード ジュリアンリチャード",
+        "マコーミック ロジャー マイケル",
+        "ダーリン、 Ｍ．",
+        "クンス マシュー",
+        "キャンベル ジョナサン"
+      ],
+      "description": "This course is designed to help you build on the speaking and listening skills you may have developed in previous courses. The main component of the course is evaluated group discussion, sometimes on set topics and sometimes on topics students decide. In addition, you will make group presentations and will listen to material connected to the discussion topics. Oral Communication III (OC3)を履修する前に、以下の学生は必ず3月の抽選登録に参加しなければなりません。 1. これまでにOC3を不合格となった学生 2. 留学または休学のためにOC3を受講できなかった学生 3. 他大学からGMSに編入した学生 4. 駒澤大学内の他学部からGMSに転籍した学生 5. その他の理由で通常の時期より遅れてOC3を履修する学生 上の１−５に該当する学生がOral Communication III を履修したい場合は、まず初めに必ずGMS抽選登録を行わなければなりません。詳細については３月にGMS PORTALに掲載されます。GMS抽選登録で当選した学生のみ大学の履修登録期間にKONECOでの登録をすることができます。抽選で当選していない学生がKONECOで登録をしてしまった場合は訂正期間で削除するかもしくはそれをしなかった場合は落第となります",
+      "objectives": "In this course your ability to participate in a group discussion will develop. Listening carefully to others, making contributions which allow the discussion to move forward, encouraging others to participate, checking on progress towards consensus, challenging the opinions of others, keeping the discussion on track, and seeking conciliation are all essential skills that you will have the opportunity to practise and deploy throughout this course. Through making presentations, your ability to speak formally in front of a larger group of people will also develop. In particular, your ability to organize your presentations, to signpost your talk to help listeners to follow, to make eye contact, and to speak from notes will improve. At this stage, you are expected to be making the transition from being able to speak and comprehend at an “intermediate” (CEFR B1) level to being able to speak and comprehend at an “upper intermediate” (CEFR B2) level.",
+      "syllabus_ids": [
+        "408701",
+        "408801",
+        "408901",
+        "409001",
+        "409101",
+        "409201",
+        "409301",
+        "409401",
+        "409501",
+        "409601",
+        "409701",
+        "409801",
+        "409811",
+        "409821",
+        "409831"
+      ],
+      "offering_count": 15,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:studyabroadi",
+      "name": "Study Abroad I",
+      "normalized_name": "studyabroadi",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "杉森 建太郎"
+      ],
+      "description": "課題提出とディスカッション、プレゼンテーションやレポート作成等を通じて、以下の事項を行う 〇渡航学生（これから３週間以上の留学を行う予定の学生が対象） ⇒自身の留学目標と計画とを明確にし、留学準備を進める 〇帰国学生（実施済みの３週間以上の留学の振返りを行う学生が対象） ⇒自身の留学成果の総括を行う ＊同一学期に複数の「Study Abroad」科目を履修不可(Study Abroad ⅠとⅡの同時履修NG)。 ** 「渡航学生」として科目履修後、「帰国学生」として科目履修しないまま、再度「渡航学生」として科目履修することは出来ない。",
+      "objectives": "（１）渡航学生 ①様々な留学について、理解を深めることが出来るようになる ②自身の留学目標と計画を、明確化することができるようになる （２）帰国学生 自身の留学を総括し、今後のキャリアに活かすことが出来る",
+      "syllabus_ids": [
+        "441001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:studyabroadii",
+      "name": "Study Abroad II",
+      "normalized_name": "studyabroadii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "杉森 建太郎"
+      ],
+      "description": "課題提出とディスカッション、プレゼンテーションやレポート作成等を通じて、以下の事項を行う 〇渡航学生（これから３週間以上の留学を行う予定の学生が対象〇渡航学生（これから３週間以上の留学を行う予定の学生が対象） ⇒自身の留学目標と計画とを明確にし、留学準備を進める 〇帰国学生（実施済みの３週間以上の留学の振返りを行う学生が対象） ⇒自身の留学成果の総括を行う ＊同一学期に複数の「Study Abroad」科目を履修不可(Study Abroad ⅠとⅡの同時履修NG) ** 「渡航学生」として科目履修後、「帰国学生」として科目履修しないまま、再度「渡 航学生」として科目履修することは出来ない",
+      "objectives": "（１）渡航学生 ①様々な留学について、理解を深めることが出来るようになる ②自身の留学目標と計画を、明確化することができるようになる （２）帰国学生 自身の留学を総括して、今後のキャリアに活かすことが出来る",
+      "syllabus_ids": [
+        "441151"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:studyabroadiii",
+      "name": "Study Abroad III",
+      "normalized_name": "studyabroadiii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "杉森 建太郎"
+      ],
+      "description": "課題提出とディスカッション、プレゼンテーションやレポート作成等を通じて、以下の事項を行う 〇渡航学生（これから３週間以上の留学を行う予定の学生（１～３年生）が対象） ⇒自身の留学目標と計画とを明確にし、留学準備を進める 〇帰国学生（実施済みの３週間以上の留学の振返りを行う学生（１～４年生）が対象） ⇒自身の留学成果の総括を行う ①同一学期に複数の「Study Abroad」科目を履修不可(Study Abroad ⅢとⅣの同時履修NG) ② 「渡航学生」として科目履修後、「帰国学生」として科目履修しないまま、再度「渡航学生」として科目履修することは出来ない",
+      "objectives": "（１）渡航学生 ①様々な留学について、理解を深めることが出来るようになる ②自身の留学目標と計画を、明確化することができるようになる （２）帰国学生 自身の留学を総括し、今後のキャリアに活かすことが出来る",
+      "syllabus_ids": [
+        "441201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:studyabroadiv",
+      "name": "Study Abroad IV",
+      "normalized_name": "studyabroadiv",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "杉森 建太郎"
+      ],
+      "description": "課題提出とディスカッション、プレゼンテーションやレポート作成等を通じて、以下の事項を行う 〇渡航学生（これから３週間以上の留学を行う予定の学生（１～３年生）が対象） ⇒自身の留学目標と計画とを明確にし、留学準備を進める 〇帰国学生（実施済みの３週間以上の留学の振返りを行う学生（１～４年生）が対象） ⇒自身の留学成果の総括を行う ①同一学期に複数の「Study Abroad」科目を履修不可(Study AbroadⅢとⅣの同時履修NG) ② 「渡航学生」として科目履修後、「帰国学生」として科目履修しないまま、再度「渡航学生」として科目履修することは出来ない",
+      "objectives": "（１）渡航学生 ①様々な留学について、理解を深めることが出来るようになる ②自身の留学目標と計画を、明確化することができるようになる （２）帰国学生 自身の留学を総括し、今後のキャリアに活かすことが出来る",
+      "syllabus_ids": [
+        "441351"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:webデザイン基礎",
+      "name": "Ｗｅｂデザイン基礎",
+      "normalized_name": "webデザイン基礎",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "服部 哲"
+      ],
+      "description": "Webは私たちの生活になくてはならないものになっている。Web上には、さまざまなサービスやアプリケーションが開発され、そのコンテンツは日々進歩している。しかし、その根本となる技術は、ブラウザ（＝閲覧ソフト）で表示・動作するものであろう。このようなコンテンツはHTML、CSS、Javascriptといった、クライアントサイド技術によって実現される。本科目では、HTMLとCSSによる静的コンテンツ、Javascriptとよばれるスクリプトによる動きのあるコンテンツの基本事項を学ぶ。そして、実際にWebページをデザイン・制作することによって、Webデザインに不可欠な基礎知識を定着させる。したがってこの授業は、【講義】と【実習】が中心となる。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の学位授与の方針DP2とDP3に関連する。 本科目では、Webサービスやアプリケーションを開発するための技術のうち、クライアントサイド技術と呼ばれる、HTML、CSS、Javascriptを正しく理解し、それらを用いてマルチメディアを含み、動きのあるWebコンテンツを作成できるようになる。",
+      "syllabus_ids": [
+        "434711"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:webデザイン応用",
+      "name": "Ｗｅｂデザイン応用",
+      "normalized_name": "webデザイン応用",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "服部 哲"
+      ],
+      "description": "Webは私たちの生活になくてはならないものになっている。Web上には、さまざまなサービスやアプリケーションが開発され、そのコンテンツは日々進歩している。Webはクライアントサーバシステムの一種であり、Webデザインにはその両者の知識が欠かせない。本科目では、クライアントサイド（フロントエンドとも呼ぶ）とサーバサイドの両技術を学び、またデザインツールについても学ぶ。そして、実際にWebサイトやアプリケーションを実装することによって、Webデザインに応用的な知識を定着させる。したがってこの授業は、【講義】と【実習】が中心となる。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の学位授与の方針DP2とDP3に関連する。 本科目では、Webサイトやアプリケーションを開発するための技術のうち、クライアントサイドとサーバサイドの両者を理解し、デザインツールの基本操作を習得できる。",
+      "syllabus_ids": [
+        "430401"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:writtencommunicationi",
+      "name": "Written Communication I",
+      "normalized_name": "writtencommunicationi",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "１年次",
+      "group_labels": [
+        "【専門教育（基礎1）】1年次必修（英語・リテラシー・情報基礎・経営）"
+      ],
+      "instructors": [
+        "ファイラー チャールズ Ｊ．",
+        "中込 幸子",
+        "ウジョア バジェ ホルヘ ルイス",
+        "ローズ、 Ｓ．",
+        "ゴールド、 Ｆ．",
+        "瀧本 めぐみ",
+        "カリフォード ジュリアンリチャード"
+      ],
+      "description": "Written Communication 1 is an integrated-skills reading and writing course intended to increase your confidence and fluency in reading and to provide a general introduction to formal writing in English. In this course, you will write one summary-response book review, thus naturally integrating practice in reading and writing. Both the reading and writing elements of the course will be assessed. Written Communication I (WC1)を履修する前に、以下の学生は必ず3月の抽選登録に参加しなければなりません。 1. これまでにWC1を不合格となった学生 2. 留学または休学のためにWC1を受講できなかった学生 3. 他大学からGMSに編入した学生 4. 駒澤大学内の他学部からGMSに転籍した学生 5. その他の理由で通常の時期より遅れてWC1を履修する学生 上の１−５に該当する学生がWritten Communication I を履修したい場合は、まず初めに必ずGMS抽選登録を行わなければなりません。詳細については３月にGMS PORTALに掲載されます。GMS抽選登録で当選した学生のみ大学の履修登録期間にKONECOでの登録をすることができます。抽選で当選していない学生がKONECOで登録をしてしまった場合は訂正期間で削除するかもしくはそれをしなかった場合は落第となります。",
+      "objectives": "Students will learn how to write a summary-response book review in English and develop greater confidence in reading English. Exposure to different genres of writing will make you read in ways that are appropriate to the requirements of the situation. The graded readers will allow you to develop your ability to read quickly and smoothly; the exercises you do from the textbook will make you process texts more carefully so that you look for implied meanings and interpret the writer’s message critically. In addition to writing the book review, you will develop confidence and fluency in through the weekly journal/blog. This course is paired with International Communication I in the second semester and throughout both these courses you will work on TOEIC vocabulary quizzes to help you improve performance on the TOEIC test. This course is the first of three compulsory integrated reading/writing courses that you will take in GMS. At this stage, you are expected to be reading and writing at an intermediate (CEFR B1) level. By the time you take the Written Communication III course in your second year, you will be expected to be reading and writing at an upper intermediate (CEFR B2) level.",
+      "syllabus_ids": [
+        "402501",
+        "402601",
+        "402801",
+        "402901",
+        "403001",
+        "403101",
+        "403201",
+        "403301",
+        "403401",
+        "403501",
+        "403601",
+        "403641",
+        "403651",
+        "403661",
+        "405011"
+      ],
+      "offering_count": 15,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:writtencommunicationii",
+      "name": "Written Communication II",
+      "normalized_name": "writtencommunicationii",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "２年次",
+      "group_labels": [
+        "【専門教育（基礎1）】2年次必修（発展英語コミュニケーション）"
+      ],
+      "instructors": [
+        "ファイラー チャールズ Ｊ．",
+        "ウジョア バジェ ホルヘ ルイス",
+        "瀧本 めぐみ",
+        "マコーミック ロジャー マイケル",
+        "クンス マシュー",
+        "キャンベル ジョナサン",
+        "モハメツド、 Ｇ．",
+        "ダーリン、 Ｍ．"
+      ],
+      "description": "This course is a continuation from Written Communication 1. In Written Communication 2, the emphasis will switch to a more academic-style of writing, with students producing one 500-word essay. Students will independently research the topic of the essay. In this way , reading skills and writing skills are naturally linked together as they are in the real world. Both the reading and writing elements of the course will be assessed. Written Communication II (WC2)を履修する前に、以下の学生は必ず3月の抽選登録に参加しなければなりません。 1. これまでにWC2を不合格となった学生 2. 留学または休学のためにWC2を受講できなかった学生 3. 他大学からGMSに編入した学生 4. 駒澤大学内の他学部からGMSに転籍した学生 5. その他の理由で通常の時期より遅れてWC2を履修する学生 上の１−５に該当する学生がWritten Communication II を履修したい場合は、まず初めに必ずGMS抽選登録を行わなければなりません。詳細については３月にGMS PORTALに掲載されます。GMS抽選登録で当選した学生のみ大学の履修登録期間にKONECOでの登録をすることができます。抽選で当選していない学生がKONECOで登録をしてしまった場合は訂正期間で削除するかもしくはそれをしなかった場合は落第となります。",
+      "objectives": "Students will learn how to research and write a 5-paragraph essay in English, and will continue to develop greater confidence in reading English. Exposure to different genres of writing will make you read in ways that are appropriate to the requirements of the situation. The graded readers will allow you to develop your ability to read quickly and smoothly; the exercises you do from the textbook will make you process texts more carefully so that you look for implied meanings and interpret the writer’s message more critically. In addition to writing a formal essay, you will also develop confidence and fluency in writing through the weekly journal/blog. This course is the second of three compulsory integrated reading/writing courses that you will take in GMS. At this stage, you are expected to be making the transition from reading and writing at an “intermediate” (CEFRB1) level to reading and writing at an “upper intermediate” (CEFR B2) level.",
+      "syllabus_ids": [
+        "404901",
+        "405001",
+        "405201",
+        "405301",
+        "405401",
+        "405501",
+        "405601",
+        "405801",
+        "405901",
+        "406001",
+        "406011",
+        "406031",
+        "406041",
+        "406051",
+        "406081"
+      ],
+      "offering_count": 15,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:writtencommunicationiii",
+      "name": "Written Communication III",
+      "normalized_name": "writtencommunicationiii",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "２年次",
+      "group_labels": [
+        "【専門教育（基礎1）】2年次必修（発展英語コミュニケーション）"
+      ],
+      "instructors": [
+        "ファイラー チャールズ Ｊ．",
+        "ウジョア バジェ ホルヘ ルイス",
+        "瀧本 めぐみ",
+        "マコーミック ロジャー マイケル",
+        "クンス マシュー",
+        "キャンベル ジョナサン",
+        "モハメツド、 Ｇ．",
+        "ダーリン、 Ｍ．"
+      ],
+      "description": "In this course, students will develop further research and English writing skills, and will apply these skills to the production of one original 1500-word Research Essay on a subject determined in consultation with the instructor. Research in the library and via the Internet and engagement in a drafting and feedback process will be critical to the quality of the research paper produced. Students' strongly adherence to a drafting schedule and their participation in the feedback process will be emphasized. Written Communication III (WC3)を履修する前に、以下の学生は必ず3月又は９月の抽選登録に参加しなければなりません。 1. これまでにWC3を不合格となった学生 2. 留学または休学のためにWC3を受講できなかった学生 3. 他大学からGMSに編入した学生 4. 駒澤大学内の他学部からGMSに転籍した学生 5. その他の理由で通常の時期より遅れてWC3を履修する学生 上の１−５という学生がWritten Communication IIIを履修したい場合は、まず初めに必ずGMS抽選登録を行わなければなりません。詳細については３月にGMS PORTALに掲載されます。GMS抽選登録で当選した学生のみ大学の履修登録期間にKONECOでの登録をすることができます。抽選で登録していない学生がKONECOで登録をしてしまった場合は訂正期間で削除するかもしくはそれをしなかった場合は落第となります。",
+      "objectives": "The aim of this course is to build on the skills and experience gained in the previous Written Communication courses by equipping students with the skills needed to produce one 1,500-word academic-style Research Essay in English. In academic writing, the ability to communicate one’s own thoughts by synthesizing and transforming those of others becomes particularly important, as does the ability to fully acknowledge the ideas of others. Special attention will be paid therefore to research methods and citation conventions. You will develop an understanding of register and criticality so that your writing becomes more complex in how it positions the reader, the writer and the text. This course is the last of three compulsory integrated reading/writing courses that you will take in GMS. By this stage, you are expected to be reading and writing at an“upper intermediate” (CEFR B2) level.",
+      "syllabus_ids": [
+        "409901",
+        "410001",
+        "410101",
+        "410201",
+        "410301",
+        "410401",
+        "410501",
+        "410601",
+        "410701",
+        "410801",
+        "410901",
+        "411001",
+        "411011",
+        "411021",
+        "411031"
+      ],
+      "offering_count": 15,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:アドバンストマーケティング",
+      "name": "アドバンストマーケティング",
+      "normalized_name": "アドバンストマーケティング",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "朴 正洙"
+      ],
+      "description": "本講義は、マーケティングの基礎から応用までを体系的に学習する。そのため、マーケティングの基本的な理論だけではなく、最新のマーケティング理論や実践から知識を深めることを目指す。そのため、従来型の製品主導型のマーケティングだけではなく、デジタル（ダイレクト）・マーケティングなどのこれからのマーケティングに興味のある学生に進めたい。",
+      "objectives": "１．企業活動におけるマーケティングの重要性を理解する。 ２．マーケティングに関する基本的な知識を身につける。 ３．実際展開されているマーケティング戦略の巧拙を見る目を養う。",
+      "syllabus_ids": [
+        "416201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:インタラクション工学",
+      "name": "インタラクション工学",
+      "normalized_name": "インタラクション工学",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "青柳 西蔵"
+      ],
+      "description": "本講義では、人と、他の人々や、コンピュータをはじめとする道具、環境との間のより良い関係を実現するインタラクション(相互作用）の原理や技術について学ぶ。人間自体の心理・生理的特性、インタラクション技術の近年の動向、特にバーチャルリアリティや拡張現実感等のXR、ロボットや仮想エージェント等の身体的インタラクション技術について取り上げる。講義に加えて、実習形式の課題として、実在する技術を分析したり、受講者自身でインタラクションをデザインしたりすることで理解の定着を図る。",
+      "objectives": "人と他者やモノとのインタラクションの概念と、様々な基本原理、技術動向を理解する。",
+      "syllabus_ids": [
+        "430101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:インターネットとメディア",
+      "name": "インターネットとメディア",
+      "normalized_name": "インターネットとメディア",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】情報（選択必修③・2単位）"
+      ],
+      "instructors": [
+        "吉田 尚史"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 インターネットはデジタルコンテンツの配布、共有、閲覧などのサービスを提供する主要な通信メディアの一つとなり、グローバルな研究・ビジネス活動に欠かせないものとなってきた。インターネット上でデジタルコンテンツを用いた様々なサービスを有効かつ効率よく実現するためには、インターネットおよびメディアが持つ特性、構成を理解することが必要不可欠である。この講義では、インターネットの原理、インターネット上に構成された様々なメディアを用いた応用サービスの構成について学ぶ。",
+      "objectives": "インターネットの原理、インターネット上に構成された様々なメディアを用いた応用サービスの構成について、実習を通じて理解することを目標とする。",
+      "syllabus_ids": [
+        "417001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:クラウドコンピューティング",
+      "name": "クラウドコンピューティング",
+      "normalized_name": "クラウドコンピューティング",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "小林 透"
+      ],
+      "description": "現在、社会活動、企業活動を行う上で、クラウドコンピューティングは無くてはならない基盤となっている。そこで、本講義では、クラウドコンピューティングのビジネス的側面、技術的側面において、その特徴を深堀することで、クラウドコンピューティングの本質を考えていく。ビジネス的側面においては、特に生成AI（テキスト、画像、動画）の仕組みを理解することで、生成AIをビジネスに応用する力を身につける。また、技術的側面においては、クラウドコンピューティングの核心的技術である並列分散処理技術を柱に据えて、議論を展開していく。",
+      "objectives": "クラウドコンピューティングのビジネス的、技術的本質を理解することで、クラウドコンピューティングをグローバルなサービス基盤として効果的に利活用できるスキルを身に付けることを目標とする。特に、生成AIを縦横無尽に活用できるスキルの獲得を目指す。",
+      "syllabus_ids": [
+        "435681"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:クラウドサービスとデータマイニング",
+      "name": "クラウドサービスとデータマイニング",
+      "normalized_name": "クラウドサービスとデータマイニング",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "吉田 尚史"
+      ],
+      "description": "多種多様なメディアをコンピュータ上で実際に実現可能な状況となり、それらをクラウドコンピューティング環境のサービスを利用してメディアを利用することが一般的となった。今後は、それらのクラウドサービスを活用する方法、および、クラウドサービスを実現する方法が重要となる。さらに、クラウドサービス上のメディアやデータを利活用する方法として、データマイニングが重要となっている。この講義では、クラウドサービスを活用する方法論、クラウドサービスを実現する方法論、クラウドサービスの例としての検索技術、データマイニングの方法論などについて実習を伴って学習する。",
+      "objectives": "クラウドサービスおよびデータマイニングに関する基礎事項、クラウドサービスを活用する方法論、実現する方法論、データマイニングの方法論を実習を伴って理解することを目標とする。",
+      "syllabus_ids": [
+        "434501"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバルイシューと国際公法",
+      "name": "グローバルイシューと国際公法",
+      "normalized_name": "グローバルイシューと国際公法",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "河井 苑子"
+      ],
+      "description": "ここ数年の国際ニュース、特にロシアによるウクライナ侵攻やイスラエルによるガザ攻撃は、武力行使や領土に関して、様々な国際法上の問題を提起しています。主要国の首脳までもが領土取得の意欲を示す現状では、国際法の基盤が揺らいでいるという見方もあるでしょう。 こうした状況を踏まえて、「国際法の危機」という言葉がよくきかれます。なかには、「国際社会の国際法による規律」という従来の枠組みからは離れるべきだという意見もあるかもしれません。けれども、国際法の専門家の間で共有されているのは、「予想不能な事態に直面したからといって従来の思考・規範の枠組みを度外視してもよいということにはならない」「予測困難な事態の中にいるからこそ、むしろ慎重に向き合う姿勢が求められるべきである」という認識です。（国際法学会エキスパートコメントより引用） 扇動的な指導者の言葉を手がかりに国際法についての知識を欠いたままに議論すれば、誤解が生じ問題の本質を見誤ることになるでしょう。具体的な事態について国際法がどのように関連するかを見極めることにより、適切に理解することが可能になります。 これからの国際法がどのように位置づけられていくかは予測できませんが、国際法を学ぶこと、すなわち国際社会が築き上げてきた法秩序を学ぶことは、何が危機にさらされているかを学ぶことでもあります。 本講義では、身近なニュースや問題について考える上で必要な、国際法の基本的な仕組みに対する理解を深めたいと思います。",
+      "objectives": "主に学部の学位授与の方針DP2、DP3に関連します。 国際法の下でどのような紛争の解決ができるのか、その基本的知識を学ぶとともに、現 代の国際関係において国際法や国際機関などが果たす役割を理解することを目的としま す。",
+      "syllabus_ids": [
+        "417621"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバルイシューと国際私法",
+      "name": "グローバルイシューと国際私法",
+      "normalized_name": "グローバルイシューと国際私法",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "河井 苑子"
+      ],
+      "description": "ここ数年の国際ニュース、特にロシアによるウクライナ侵攻やイスラエルによるガザ攻撃は、武力行使や領土に関して、様々な国際法上の問題を提起しています。主要国の首脳までもが領土取得の意欲を示す現状では、国際法の基盤が揺らいでいるという見方もあるでしょう。 こうした状況を踏まえて、「国際法の危機」という言葉がよくきかれます。なかには、「国際社会の国際法による規律」という従来の枠組みからは離れるべきだという意見もあるかもしれません。けれども、国際法の専門家の間で共有されているのは、「予想不能な事態に直面したからといって従来の思考・規範の枠組みを度外視してもよいということにはならない」「予測困難な事態の中にいるからこそ、むしろ慎重に向き合う姿勢が求められるべきである」という認識です。（国際法学会エキスパートコメントより引用） 扇動的な指導者の言葉を手がかりに国際法についての知識を欠いたままに議論すれば、誤解が生じ問題の本質を見誤ることになるでしょう。具体的な事態について国際法がどのように関連するかを見極めることにより、適切に理解することが可能になります。 これからの国際法がどのように位置づけられていくかは予測できませんが、国際法を学ぶこと、すなわち国際社会が築き上げてきた法秩序を学ぶことは、何が危機にさらされているかを学ぶことでもあります。 本講義では、身近なニュースや問題について考える上で必要な、国際法の基本的な仕組みに対する理解を深めたいと思います。",
+      "objectives": "主に学部の学位授与の方針DP2、DP3に関連します。 国際法の下でどのような紛争の解決ができるのか、その基本的知識を学ぶとともに、現 代の国際関係において国際法や国際機関などが果たす役割を理解することを目的としま す。",
+      "syllabus_ids": [
+        "417641"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバルビジネス人材マネジメント",
+      "name": "グローバルビジネス人材マネジメント",
+      "normalized_name": "グローバルビジネス人材マネジメント",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "リンスキー、 Ｍ．"
+      ],
+      "description": "This course introduces students to some of the theories and practicalities of human resource management.",
+      "objectives": "This course is on human resource management in the context of global businesses, and how managers need to be aware of aspects of HRM in managing across borders. The objectives of the course are to: 1) provide students with an overview of human resource management and how managers need to consider it, particularly when working internationally; 2) give students exposure to content-based classes in English; and 3) complement students' other courses in business, globalisation and organisational studies.",
+      "syllabus_ids": [
+        "431601"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバルマネジメント",
+      "name": "グローバルマネジメント",
+      "normalized_name": "グローバルマネジメント",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "１年次",
+      "group_labels": [
+        "【専門教育（基礎1）】1年次必修（英語・リテラシー・情報基礎・経営）"
+      ],
+      "instructors": [
+        "各務 洋子"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 多くの人が、人生の時間の大半を企業で過ごします。また、すべての人々の生活は、企業が提供する製品・サービスを消費することで成り立っています。そして、企業が、スマートフォンのようなイノベーションを起こすからこそ、私たちはよりよい生活を送ることができます。ですから、企業で働く人に限らず、すべてのありとあらゆる人にとって企業経営について学ぶことは大切です。 この授業では、経営学の基礎知識を概論として体系的に学んでいきます。知識を、断片的にではなく、全体の中での位置づけやその他の物事との関係性を押さえながら、学んでいきます。 具体的な事例や新しい経営現象についても話題や事例研究として、積極的に取り上げます。実際に働いている方にも外部からお越し頂きます。企業経営についての理解を、理論と実例の両方から深めて頂ければと願っています。",
+      "objectives": "①学生が、経営学の基礎的な専門用語を理解すること。 ②学生が、企業経営と社会の関係を理解すること。 ③学生が、企業や多様な組織の経営管理上の課題を理解すること。",
+      "syllabus_ids": [
+        "406901"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバルマーケティング",
+      "name": "グローバルマーケティング",
+      "normalized_name": "グローバルマーケティング",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】経済・経営（選択必修②・4単位）"
+      ],
+      "instructors": [
+        "朴 正洙"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 ・グローバル・マーケティングとは、国内市場と海外市場を一つの市場としてとらえ、このような市場について展開するマーケティングである。グローバル競争市場の中で、企業は存続のために経営資源の優位性をグローバル・ベースで積極的に獲得しながら、本国とは異なる消費者のニーズに対処していく必要性もある。すなわち、グローバル・マーケティングは、グローバル企業の戦略的側面と、異なる市場環境へ対応する消費者側面を同時に考察する必要性があり、グローバル・マーケティングに関する理論ならびに実態について、理解を深めることを目的とする。さらに、初めてマーケティングを受講する学生のために、マーケティングの基礎も学習する予定である。",
+      "objectives": "・グローバル・マーケティングの基本的な理論および実態を学習することで、グローバル・マーケティング関連知識の習得だけではなく、現実の企業経営に関連したグローバル・マーケティング活動の理解を深め、グローバル・マーケティングに関する知識を身につけることを到達目標としている。",
+      "syllabus_ids": [
+        "415901"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバルメディアガバナンス論",
+      "name": "グローバルメディアガバナンス論",
+      "normalized_name": "グローバルメディアガバナンス論",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】法律・政治・国際関係（選択必修①・4単位）"
+      ],
+      "instructors": [
+        "西岡 洋子"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 本講義では、インターネットを含む電気通信およびコンテンツ流通に関するグローバルなガバナンスの問題を扱う。中心的な役割を果たす国際組織の役割を確認したうえで、ガバナンス体制の変化の歴史をたどり、過去および現在の主要な論点および変化の要因を解説する。 本講義は講義形式で行う。 インターネット・ガバナンスの現場に日本人として参加・活躍されている方、グローバルなコンテンツ流通に関わる分野でご活躍の方をゲストスピーカーにお招きする予定である。",
+      "objectives": "インターネットを含む電気通信およびコンテンツ流通に関するグローバルなガバナンスの基本的な問題および過去および現在の主要な論点や主な対立構造を理解する。また、中心的な役割を果たす国際組織の役割を理解する。",
+      "syllabus_ids": [
+        "432301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル・イシューズ",
+      "name": "グローバル・イシューズ",
+      "normalized_name": "グローバル・イシューズ",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル・ポリティックス",
+      "name": "グローバル・ポリティックス",
+      "normalized_name": "グローバル・ポリティックス",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "福島 啓之"
+      ],
+      "description": "この授業では、国際政治の基礎について学び、世界を体系的に捉えるために知っておくべき国際政治の基本的な見方を概観する。はじめに、国政政治の歴史を国際秩序の形成と解体という観点から振り返る。そして、世界の政治現象を理解する上での基本となる、主な国際政治の捉え方を整理する。",
+      "objectives": "国際政治についての基本的な知識を習得し、世界の政治現象を理解するために求められる思考力の基礎を養う。",
+      "syllabus_ids": [
+        "433001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル・マクロ経済論",
+      "name": "グローバル・マクロ経済論",
+      "normalized_name": "グローバル・マクロ経済論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "星野 真"
+      ],
+      "description": "(1) ここ数年、円安が急激に進行したが、そもそも円とドルの為替相場はどのように決まっているのだろうか。日本企業はなぜ海外に進出したのだろうか。外貨預金やFXとは何だろうか。こういった身近な疑問から、米中貿易摩擦、イギリスのEU離脱といった国際問題まで、国際金融論の理論を用いて考えてみるのはいかがだろうか。 (2) そこでこの授業では、「マクロ経済分析基礎」を履修した3年生以上を主たる履修者と想定し、[理論編]では国際金融論の基礎理論を学び、[応用編]では世界経済の動向や先進国の経済政策とその課題に対して国際金融論の理論を応用して学んでいく。なお[応用編]では対象国の歴史・地理・政治といった基礎情報を踏まえる。教員自ら撮影した写真を用いて、海外の現地の状況も解説する。 (3) 授業は講義形式で行うが、履修者は手書きでのノートテイク、アンケートへの回答、演習問題への回答の他、上級科目なので、マイクを持った発言など、積極的な授業参加が求められる。",
+      "objectives": "(1) 国際金融論の基本的な理論と、国際金融の制度を習得する。 (2) 経済理論を通して、世界経済、先進国の経済政策の背景を理解できる。 (3) 本科目は、駒澤大学位授与の方針DP2とDP5に関連する。",
+      "syllabus_ids": [
+        "435901"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル・リレーションズ",
+      "name": "グローバル・リレーションズ",
+      "normalized_name": "グローバル・リレーションズ",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "佐藤 壮広"
+      ],
+      "description": "1-国際関係を捉える際に、〈表現文化〉というスコープでグローバルな諸現象を把握する力を養う。授業で扱う題材やキーワードについて、友人や家族に説明できるようになる。 2-グローバル・カルチャーの可能性と課題について熟考し、詩文、音楽、絵画などで自身でも表現できるようになる。",
+      "objectives": "1-国際関係を捉える際に、〈表現文化〉というスコープでグローバルな諸現象を把握する力を養う。授業で扱う題材やキーワードについて、友人や家族に説明できるようになる。 2-グローバル・カルチャーの可能性と課題について熟考し、詩文、音楽、絵画などで自身でも表現できるようになる。",
+      "syllabus_ids": [
+        "436971"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル・リーガルマインド",
+      "name": "グローバル・リーガルマインド",
+      "normalized_name": "グローバル・リーガルマインド",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】法律・政治・国際関係（選択必修①・4単位）"
+      ],
+      "instructors": [
+        "松前 恵環"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 法とは何か、ルールに則って問題を解決するとはどういうことか。現代のグローバル社会において、基本的なリーガルマインドを身に着け、これを活用できるようになることは、様々な社会課題の解決のために極めて重要になりつつある。 本講義では、基本的な法律（憲法、民法、刑法、民事訴訟法、刑事訴訟法等）について、実際の判例や社会で問題になっているテーマ等を題材としたケーススタディを中心に行い、GMS学部における他の法学関連科目の前提となる法律の基本的な知識を習得するとともに、具体的なケースを題材に利害関係者それぞれの立場から事案を検討・考察することを通じて、基本的なリーガルマインドを涵養することを目指す。",
+      "objectives": "グローバル社会において求められるリーガル・マインド（法的なものの考え方）を身に着けるとともに、GMS学部における他の法学関連科目の前提となる法律の基本的な知識を習得する ことを目指す。",
+      "syllabus_ids": [
+        "432511"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル交流論",
+      "name": "グローバル交流論",
+      "normalized_name": "グローバル交流論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "芝﨑 厚士"
+      ],
+      "description": "・国境を越えたトランスナショナル・グローバルな交流の諸相に関する基礎文献の検討をもとに、ヒト・モノ・カネ・情報など多種多様な分野における交流がもたらす問題を考える。 ・将来レポートや論文を作成する時のために、論文の読み方・書き方・使い方・調べ方を基礎から身につける。",
+      "objectives": "・主に近代以降のグローバルな交流に関する基礎知識の習得。 ・論文など学術的な著作物の読解、理解能力の習得。",
+      "syllabus_ids": [
+        "432801"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル企業行動論",
+      "name": "グローバル企業行動論",
+      "normalized_name": "グローバル企業行動論",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】経済・経営（選択必修②・4単位）"
+      ],
+      "instructors": [
+        "リンスキー、 Ｍ．"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 To introduce students to general themes in global business and strategic management.",
+      "objectives": "Students should obtain a general understanding of key concepts in strategy and international business. The objectives of the course are: 1) to provide students with an overview of international business and strategy; 2) to give students exposure to contents-based classes in English; and 3) to complement students' other courses in business, strategy and globalisation.",
+      "syllabus_ids": [
+        "416501"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル市民社会論",
+      "name": "グローバル市民社会論",
+      "normalized_name": "グローバル市民社会論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "金子 聖仁"
+      ],
+      "description": "本科目では、「グローバル市民社会と外交」をテーマに、日本外交を事例として講義を行います。 具体的には、①外交・国際関係に関する基本的な理論を整理した上で、②近現代日本外交の歴史および課題について、講義をします。その際、日本側からの視点だけでなく、世界、特に東アジアから見た日本という視点を重視します。これらを通して、外交や国際関係に関する日々のニュースや時事問題を、自分なりに読み解くための「思考の枠組み」を身につけることを目標にします。 「外交」というと、政府や外交官が行う「遠い」存在と思われるかもしれません。しかし、私たち一市民も、選挙などを通じてその方針策定や評価に関与する機会がありますし、仕事や地域活動で海外の方と接したり一緒に働いたりするなかで、「市民外交官」のような役割を果たす機会もあるでしょう。SNS などでさまざまな情報が飛び交い、かつ国際情勢の不透明性も増している今日、「外交」に対するリテラシーはこれまで以上に求められているように思われます。 こうした問題意識のもと、日本外交、そして日本と世界（特に東アジア）との関係を事例として、グローバルな市民社会の一員として何ができるか、講義を通して考えていきたいと思います。",
+      "objectives": "・国際関係や対外政策を分析する上での基本的な知識を習得する。 ・日本外交が直面する課題や、その歴史的背景について理解する。 ・グローバル社会について主体的に考えるためのリテラシーを習得する。",
+      "syllabus_ids": [
+        "433401"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル戦略論",
+      "name": "グローバル戦略論",
+      "normalized_name": "グローバル戦略論",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】経済・経営（選択必修②・4単位）"
+      ],
+      "instructors": [
+        "各務 洋子"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 モノづくりの企業に限らず、映画、新聞、テレビ、ラジオ、インターネットといったあらゆる分野で企業は絶え間ない技術革新（知識の創造とイノベーション）を求められている。様々な特質をもつ業界において求められる価値を継続的に生み出す経営戦略に焦点をあてる。新規性の高いプロダクトやアイディアを創出するための経営資源セット、組織構造、システム、プロセスを解明し、企業価値を創造する経営戦略の論理を学ぶ。",
+      "objectives": "グローバル戦略における主要理論を理解すること｡ 講義中に毎週学習するケーススタディ(個別企業)の事例を理解すること｡ 現実の事例と､理論の両方を修得し､現実の経済社会における企業の分析に役立てること｡",
+      "syllabus_ids": [
+        "431111"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル経営論",
+      "name": "グローバル経営論",
+      "normalized_name": "グローバル経営論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "各務 洋子"
+      ],
+      "description": "グローバル経営の論理を深めることを目的とします。グローバル経営を追求する企業が、世界規模で付加価値活動を展開し、競争優位を築いていくための論理と、現実の企業行動を、事例研究を用いて理解することを目指します。グローバル経営はドメスティックな経営全般とは本質的に異なる属性をもち、単なる経営上のファンクション分野における国際化を越えたフレームワークを理解しなければなりません。世界に通じるグローバル経営の理論武装となるように、先行研究の成果を踏まえて、最新の理論動向まで修得します。",
+      "objectives": "グローバル経営における主要理論を理解すること｡ 講義中に毎週学習するケーススタディ(個別企業)の事例を理解すること｡ 現実の事例と､理論の両方を修得し､現実の経済社会の分析に役立てること｡",
+      "syllabus_ids": [
+        "427911"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:グローバル経済開発論",
+      "name": "グローバル経済開発論",
+      "normalized_name": "グローバル経済開発論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "咲川 可央子"
+      ],
+      "description": "「持続可能な開発目標（SDGs)報告2025」によると、世界で8億人超が依然として極度の貧困の中で生活しており、何十億もの人々が、安全な飲料水、衛生施設にアクセスできないでいる。本講義では、こうした「貧困」の問題をはじめ、「格差」「中進国の罠」「グローバル・バリュー・チェーン」「開発援助」などの経済開発論に関連するテーマを取り上げ、経済学的視点から考察する。また、アジア諸国、ラテンアメリカ諸国を取り上げ、どのような特徴を有するかについて、社会、経済を中心に講義する。",
+      "objectives": "経済開発論についての理解を深める。アジア諸国、ラテンアメリカ諸国に対する理解を深め、今後の世界情勢や日本がこれらの国とどのような関係を有していくのかについて考察できるようになる。",
+      "syllabus_ids": [
+        "432101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コミュニケーションとテクノロジー",
+      "name": "コミュニケーションとテクノロジー",
+      "normalized_name": "コミュニケーションとテクノロジー",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "柴田 邦臣"
+      ],
+      "description": "この授業は、コミュニケーション論とテクノロジーに関する、基本的な知識を学ぶ科目として開設される。私たちにとって不可視かつ不可欠なコミュニケーションは、特に現代社会においては、テクノロジーを欠いて存在することはできない。その意味で情報社会は、まさにコミュニケーションとテクノロジーの折り上げた集大成でもある。しかし、その情報社会において生きることが、深刻な格差や社会問題を引き起こすこともある。それが生まれる理由も、さらには解決のすべも、テクノロジーが握っているのである。 この授業では、情報社会におけるコミュニケーションとテクノロジーの基礎理論を学ぶとともに、その本質に、２つの面から迫っていきたい。一つが「社会的マイノリティにおけるコミュニケーション」である。もうひとつが、「学習・教育とテクノロジー= COVID-19下におけるLearning Crisis」である。双方を理解することで、現代の情報社会におけるコミュニケーションとテクノロジー、そして「学び考えること」の本質に迫りたい。",
+      "objectives": "コミュニケーションとテクノロジーの理論や具体例について学び、コミュニケーションとテクノロジーを社会的に考えられるようになり、自らが「学び考えること」の意味を理解する。",
+      "syllabus_ids": [
+        "428521"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コミュニケーションとマスメディア",
+      "name": "コミュニケーションとマスメディア",
+      "normalized_name": "コミュニケーションとマスメディア",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "柴田 邦臣"
+      ],
+      "description": "この授業のタイトルは、コミュニケーションとマスメディアとなっている。もちろんマスメディアに関する知識も取り扱うが、「マスメディア」というカテゴリーは、やや古いものであると言わざるをえない。実際のところ、私たちが日常使用しているSNSは極めてパーソナルなメディアだが、良い意味でも悪い意味でもバズると世界全体に拡散するマスメディア的な性格を持っている。現代の情報社会において、マスメディアかどうかという括り方は的確とはいえない。私たちにとって重要なのは、情報社会において、メディアというテクノロジーが、どのようなコミュニケーションを、そして主体をもたらすのかという、本質的な問いなのである。 そのためこの授業は、メディア全体を利用者の立場から広く再考するという意識のもとにおこなわれる。より具体的には、前半でマスメディアの歴史的展開を学びつつ、後半では実際の社会におけるメディアにとってのインクルージョンを「Closed Caption」を題材に学ぶ。最後に社会にとってのマス＝公共性を支えるメディアについて考えたい。",
+      "objectives": "基礎理論としてのマスメディアおよびメディアそのものについて学び、コミュニケーションとメディアに求められるリテラシーを社会的に考えられるようになる。",
+      "syllabus_ids": [
+        "428501"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コミュニケーションと文化",
+      "name": "コミュニケーションと文化",
+      "normalized_name": "コミュニケーションと文化",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】文化（選択必修④・2単位）"
+      ],
+      "instructors": [
+        "柴田 邦臣"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 私たちにとってコミュニケーションとは、まさに「空気のようなもの」である。不可視だが不可欠…、誰もコミュニケーションなしには生存していくことができない。そのようなものだからこそ、私たちが日々生きて、築き上げてきた「文化」そのものの土壌になっているともいえる。 「コミュニケーションの数だけ文化がある」。それはすなわち、社会における多様性の根源である。しかしながら、そのような「コミュニケーション」は、空気のような存在だからこそ、なかなか理解されにくい。この授業では、「空気のように不可視で不可欠」なものを、私たちの多様性の根源として理解し直すために、２つの極めて極端な例から考えるという「工夫」をしてみたいと思う。ひとつは、それが、失われかねない危機＝大震災におけるコミュニケーション、という問題である。もうひとつは、日々のコミュニケーションから阻害されかねないという、社会的マイノリティにおける文化、という問題である。 空気そのもの揺らぎ、というところに注目すると、不可欠だが不可視というコミュニケーションと文化の関係を本質的に理解することができるだろう。",
+      "objectives": "コミュニケーションと文化の理論や具体例について学び、コミュニケーションと文化を社会的に考えられるようになり、自らが社会の多様性の担い手であることの意味を理解する。",
+      "syllabus_ids": [
+        "428541"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コンテンツデザイン概論",
+      "name": "コンテンツデザイン概論",
+      "normalized_name": "コンテンツデザイン概論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コンテンツビジネス",
+      "name": "コンテンツビジネス",
+      "normalized_name": "コンテンツビジネス",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "山口 浩"
+      ],
+      "description": "さまざまなメディア上で流通するアニメ、映画、ゲーム、音楽その他、日本のコンテンツは、国内外から注目を集めています。本科目では、これらのコンテンツを作る側、すなわち企業やその他の担い手たちに注目して、コンテンツを作り、伝える活動をビジネスの視点でとらえつつ、経営学分野の基礎的な概念を学びます。 また、コンテンツビジネスと関連のある法制度や政策、技術や文化・歴史などを取り上げ、これらの要因とコンテンツビジネスがどのように関係しているかを考察し、併せて、このビジネスの影響力の裾野の広がりを概観してその意義を考えます。 この科目は、SDGsの目標8［経済成長と雇用］目標9［インフラ、産業化、イノベーション］目標12［持続可能な消費と生産］に関連する科目です。 「オンライン（ハイブリッド）」という授業形式は、対面授業を行わないという意味ではありません。対面授業とオンライン授業を組み合わせて行います。明示されない限り対面授業とし、オンライン授業は事前に予告し、ストリーミング配信もしくはオンデマンド配信で行います（ただし諸事情により、対面授業とオンライン授業を入れ替えることがあるかもしれません）。対面授業、及びリアルタイム配信授業の模様は録画し、事後に配信します。 理解度を確認するため、授業時間中に原則として毎回小テストもしくは／及び課題を行います。事後に録画を見て受けることもできますが、得点は下がります。オンデマンド配信授業回の小テスト・課題は受験可能期間を別途設定します。 機会があれば、外部からゲスト講師を招く可能性があります。その際はあらかじめ通知します。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の卒業認定・学位授与の方針の(DP2) 「幅広い教養、多様性の理解と尊重」(DP3) 「情報分析力と問題解決力」に深く関連し、これを通じて(DP5)「専門分野の知識・技能の活用力」の醸成を図るものです。コンテンツビジネスやその構造を概括的に理解すること、及び、これを題材として、メディアを理解するうえで欠かせない経営学的なものの考え方の基礎を身につけることを目標とします。",
+      "syllabus_ids": [
+        "416101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コンピュータグラフィックス",
+      "name": "コンピュータグラフィックス",
+      "normalized_name": "コンピュータグラフィックス",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "藤代 一成"
+      ],
+      "description": "人間が取り扱う情報の8割以上は視覚であるといわれている．したがって，メディアインフォマティクスにおいて，ビジュアルコンピューティングは必要不可欠な技術である．なかでも本講義では，二次元・三次元の画像合成技術―コンピュータグラフィックス（CG）に焦点を合わせ，基礎から講述する．",
+      "objectives": "画像情報教育振興協会が主宰するCGエンジニア検定ベーシックに合格できる程度に，CGの基礎的知識を習得する．また，レイトレーシングソフトウェアPOV-Rayを用いて簡単なCG作品がつくれるようになる．",
+      "syllabus_ids": [
+        "430601"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コンピュータワークショップi",
+      "name": "コンピュータワークショップⅠ",
+      "normalized_name": "コンピュータワークショップi",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コンピュータワークショップii",
+      "name": "コンピュータワークショップⅡ",
+      "normalized_name": "コンピュータワークショップii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "青柳 西蔵"
+      ],
+      "description": "本講義では、3次元コンピュータグラフィックス(3DCG)を使ったインタラクティブなアプリケーションの代表例である3Dゲームを開発する体験を通して、3DCGモデリングやプログラミングの基礎な技術を学習する。特に、知識を学ぶだけでなく、実際に手を動かしてアプリケーションを開発することで、将来的にどのような職種・分野に進んでも必要となる、自らが企画・設計した物を具体化するという過程を体験する。 また開発したゲームを互いにプレイすることで、他者のフィードバックを反映した開発の練習をする。",
+      "objectives": "3DCGモデリングや3DCGを使ったプログラミングの基本的な知識・技術を身につける。 身につけた知識・技術を用いて、自ら企画・設計物を具体化する過程を体験する。",
+      "syllabus_ids": [
+        "428301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コンピュータワークショップiii",
+      "name": "コンピュータワークショップⅢ",
+      "normalized_name": "コンピュータワークショップiii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "明田 守正"
+      ],
+      "description": "コンピューター上で特定の問題に対する一般的な解決策を、自らの考え方で論理的に実現する手法であるプログラミングの概念を習得する。情報機器が機能する根本的な仕組みを理解し体得することで、情報社会における現場対応力を高める。具体的には、高度なグラフィックス生成のC++フレームワーク、openFrameworksを活用する実習である。",
+      "objectives": "自らが設定した問題を解決するためにプログラミング言語を活用する素養を身に付ける。",
+      "syllabus_ids": [
+        "428001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:コンピュータワークショップiv",
+      "name": "コンピュータワークショップⅣ",
+      "normalized_name": "コンピュータワークショップiv",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:スクリーン・カルチャー",
+      "name": "スクリーン・カルチャー",
+      "normalized_name": "スクリーン・カルチャー",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "テヅカ ヨシハル"
+      ],
+      "description": "映画・映像文化とグローバル化、そしてアートとしての映画の現在の課題についての講義です。 映画・映像を介して「西洋・近代・資本主義」とそれに伴うライフスタイルは西欧諸国にも広がり、世界的な文化変容をもたらしてきました。 この講義では、アドルノ/ホーケイマーの「文化産業」論とウォルター・ ベンヤミンの「複製技術時代の芸術」論によって提起された議論 ー 映画を代表とするポピュラー・カルチャーは大衆を資本主義の家畜として飼いならす麻薬か、あるいは能動的な主体として民衆を覚醒し新たな社会的現実を構成する契機となり得るものか（娯楽映画vs芸術映画） ー を出発点として、映画・映像文化および産業の現在と、アートとしての映画・映像についての可能性について概説します。 メディア＆カルチュラル・スタディーズ(メディア文化研究)の基本理論、特に映画学理論を中心に紹介し、戦後から現在にいたる日本映画産業の国際化・グローバル化の過程を実証的に分析したうえで、前衛的な芸術・社会実践としての映画・映像の課題について議論をしたいとお思います。",
+      "objectives": "文化のグローバル化において映像（映画・テレビ）が果たした政治・経済・社会的な役割を理解したうえで、現在の資本主義市場経済におけるアートの意味を批判的に考える基本的な教養を身につける。",
+      "syllabus_ids": [
+        "435011"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ソフトウェア設計",
+      "name": "ソフトウェア設計",
+      "normalized_name": "ソフトウェア設計",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "小林 透"
+      ],
+      "description": "本授業では、ソフトウェア開発の上流工程である要求分析に焦点を当てる。要求分析においては、顧客の真の要求を把握し、それを言語化する必要がある。そこで、本授業では、顧客から要求を引き出すコミュニケーション手法、要求をモデル化（仕様化）する手法を学ぶ。顧客の要求を分析し、それを仕様化するスキルは、IT業界のみならず、すべての職域において必要とされる能力である。授業では、講師が提示する具体的課題を個人ワーク、グループワークにより実施し議論することで、関連知識の習得、定着を図るだけでなく、社会人として必須の素養であるコミュニケーション能力、プレゼンテーション能力の向上を図る。",
+      "objectives": "顧客から高い信頼を得られるSE（System Engineer）として、必要最低限の知識と実践的スキルの習得を目指す。具体的には、以下を目指す。 ・顧客から真の要求を引き出すコミュニケーションができるようになる ・顧客の要求を要件定義書として言語化できるようになる ・要件定義書から外部設計書、内部設計書が書けるようになる ・全体を通して、オブジェクト指向に基づく並列分散型ソフトウェアシステムの設計ができるようになる。",
+      "syllabus_ids": [
+        "435661"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ソーシャルコンピューティング概論",
+      "name": "ソーシャルコンピューティング概論",
+      "normalized_name": "ソーシャルコンピューティング概論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "吉田 尚史"
+      ],
+      "description": "情報システムのみならず人間の社会的つながりや共有を実現するコンピュータシステムの利用形態のことを，ソーシャルコンピューティングという．従来の情報分野ではコンピュータそのものやデータそのものが教育や研究の対象であったが，ソーシャルコンピューティングは，対象を利用する人間の社会にも広げた，新しい概念である．ソーシャルコンピューティングはすでに，SNS（ソーシャル・ネットワーキング・システム）やオンライン百科事典をはじめとして社会の多くの人に利用されており，社会の舵取りとなり得る大きな影響力を持つ．この授業では，ソーシャルコンピューティングとは何かについて，理論と実践の両面からその本質に迫る．",
+      "objectives": "ソーシャルコンピューティングの体系的な理解と仕組みを理解し，理解して使うことの重要性を修得する．",
+      "syllabus_ids": [
+        "430301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ソーシャルメディア論",
+      "name": "ソーシャルメディア論",
+      "normalized_name": "ソーシャルメディア論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "山口 浩"
+      ],
+      "description": "現代社会に深く浸透したソーシャルメディアは、今や個人間のコミュニケーションだけでなく、世界の政治や経済をも動かす大きな影響力を持つに至りました。この科目は、ソーシャルメディアを学ぶとともに、ソーシャルメディアを通じて現代社会を広く見渡すものです。 この科目は、SDGs の目標9［インフラ、産業化、イノベーション］に関連する科目です。 「オンライン（ハイブリッド）」という授業形式は、対面授業を行わないという意味ではありません。対面授業とオンライン授業を組み合わせて行います。明示されない限り対面授業とし、オンライン授業は事前に予告し、ストリーミング配信もしくはオンデマンド配信で行います（ただし諸事情により、対面授業とオンライン授業を入れ替えることがあるかもしれません）。対面授業、及びリアルタイム配信授業の模様は録画し、事後に配信します。 理解度を確認するため、授業時間中に原則として毎回小テストもしくは／及び課題を行います。事後に録画を見て受けることもできますが、得点は下がります。オンデマンド配信授業回の小テストは受験可能期間を別途設定します。 状況に応じ、外部からゲスト講師を招く可能性があります。その際はあらかじめ通知します。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の卒業認定・学位授与の方針の(DP5)「専門分野の知識・技能の活用力」に深く関連し、これを通じて(DP3) 「情報分析力と問題解決力」の醸成を図るものです。ソーシャルメディアのしくみや性質、そこで起きる人間の交流が社会や文化にもたらす影響、その中で私たちがどのようにしていけばよいのかについて、必要最低限の知識とともに、自ら考えを深めていくための機会とツールを得ることを目標とします。",
+      "syllabus_ids": [
+        "437901"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ダイレクトマーケティング",
+      "name": "ダイレクトマーケティング",
+      "normalized_name": "ダイレクトマーケティング",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:データサイエンス分析実習",
+      "name": "データサイエンス分析実習",
+      "normalized_name": "データサイエンス分析実習",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "青柳 西蔵",
+        "梅田 道生",
+        "絹川 真哉",
+        "服部 哲",
+        "平井 辰典",
+        "吉田 尚史"
+      ],
+      "description": "データサイエンスとはコンピューターサイエンスと統計学を融合させ、現実の様々な課題解決につながる知見を与えるための新しい学問領域である。インターネットにより種々のデータ、しかもビックデータと呼ばれる膨大なデータが利用可能になってきたことから、メディア産業だけではなく、あらゆる産業においてその重要性が増している。本科目では、コンピューターサイエンスを専門とする教員と統計分析を専門とする教員によるオムニバス授業および実習により、データサイエンスの分析手法の基礎を身に着ける。",
+      "objectives": "本授業は複数教員によるオムニバス授業であるが、分析ツールは授業を通してPythonを用いる。授業の第1段階はPythonの操作やデータ収集・データセット構築など、データサイエンス分析を行うための基礎を身に着ける。第2段階は統計手法によるデータ分析を学び、第3段階においてデータマイニングやディープラーニングなどコンピューターサイエンスにおけるデータ分析を学ぶ。これら3段階での学びを通じ、データサイエンスの分野におけるデファクトスタンダードとなっているPythonに習熟し、データ分析実務において即戦力となることが目標である。",
+      "syllabus_ids": [
+        "432561"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:データ構造とアルゴリズム",
+      "name": "データ構造とアルゴリズム",
+      "normalized_name": "データ構造とアルゴリズム",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "小林 透"
+      ],
+      "description": "AI世代を生きる我々にとって、その仕組みを知ることは、大きなアドバンテージとなる。本授業では、AIを構成する基本的仕組みであるデータ構造とアルゴリズムに関する事項を学ぶ。データ構造とは、扱いやすいように関連付けたデータの集まりのことであり、アルゴリズムとは、問題解決のための機械的な処理手順のことである。配列とリスト、スタックとキューなどのデータ構造の実現方法と、データ構造に対する要素の挿入や削除などの基本操作について習熟する。また、ソートなどの基本的なアルゴリズムの特徴を計算量の観点から学ぶ。",
+      "objectives": "基本的なデータ構造とアルゴリズムについて説明できるようになる。実行効率の良いアルゴリズムの設計技法を習得する。目的に応じてPythonやJavaScript等の複数のプログラミング言語を用いて、効率の良いアルゴリズムを実装できるようになる。",
+      "syllabus_ids": [
+        "435691"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:データ解析法入門",
+      "name": "データ解析法入門",
+      "normalized_name": "データ解析法入門",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "廣瀬 毅士"
+      ],
+      "description": "さまざまな施策の立案には正しい現状認識が前提となるが、そのためには適切な情報が必要である。しかしそれらの情報は自然に存在するのではなく、社会についてのデータを分析することによって得られる。この授業では社会調査のミクロデータを素材にしてPCを用いた集計方法を実践的に学び、社会について把握するための基本的なデータ分析手法について学ぶ。",
+      "objectives": "実際の社会調査データを用いて、自ら仮説を立ててデータ分析を通じた検証ができるようになることを目標とする。Excelの機能を用いて基本的な統計量を計算することはもちろん、統計学によって社会や集団についての仮説を検証するための理論と方法を学ぶ。",
+      "syllabus_ids": [
+        "432201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ドキュメンタリーの視線と実践",
+      "name": "ドキュメンタリーの視線と実践",
+      "normalized_name": "ドキュメンタリーの視線と実践",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "テヅカ ヨシハル"
+      ],
+      "description": "ドキュメンタリー映画における「真実」とは何か？ ドキュメンタリーとフィクションの違いとは？ ドキュメンタリーに客観性はどの程度必要か？ さまざまなドキュメンタリー映画を鑑賞して、ディスカッションを行います。 上映作品例： Don't Look Back-ボブ・ディラン(1967) ペネバーガー カート＆コートニー：カート・コバーン（1998）ブルームフィールド ゆきゆきて神軍（1985）原一男 新しい神様（1999）土屋豊",
+      "objectives": "携帯カメラや映像編集技術が身近なものになった今、ドキュメンタリー映画はある意味誰にでも作れるものになりました。 ドキュメンタリー映画とは何なのかを考え、後期の「ドキュメンタリー制作演習」に備えるための授業です",
+      "syllabus_ids": [
+        "436411"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ドキュメンタリー制作演習",
+      "name": "ドキュメンタリー制作演習",
+      "normalized_name": "ドキュメンタリー制作演習",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "テヅカ ヨシハル"
+      ],
+      "description": "ドキュメンタリー映像制作の演習です。多くの学生にとって、動画撮影や映像制作はすでに身近なものだと思いますが、初めての人も歓迎します。学生各自の生活圏において、身近なテーマと撮影対象を見つけ、映像作品を制作します。 カメラを持つこと、撮影対象に関わることによって、「私」がいかに他者、そして社会との接点を見つけていくのか？「私」そして「他者」を記録し映像作品をつくるとはどういうことなのかを各自考察し、社会的実践としての私的映像制作を目指します。",
+      "objectives": "学期末までに学生は各自短編ドキュメンタリー映像作品を制作します。",
+      "syllabus_ids": [
+        "436511"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ヒューマンインタフェース",
+      "name": "ヒューマンインタフェース",
+      "normalized_name": "ヒューマンインタフェース",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "山田 和佳"
+      ],
+      "description": "ヒューマンインタフェースとは，ヒトと人工物（道具・製品・環境・ソフトウェアなど）との間，あるいはヒトと他者（ヒト，社会）との間をデザインし，より良い関係を実現する技術である（ヒューマンコンピュータインタラクションと呼ばれている分野も含む）．この講義では，コンピュータや情報機器，それに電気を使わないローテクな道具も含めた様々なモノに対してユーザであるヒトがどのように反応し，思考するかの実例を検討しながら，目指すべきデザインとその実現手法について学習する．講義形式の学習に加えて，実習形式の演習として，実在するインタフェースを分析したり，受講生自身がインタフェースやインタラクションをデザインしたりする課題に取り組む．",
+      "objectives": "ヒューマンインタフェースの基礎を学び，ヒトと人工物・他者の関係をデザインする方法論を理解し，自身の生活に役立てる見通しを獲得することが目標である．",
+      "syllabus_ids": [
+        "417211"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ファイナンスと経営学i",
+      "name": "ファイナンスと経営学Ｉ",
+      "normalized_name": "ファイナンスと経営学i",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "山口 浩"
+      ],
+      "description": "この科目は、後期の「ファイナンスと経営学II」と合わせて、メディア企業の行動を理解するのに不可欠な、企業をめぐるお金の流れやそのしくみ、及び、企業や事業、株式や債券、投資プロジェクトなどをどのように評価するのか、そしてそれらが企業経営上どのような意義を持つのかなどに関する基礎的な内容を扱います。事前に指定されたテキストや資料等を熟読し、動画を見たうえで、講義を聞くとともに、実際に調べ、計算し、書くといった実習を行います。 題材として、コンテンツ企業、メディア企業の事例を積極的に用います。 この科目は、後期の「ファイナンスと経営学II」とのセットとして考えています。進行状況などにより、「ファイナンスと経営学II」との間で内容の調整を行うこともあります。履修登録システムの関係上、この科目の単位が取得できなかった場合でも、「ファイナンスと経営学II」の履修自体はできますが、この科目で学んだ内容を前提としますので、その場合は自習により追い付いてください。 この科目は、SDGsの目標9［インフラ、産業化、イノベーション］に関連する科目です。 授業は原則として対面の講義形式で行いますが、そのうち一部をリアルタイム配信もしくはオンデマンド配信によるオンライン授業で行う可能性があります（事前に予告します。ただし諸事情により、対面授業とオンライン授業を入れ替えることがあるかもしれません。また、実習等の内容を変更することがあります）。 対面授業、及びリアルタイム配信授業の模様は録画し、事後に配信します。 理解度を確認するため、授業時間中に小テストもしくは／及び課題を行います。事後に録画を見て受けることもできますが、得点は下がります。オンデマンド配信授業回の小テストは受験可能期間を別途設定します。 状況に応じ、外部からゲスト講師を招く可能性があります。その際はあらかじめ通知します。 授業の方式に関わらず、質問や意見を歓迎し成績に反映します。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の教育課程編成・実施の方針の3及び卒業認定・学位授与の方針の(DP5)専門分野の知識・技能の活用力に深く関連し、これを通じて卒業認定・学位授与の方針の(DP3) 情報分析力と問題解決力の醸成を図るものです。 企業の基本的な財務構造やその分析、主な資金調達手段の特徴、現在価値の考え方やリスクの概念、など、ファイナンスの基礎的な考え方を理解し、簡単な分析を行える状態になることを目標とします。",
+      "syllabus_ids": [
+        "431811"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ファイナンスと経営学ii",
+      "name": "ファイナンスと経営学ＩＩ",
+      "normalized_name": "ファイナンスと経営学ii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "山口 浩"
+      ],
+      "description": "この科目は、前期の「ファイナンスと経営学I」と合わせて、企業をめぐるお金の流れやそのしくみ、及び、企業や事業、株式や債券、投資プロジェクトやデリバティブなどをどのように評価するのか、そしてそれらが企業経営上どのような意義を持つのかなどに関する基礎的な内容を扱います。事前に指定されたテキストや資料等を熟読し、動画を見たうえで、講義を聞くとともに、実際に調べ、計算し、書くといった実習を行います。 題材として、コンテンツ企業、メディア企業の事例を積極的に用います。 この科目は、前期の「ファイナンスと経営学I」とのセットとして考えています。進行状況などにより、「ファイナンスと経営学I」との間で内容の調整を行うこともあります。履修登録システムの関係上、「ファイナンスと経営学I」の単位が取得できなかった場合でも、この科目の履修自体はできますが、「ファイナンスと経営学I」で学んだ内容を前提としますので、履修をお勧めしません。 この科目は、SDGsの目標9［インフラ、産業化、イノベーション］に関連する科目です。 授業は原則として対面の講義形式で行いますが、そのうち一部をリアルタイム配信もしくはオンデマンド配信によるオンライン授業で行う可能性があります（事前に予告します。ただし諸事情により、対面授業とオンライン授業を入れ替えることがあるかもしれません。その場合、実習等の内容を変更することがあります）。 対面授業、及びリアルタイム配信授業の模様は録画し、事後に配信します。 理解度を確認するため、授業時間中に小テストもしくは／及び課題を行います。事後に録画を見て受けることもできますが、得点は下がります。オンデマンド配信授業回の小テストは受験可能期間を別途設定します。 状況に応じ、外部からゲスト講師を招く可能性があります。その際はあらかじめ通知します。 授業の方式に関わらず、質問や意見を歓迎し成績に反映します。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の教育課程編成・実施の方針の3及び卒業認定・学位授与の方針の(DP5)専門分野の知識・技能の活用力に深く関連し、これを通じて卒業認定・学位授与の方針の(DP3) 情報分析力と問題解決力の醸成を図るものです。 前期の「ファイナンスと経営学I」をふまえた上で、オプションを含むデリバティブやファンド形式の資金調達、日米のコンテンツビジネスで使われる資金調達などを理解し、最終的に経営学の一部としてのファイナンスの位置づけを理解することを目標とします。",
+      "syllabus_ids": [
+        "431911"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:プログラミング基礎",
+      "name": "プログラミング基礎",
+      "normalized_name": "プログラミング基礎",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】情報（選択必修③・2単位）"
+      ],
+      "instructors": [
+        "服部 哲"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 プログラミングに対する基礎的な素養を持つことは、デジタル社会を生きる私たちにとって欠かすことができないものであろう。本科目では、人工知能（AI）やデータサイエンスの分野で利用されることが多いプログラミング言語「Python」により、プログラミングの基礎を学ぶ。実際にコンピュータプログラムを入力・実行することによって、プログラミングに対する基礎的素養を定着させる。したがってこの授業は、【講義】と【実習】が中心となる。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の学位授与の方針DP2とDP3に関連する。 本科目では、Pythonを通して、プログラミングの基本事項を理解することができる。",
+      "syllabus_ids": [
+        "432551"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ポリティカル・サイエンス入門",
+      "name": "ポリティカル・サイエンス入門",
+      "normalized_name": "ポリティカル・サイエンス入門",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】法律・政治・国際関係（選択必修①・4単位）"
+      ],
+      "instructors": [
+        "梅田 道生"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 本授業では現代の先進国における「民主的な政治制度」について理解を深めることをその目的とします。特に他の政治制度とどのように異なっているのか、歴史的にどのようにして生まれ、過去から現在にいたるまでにどのように変容してきたのか、またこれと国際環境、経済や社会、思想との相互作用について学びます。 授業は講義形式で実施しますが、担当教員は毎回提出するリアクションペーパーで授業への質問等を受け付け、こちらに対して次回の授業の冒頭で回答します。また授業内で担当教員が質問を行い、周囲の受講者と短時間議論した上で答える場も設ける予定です。",
+      "objectives": "1）「政治」および「国家」とは何なのかについて考える 2） 現代の先進国における「民主的な政治制度」の特徴について理解する 3） 近現代の国家システムの特徴について理解する",
+      "syllabus_ids": [
+        "435511"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:マクロ経済分析基礎",
+      "name": "マクロ経済分析基礎",
+      "normalized_name": "マクロ経済分析基礎",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】経済・経営（選択必修②・4単位）"
+      ],
+      "instructors": [
+        "室 和伸"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 本授業では、国全体の経済を扱うマクロ経済学の基礎を学ぶ。GDP やインフレ、失業、経済成長、財政政策・金融政策、為替レートなど、現代経済で頻繁に登場する重要概念を体系的に理解することを目的とする。家計・企業・政府がどのように経済活動を行い、それがどのように国全体の所得・物価・雇用を決めるのか、そして景気変動がなぜ起こるのかを、基礎的なモデルを用いて学ぶ。 初学者でも無理なく「経済ニュースを自分で読み解く力」を身につけられる授業である。",
+      "objectives": "1. 基本概念の理解 ・GDP、経済成長率、失業率、物価指数など主要なマクロ経済指標の定義と意味を説明できる。 ・インフレ・デフレが起こるメカニズムとその経済的影響を理解できる。 ・貨幣の3つの機能および中央銀行の役割（金融政策を含む）を説明できる。 2. マクロモデルの理解と分析力 ・45度線モデルを用いて、総需要の変化が所得（GDP）をどのように決定するかを説明できる。 ・投資と利子率の関係を踏まえ、IS曲線の導出とその経済的意味を理解・解釈できる。 ・貨幣市場の分析（LM曲線）を行い、利子率がどのように決定されるかを説明できる。 ・IS–LMモデルを用いて、財政政策・金融政策が経済に与える効果を分析できる。 ・開放経済における為替レートの決定要因を説明できる。 ・各国の1人あたりGDPの違いを把握し、経済成長の要因を考察する。 3. 経済政策の理解 ・不況やインフレに対して、政府や中央銀行がどのような政策を行うべきかを、マクロ経済理論に基づいて説明できる。 ・財政政策・金融政策の効果とその限界を比較し、政策選択の意義を考察できる。 4. 社会・ニュースへの応用力 ・円高・円安、景気後退、物価上昇などの経済ニュースをマクロ経済学の観点から説明できる。 ・マクロ経済データを読み取り、現実の経済状況を評価できる。 5. 論理的思考能力・問題解決能力 ・マクロ経済の基本的メカニズムを理論的に理解し、それを文章や図を用いて論理的に説明できる。 ・簡単な計算問題やグラフ問題を通じて、経済現象を数量的に把握する能力を身につける。",
+      "syllabus_ids": [
+        "432001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:マスメディアと政治",
+      "name": "マスメディアと政治",
+      "normalized_name": "マスメディアと政治",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】法律・政治・国際関係（選択必修①・4単位）"
+      ],
+      "instructors": [
+        "梅田 道生"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 本授業では、特に日本におけるマスメディアと政治の関わりについての理解を深めることをその目的とします。授業の前半ではマスメディアが政治報道を作成する過程や、これに対する内的/外的制約について扱います。後半では、マスメディアの政治報道の「対象」となるだけでは無くこの利用を試みる政治家、および報道の受け手となる有権者の持つ能力について扱います。 授業は講義形式で実施しますが、担当教員は毎回提出するリアクションペーパーで授業への質問等を受け付け、こちらに対して次回の授業の冒頭で回答します。また授業内で担当教員が質問を行い、周囲の受講者と短時間議論した上で答える場も設ける予定です。",
+      "objectives": "1) マスメディアが政治報道を作成する過程、およびこれに対する内的/外的な制約とその変化について理解する。 2) 近年の政治家や政権の浮沈に対してマスメディアが与える影響、またこれを踏まえた政治家のマスメディア戦略を理解する。 3) 有権者に対してマスメディアが与える影響、また有権者の持つ政治的能力について理解する。",
+      "syllabus_ids": [
+        "435611"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:マーケティングコミュニケーション",
+      "name": "マーケティングコミュニケーション",
+      "normalized_name": "マーケティングコミュニケーション",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "朴 正洙"
+      ],
+      "description": "・マーケティング・コミュニケーションは企業のマーケティング活動を顧客とのコミュニケーションの側面という企業戦略だけではなく、経済・社会・文化などにも大きく影響を及ぼしている。本講義では、マーケティング・コミュニケーションに関する理論的な話と、受講生が日常生活で接しているマーケティング・コミュニケーションを中心とするケースを織り交ぜながら展開する。",
+      "objectives": "１．企業活動におけるマーケティング・コミュニケーションの重要性を理解する。 ２．マーケティング・コミュニケーションに関する基本的な知識を身につける。 ３．実際展開されているマーケティング・コミュニケーション戦略の巧拙を見る目を養う。",
+      "syllabus_ids": [
+        "431511"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:マーケティングリサーチ入門",
+      "name": "マーケティングリサーチ入門",
+      "normalized_name": "マーケティングリサーチ入門",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "朴 正洙"
+      ],
+      "description": "・マーケティングリサーチとは、マーケティング戦略におけるあらゆる問題を識別、把握、解決するために必要な情報を探索・収集して分析することである。従って、市場分析や、STP（セグメンテーション、ターゲティング、ポジショニング）戦略などのマーケティング戦略を策定するために、市場環境分析、消費者調査、広告調査といったものも含まれることになる。本講義では、マーケティングリサーチの基本概念から、質問紙作成、データ収集、統計分析、そして報告書作成に至る一連のマーケティングリサーチプロセスを体系的に考察することによって、マーケティングリサーチに対する理解を深めることを目的とする。",
+      "objectives": "１．企業活動におけるマーケティングリサーチの重要性を理解する。 ２．マーケティングリサーチに関する基本的な知識を身につける。 ３．マーケティングデータを利用した分析方法を理解する。",
+      "syllabus_ids": [
+        "431401"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:ミクロ経済分析基礎",
+      "name": "ミクロ経済分析基礎",
+      "normalized_name": "ミクロ経済分析基礎",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】経済・経営（選択必修②・4単位）"
+      ],
+      "instructors": [
+        "絹川 真哉"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 情報通信、メディア・コンテンツ等の産業構造や企業行動、そしてそれら産業と関わりの深い制度・政策の理解に不可欠なミクロ経済学の基礎を学ぶ。授業は講義と演習から構成される。授業に出席し、実際に自分で問題を解いてみることが重要で、解けなかった場合には解けるようになるまで繰り返し取り組むこと、そして、分からないことは質問する積極性が求められる。",
+      "objectives": "ミクロ経済学は経済学だけではなく、経営学や政治学など他の社会科学にも応用される重要な理論であり、本科目は、グローバル・メディア・スタディーズ学部の卒業認定・学位授与の方針（DP2）2「幅広い教養と専門知識」の基礎を養う。主な到達目標は、財やサービスの「市場メカニズム」について理解することである。本授業の履修により、市場参加者である消費者と供給者の行動、完全競争市場の仕組み、完全競争市場が機能しない要因、機能しない場合の損失等について学んだ上で、通信通信やメディア・コンテンツ産業などに関する規制や知的財産権制度の機能について理解を深めることができる。さらに、ミクロ経済学の理論は数学によって構築されているため、文部科学省が推進するSTEAM（Science, Technology, Engineering, Arts, Mathematics）教育の一環として、数理的思考力を実社会での問題発見・解決に生かす力を養うことも目標とする。",
+      "syllabus_ids": [
+        "417301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディアとセキュリティ",
+      "name": "メディアとセキュリティ",
+      "normalized_name": "メディアとセキュリティ",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】情報（選択必修③・2単位）"
+      ],
+      "instructors": [
+        "小林 透"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 本講義は、グローバルに展開されるメディア産業を取り巻く情報セキュリティの基本的な考え方と実践的視点を学ぶ科目である。 SNS、ニュースメディア、動画配信、プラットフォームビジネスなどの分野では、サイバー攻撃、情報漏えい、フェイクニュース、プライバシー侵害といったリスクが国境を越えて発生している。本講義では、こうした課題を技術的側面だけでなく、ビジネス、組織、法制度、国際的視点から理解する。 将来、メディア分野で活躍する人材として、セキュリティを「守るためのコスト」ではなく、「信頼と価値を生み出す戦略資源」として活用できる力の育成を目指す。",
+      "objectives": "本講義を通じて、受講生は以下を達成することを目標とする。 1.メディア分野における情報セキュリティの重要性を説明できる 2.サイバー攻撃や情報リスクの基本構造を理解できる 3.セキュリティとビジネス価値・競争力の関係を説明できる 4.グローバルな法制度・倫理・社会的影響を理解できる 5.メディア分野において「守り」と「攻め」の両面からセキュリティを考えられる",
+      "syllabus_ids": [
+        "437301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディアとデータベース",
+      "name": "メディアとデータベース",
+      "normalized_name": "メディアとデータベース",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "吉田 尚史"
+      ],
+      "description": "現代社会では、インターネットや情報機器、測定機器の発展・普及により、人々の日々の生活が膨大な情報を生成し、コンピュータの管理の元で保存され、サービスを改善したり、公衆の利益のために使われたりする。そのため、情報をコンピュータを用いて活用するための技術、データベースの重要性は計り知れない。本講義では、データベースの基礎概念を学ぶ。次に、現代社会における代表的なデータベース技術であるリレーショナルデータベースの概念、設計、データの登録と検索の方法を学ぶ。さらにそれを用いたアプリケーションソフトウェア開発の実習も実施する。加えて、マルチメディア情報を格納するデータベースや、近年利用の広がるNoSQL等の発展的な技術動向についても学習する。",
+      "objectives": "本講義の受講者は、将来的に技術者の立場でデータベースやそれを利用する情報システムを設計・開発する、あるいは利用者の立場でデータベースを利用して様々なデータを検索・利用することが予想される。本講義のねらいは、上記のような状況でデータベースを利用するための基礎的な知識・技術を習得することである。",
+      "syllabus_ids": [
+        "434101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディアと企業",
+      "name": "メディアと企業",
+      "normalized_name": "メディアと企業",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】経済・経営（選択必修②・4単位）"
+      ],
+      "instructors": [
+        "山口 浩"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 この科目では、テレビ、新聞、インターネット等の「メディア」と企業とのかかわりをおおまかにとらえます。企業はその事業目的を達成するため、メディアを通して情報やコンテンツを取り入れたり、メディアに対して情報やコンテンツを発信したり、また自らがメディアとなって情報やコンテンツの流通を媒介したりします。こうしたメディアをめぐる企業の活動の概況やその意義、社会の変化や新技術の開発などに伴う新たな動きを、経営学の考え方を通じて概括的に把握することにより、企業という視点からメディアを理解し、また逆にメディアという視点から企業を理解することをめざします。 この科目は、SDGs の目標8［経済成長と雇用］目標9［インフラ、産業化、イノベーション］目標12［持続可能な消費と生産］に関連する科目です。 授業の一部をリアルタイム配信もしくはオンデマンド配信によるオンライン授業形式で行います（オンライン授業は事前に予告します。ただし諸事情により、対面授業とオンライン授業を入れ替えることがあるかもしれません）。 対面授業、及びリアルタイム配信授業の模様は録画し、事後に配信します。 理解度を確認するため、授業時間中に原則として毎回小テストもしくは／及び課題を行います。事後に録画を見て受けることもできますが、得点は下がります。オンデマンド配信授業回の小テストは受験可能期間を別途設定します。 状況に応じ、外部からゲスト講師を招く可能性があります。その際はあらかじめ通知します。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の卒業認定・学位授与の方針の(DP2) 「幅広い教養、多様性の理解と尊重」(DP3) 「情報分析力と問題解決力」に深く関連し、これを通じて(DP5)「専門分野の知識・技能の活用力」の醸成を図るものです。メディアやメディアビジネスの構造を概括的に理解すること、及び、これを題材として、メディアを理解するうえで欠かせない経営学的なものの考え方の基礎を身につけることを目標とします。",
+      "syllabus_ids": [
+        "416301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディアイベント論",
+      "name": "メディアイベント論",
+      "normalized_name": "メディアイベント論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "高 媛"
+      ],
+      "description": "芸能人の結婚会見やスポーツの祭典など、現代社会にはメディアを通じて報道または創出されるさまざまなイベントが存在する。本授業では、具体的な事例を通じて、メディア・イベントの歴史や類型、メカニズムを学び、それらが国家の権力や消費社会の構造の中でどのように機能しているのかを考察する。本授業は講義形式で進める。",
+      "objectives": "本講義の基本的な目標は、日本と海外の実例を通してメディアとイベントの関係を読み解き、メディア・イベントの仕組みを理論的に考察し、メディアが持つ社会的機能への理解を深めることである。具体的には、以下の三点を重視する。 （１）歴史的文脈からメディア・イベントの変容について読み解く基礎力を養うこと。 （２）国家の権力と消費社会の構造の中で、メディア・イベントがいかに創出されてきたのかについて考察を深めること。 （３）日常生活における現在進行形のさまざまなメディア・イベントを受講者自身が振り返り、自らの考えを問い直すこと。",
+      "syllabus_ids": [
+        "435401"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディアテクノロジーと社会",
+      "name": "メディアテクノロジーと社会",
+      "normalized_name": "メディアテクノロジーと社会",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディアリテラシー",
+      "name": "メディアリテラシー",
+      "normalized_name": "メディアリテラシー",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "１年次",
+      "group_labels": [
+        "【専門教育（基礎1）】1年次必修（英語・リテラシー・情報基礎・経営）"
+      ],
+      "instructors": [
+        "勝野 正博"
+      ],
+      "description": "メディア・リテラシーは、一般的にメディアを批判的に理解し、実践的に活用する能力です。一方で、情報社会の変化に目を向けると、これまでの情報メディアのデジタル化に加えて、生成AI、ロボット、メタバースといった最先端の技術が台頭し、生活空間や社会構造そのものがメディア環境の変化＝メディア拡張を受けて再定義されていきます。 これらのメディアテクノロジーは、情報発信や受容の仕組みを変革し、私たちの生活や価値観に新しい課題と可能性をもたらしています。このような変化に対応するためには、従来のメディア理解を超えた新しいメディアリテラシーの探求が求められています。 本授業では、日々のメディア体験（新聞・雑誌記事、ラジオ・テレビ番組、検索エンジン、ソーシャルメディアなど）に基づき、メディアリテラシーの基本的な考え方から、メディア接触＝メディアの発信する情報を読み解く力（メディアの主体的・批判的受容）、メディア実践＝メディアを使いこなす力（メディアを用いた能動的表現）を身につけます。 その上で、メディア拡張＝生活のデジタル化・メディア化を所与のものとせずに、それを異化し（メディアインフラとして）自覚するような、創造的なリテラシーの在りようを学ぶことを目指します。",
+      "objectives": "（目的） 本授業では、グローバルメディアスタディーズ学部で学ぶために「メディアリテラシー」の重要性を認識し、基本的なメディアリテラシー（読み解く力、使いこなす力）を身につけます。その上で新たなメディア環境におけるリテラシーについて、創発的な学びに取り組むことが目的です。授業で出題される課題に積極的に取り組み、実践的な知識やスキルを互いに学び合いながら獲得し、今後カリキュラムに取り組む基礎的な力を養います。 （目標） ・メディア・リテラシーとは何か、説明できるようになる ・身の回りのメディアについて、その介在に気づき、批判的に読み解くことができる ・メディア上での表現のみならず、メディア自体のデザインについて、あるべき姿を構想できる",
+      "syllabus_ids": [
+        "406701"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディア・コミュニケーション概論",
+      "name": "メディア・コミュニケーション概論",
+      "normalized_name": "メディア・コミュニケーション概論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "西岡 洋子"
+      ],
+      "description": "コミュニケーションの基本的構造とメディアの役割について学び考察する。社会の様々な場面で異なる種類のコミュニケーションが行われ、それを実現するメディアが使われていることを理解する。 メディア産業の現状を知るためにゲストスピーカーを招く予定である（内容、講義日は、適宜調整する）。",
+      "objectives": "コミュニケーションの概念モデルを紹介したうえで、関わる人数によって異なるコミュニケーション（パーソナル、グループ、 マス、グローバル）と、それぞれで活用されるメディアについて説明して行く。その際、メディア間での競争や移り変わりについても検討する。 また、学生の間に関心が高いが、混同されることが多い、パブリック・リレーションと広告について違いを理解する。 この授業は、コミュニケーションとメディアを初めて学ぶ学生を対象にしている。コミュニケーションの基本構造やメディアの役割を知ることで、コミュニケーションやメディアを分析する際の基礎的視座を得ることができる。また、社会の様々な場面で、コミュニケーションが行われ、メディアが活用されていることを知ることで、コミュニケーションとメディアの社会における重要性について理解を深めることができ、また、今後、研究対象としていきたいコミュニケーションやメディアについて検討する良い機会となる。",
+      "syllabus_ids": [
+        "427501"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディア制度論",
+      "name": "メディア制度論",
+      "normalized_name": "メディア制度論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "西岡 洋子"
+      ],
+      "description": "通信およぴ放送事業は、情報を伝達するためにネットワーク状の設備を利用してサービスを提供する産業である。これは、公益事業であると位置付けられており、様々な規制を受けている。本講義では、ネットワーク産業としての産業の特徴を示したうえで、我が国の通信及び放送の市場および政策について学ぶ。 授業は講義形式で行う。 ゲストスピーカーをお招きし、現場経験に根ざしたお話を伺う機会を設ける予定である。",
+      "objectives": "通信および放送産業のネットワーク産業としての特徴を経済学の概念を利用して説明したうえで、それぞれの市場の特徴と展開、政策や今後の課題などを歴史的説明を交えながら行う。 通信及び放送の事業の特徴、我が国の市場及び政策の特徴を知ることができる。政府の各種資料などを利用することで、情報通信産業に関する情報収集に役立つ基礎知識を身につける。",
+      "syllabus_ids": [
+        "427811"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディア文化論",
+      "name": "メディア文化論",
+      "normalized_name": "メディア文化論",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】文化（選択必修④・2単位）"
+      ],
+      "instructors": [
+        "高 媛"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 私たちが普段何気なく暮らしている社会において、メディアはどのような「位置」を占めているのだろうか。本授業では、多言語・多ジャンルの映像資料を活用し、メディアに媒介された多様な文化現象を手がかりとして、メディアと文化がどのような関係性を持ちながら変容してきたかを考察する。授業は講義形式で進める。",
+      "objectives": "本講義の目標は、政治、家族、ジェンダー、年齢、人種、民族、国家、戦争、ファッションといった多様なテーマについて、日本および海外の具体的な事例を考察することを通じて、メディアと文化の関係を実践的に検討し、メディアが持つ社会的機能への理解を深めることである。具体的には、以下の三点を重視する。 （1）グローバルな視点から、メディアと文化の関係を読み解く基礎力を養うこと。 （2）社会に網の目のように遍在する微細な権力構造の中で、文化変容がいかに行われてきたかを考察すること。 （3）日常生活における現在進行形のメディア現象を受講者自身が振り返り、自らの考えを問い直すこと。",
+      "syllabus_ids": [
+        "417601"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディア法基礎",
+      "name": "メディア法基礎",
+      "normalized_name": "メディア法基礎",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】法律・政治・国際関係（選択必修①・4単位）"
+      ],
+      "instructors": [
+        "松前 恵環"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 コンピュータ技術の進歩やインターネットの普及など、近時の情報通信技術の目覚ましい発展、そしてそれに伴うメディアの変容は、私たちの生活に大きな利便性をもたらしている。しかしその一方で、例えば、インターネット上での名誉毀損的な表現の増加、プライバシーに関する情報の流布や青少年に有害な情報の氾濫、また、著作権侵害やサイバー犯罪といった、新たな法的課題も生じている。 本講義では、こうしたメディアの変容に伴って生じている新たな法的課題について、日常生活で遭遇する具体的な問題や実際の事例を題材に、学んでいく。",
+      "objectives": "私たちが日常接する身近なメディアには様々な法的課題が関わっていることを理解するとともに、情報社会を生きる上で必要となる、メディア法の基礎的な知識を習得することを目指す。",
+      "syllabus_ids": [
+        "436201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:メディア法応用",
+      "name": "メディア法応用",
+      "normalized_name": "メディア法応用",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "松前 恵環"
+      ],
+      "description": "現代の情報社会においては、個人情報や知的財産をはじめとした様々な情報の利活用が、新たなサービスや産業の発展に不可欠となっている。しかしその一方で、例えば、個人情報の漏洩や不正利用等、知的財産権の侵害などの問題も深刻化しており、こうした情報を如何にして保護するのかは、メディア法において最も重要な課題の一つとなっている。 本講義では、特に情報の利活用と保護に関する法制度について、企業実務において活用し得る知識を身に着けることを目的とし、具体的な事例を題材にしながら学んでいく。",
+      "objectives": "私たちが日常接する身近なメディアには様々な法的課題が関わっていることを理解するとともに、企業実務において重要となる、メディア法の応用的な知識を習得することを目指す。",
+      "syllabus_ids": [
+        "436301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:世界政治とメディア",
+      "name": "世界政治とメディア",
+      "normalized_name": "世界政治とメディア",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "五野井 郁夫"
+      ],
+      "description": "１. 本講義では、世界政治を読み解く基礎体力を養い、自身の日常生活と世界政治を結びつける回路をつくることを目的とする。 ２．具体的には、世界政治の現在と学問としての政治学、国際関係論の基礎を学ぶことを通じて、社会で通用する読む力、理解する力、書く力のトレーニングを行う。 ３．これによって、テレビやラジオ、新聞、雑誌、ネット上のニュースはもちろん、文化、芸術まで、広く世界政治とメディアに関連する事象について自分で考え、解釈するための手がかりをつかみ発信することが、本講義のねらいである。 これら目的のために、講義内ではさまざまな映像資料を活用するとともに、ほぼ毎回の小テストや自宅での振り返り学習として論述課題なども課す。感染症等が続く場合はすべてレポート試験で評価する。",
+      "objectives": "世界政治とメディアの学習を通じて国際関係の基礎を理解することにより、思考の基礎体力をつくることを、本講義の目標とする。",
+      "syllabus_ids": [
+        "416701"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:中国の文化と社会",
+      "name": "中国の文化と社会",
+      "normalized_name": "中国の文化と社会",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "高 媛"
+      ],
+      "description": "政治や経済の分野でますます存在感を増している中国。急速な変化と発展を遂げる現代中国は、文化や社会の面でも大きな変革を経験している。本授業では、激変する現代中国の文化と社会に焦点を当て、テレビ番組や映画、ドキュメンタリーなどの映像資料を通して、中国社会が抱えるさまざまな問題や矛盾を多角的に分析する。本授業は講義形式で進める。",
+      "objectives": "本講義の到達目標は、中国社会の仕組みに関する基本的な知識を習得し、日中社会の共通点や相違点を理解することである。さらに、現代中国の急速な経済発展に伴う社会・文化の変化、特に中国の深層文化に焦点を当て、その歴史的・社会的背景を掘り下げることを目指す。",
+      "syllabus_ids": [
+        "434741"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:企業会計の実務",
+      "name": "企業会計の実務",
+      "normalized_name": "企業会計の実務",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "内野 一樹"
+      ],
+      "description": "会計（Accounting）とは、金銭の収入と支出を記録し、その結果を計算し、報告することをいいます。今日の経済・社会では、会計は企業、学校、病院、自治体、組合等々、さまざまな組織で行われています。企業会計（企業で行われる会計）では、企業に関心のある関係者（Stakeholder）に報告するために、主として財務諸表（Financial Statements）という媒体（Media）が用いられます。したがって、この授業では、財務諸表の読み解き方について学びます。企業は、経済・社会が発展する中で変化してきましたが、財務諸表の内容も変わってくることになります。というのは、財務諸表は観念的に組み立てられたものではなく、経済･社会の中で営まれる企業の活動とともに組み立てられてきたものだからです。換言すれば、財務諸表を読み解くということは、現代の経済･社会と企業の関わり、さらには企業そのものを理解するための助けとなります。",
+      "objectives": "この授業は、会計の初学者向けの内容になります。これからさまざまな会計科目を学ぶためのガイダンスになるように、会計の歴史、複式簿記、会計ルール、会計ルールの国際化、経営分析等について初学者にわかりやすいように解説していきます。その意味で、グローバル･メディア･スタディーズ学部の学位授与方針の2「幅広い教養、多様性の理解と尊重〔知識、理解、関心、意欲、態度、主体性、多様性、共同性〕」と3「情報分析力と問題解決力〔技能、思考力、判断力、表現力〕」に関連しています。授業を通して、企業実務に必要な財務3表（貸借対照表、損益計算書、キャッシュ･フロー計算書）の仕組みと読み方を理解し、企業の経営分析ができる能力を身に付けます。",
+      "syllabus_ids": [
+        "431701"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:先端技術と法",
+      "name": "先端技術と法",
+      "normalized_name": "先端技術と法",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "松前 恵環"
+      ],
+      "description": "科学技術の発展は、社会に大きな変革をもたらすのみならず、法の領域にも少なからぬ影響を及ぼす。今日のデジタル社会においても、先端的な科学技術――ChatGPTをはじめとする生成AI、ロボット、自動運転車、遺伝子治療技術等――は、関連する法領域において新たな課題をもたらしており、これらの先端的な科学技術に対して如何なる規制を及ぼすべきかについて、国際的な議論が高まっている。 本講義では、これらの先端的な科学技術に関連してどのような法的課題が生じているのかを学ぶとともに、これらに対する法規制の動向やそのあり方について、諸外国の議論動向も含めて考えていく。",
+      "objectives": "今日のデジタル社会において先端的な科学技術が生ぜしめている様々な法的課題について理解するとともに、情報技術を活用したビジネス・サービスの展開やコンテンツの創造等を行っていくための、最新の法的知識を身に着けることを目指す。",
+      "syllabus_ids": [
+        "432521"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:国際標準化論",
+      "name": "国際標準化論",
+      "normalized_name": "国際標準化論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:国際経済統計入門",
+      "name": "国際経済統計入門",
+      "normalized_name": "国際経済統計入門",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "星野 真"
+      ],
+      "description": "(1) データサイエンスとビッグデータに対する国際的関心が高まり、情報通信機器が普及し統計分析も身近なものになっている。その一方で、統計調査への協力、個人情報の保護、統計の偏り・信頼性、統計の活用など、統計への向き合い方が問われている。 (2) そこでこの授業では、初めて経済統計を学ぶ2年生以上を対象に、GDP、人口など経済統計の基本的な考え方、統計作成の思想、統計調査の制度、記述統計の解釈を扱う、経済統計学の基礎を学ぶ。 (3) 授業では、履修者は手書きでのノートテイクの他、アンケートへの回答、発言、演習問題への回答が求められる。",
+      "objectives": "(1) 各種経済統計の基本的な知識と解釈、利用上の注意点を習得できる。 (2) 政府統計の作成について、理解を深めることができる。 (3) 統計に基づいて、世界経済を考察する基礎力を養成することができる。 (4) 世界経済事情の基礎知識を得ることができる。 (5) 本科目は、駒澤大学位授与の方針DP3とDP5に関連する。",
+      "syllabus_ids": [
+        "435801"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:国際関係とメディア",
+      "name": "国際関係とメディア",
+      "normalized_name": "国際関係とメディア",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】法律・政治・国際関係（選択必修①・4単位）"
+      ],
+      "instructors": [
+        "中村 信之"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 国際関係とは、一国という枠組みを超えて、地球規模で国際社会を捉える概念である。国際関係論という学問は国際社会を対象に、平和のあり方について模索してきた。例えば、私たちは平和の重要性について幼いころから教育を受けてきたが、そもそも平和とはどういう状態を指すのだろうか。紛争がない状態が、平和なのだろうか。では、なぜ人間は決して平和とはいえない、紛争を起こすのだろうか。紛争が解決されれば、社会に平和がもたらされるのだろうか。このように本授業では、国際関係論が問い続けてきた「平和と紛争」の議論を基軸に、平和を幅広い視点から捉え、国際社会のあり方について考察するものである。ナショナリズム、人種・エスニシティ、歴史、地球環境問題、ジェンダー、国際紛争といったトピックを扱い、各々のトピックでメディアが果たす役割について検討していく。",
+      "objectives": "１．国家という国際関係のアクターについて、ナショナリズムや国益という観点から説明できるようになる。 ２．国際関係の問題点や、今後目指すべき方向性について、授業で紹介したトピックと関連付けた上で、自分の意見を述べることができる。 ３．メディアが国際社会に果たす役割について理解を深め、メディアに対するクリティカル・シンキングを養う。",
+      "syllabus_ids": [
+        "416801"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:地域研究i",
+      "name": "地域研究Ⅰ",
+      "normalized_name": "地域研究i",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "池谷 知明"
+      ],
+      "description": "イギリス、フランス、ドイツ、イタリア、ベルギー、スイスなどの政治を主対象として、ヨーロッパ政治について考える。また、その多様性の由来と意味についても考察する。",
+      "objectives": "イギリス、フランス、ドイツ、イタリアなどのヨーロッパ主要国の政治に関する知見を獲得すること。それらをもとにして日本政治について比較考察できるようになること。",
+      "syllabus_ids": [
+        "434771"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:地域研究ii",
+      "name": "地域研究Ⅱ",
+      "normalized_name": "地域研究ii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "細井 長"
+      ],
+      "description": "A.授業全体の趣旨及び概要 この授業は中東地域の経済について扱います。 中東という地域概念や、中東を語るときに外すことができないイスラームという要因を説明した後、中東経済について大きく2つに分けて授業を進めていきます。前半は中東経済や産業について、全体的な仕組みを説明します。後半は代表的な国を取り上げて、国レベルでの経済・産業を説明していきます。 中東地域は日本人にとってなじみが薄い地域であり、多くの誤解も存在するでしょう。その点を踏まえ、映像等も交えながら初歩的な事柄から解説を行うとともに、(将来、みなさんは企業の一員となるでしょうから)企業の視点と日本との関係も多分に取り入れた内容にしていきます。 B.授業形態 講義",
+      "objectives": "C. 学位授与の方針・教育課程の編成方針との関連性 本科目はグローバル・メディア・スタディーズ学部の学位授与方針DP2と特に関連性が強い。 D. 学生の到達目標 (1)中東地域における経済や産業の仕組みを理解し、貿易、途上国開発、金融、経営などの諸理論・概念・フレームワークを用いて説明することができる。 (2)中東という地域に関心をもち、グローバル経済や日本との関係を意識しながら、自ら調べ、考える態度をもつ。",
+      "syllabus_ids": [
+        "434781"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:地域研究iii",
+      "name": "地域研究Ⅲ",
+      "normalized_name": "地域研究iii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "牧野 久美子"
+      ],
+      "description": "この授業では、現代のアフリカ諸国やそこに暮らす人々をとりまく諸事象を理解するための基礎となる、アフリカの歴史、政治、経済、社会に関する基本的な内容を学びます。またアフリカの国際関係についても学習し、日本に暮らす私たちとアフリカが、どのように相互に関係しあっているのかを考えます。予備知識は不要ですが、授業時間外にアフリカに関する情報を能動的に探索すること求めます。授業では、日本語のほか、一部、英語の教材（動画、報道記事など）を使用する予定です。",
+      "objectives": "この授業を通して、アフリカの歴史、政治、経済、社会に関わる諸事象について基本的な知識を習得し、またアフリカに関する信頼のおける情報を自ら収集・分析し、ほかの人に対して適切な説明を行うことができるようになることを目標とします。",
+      "syllabus_ids": [
+        "434791"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:外書講読1",
+      "name": "外書講読1",
+      "normalized_name": "外書講読1",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:外書講読2",
+      "name": "外書講読2",
+      "normalized_name": "外書講読2",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:広告文化論",
+      "name": "広告文化論",
+      "normalized_name": "広告文化論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "高 媛"
+      ],
+      "description": "本授業では、視覚メディアの一つである「広告」に焦点を当てる。広告史における国家の関与や消費社会との関係を明らかにするとともに、ジェンダー、人種、階級といった多様な視点から広告の社会的意味を読み解く。本授業は講義形式で進める。",
+      "objectives": "本講義では、日本および海外の広告実例を参照し、メディア論や文化研究など多様な視点を取り入れながら、広告と文化との関係を実践的に検討することで、広告の社会的機能に対する理解を深めることを目標とする。具体的には、以下の三点を達成目標とする。 （1）歴史的視点から広告の変遷を読み解く基礎的な力を養うこと。 （2）グローバルな文脈において、広告制度や広告表現における日本と海外の相違について考察を深めること。 （3）日常生活における多様な広告メディア・広告表現を通じて、受講者自身の考え方を問い直す機会を提供すること。",
+      "syllabus_ids": [
+        "435311"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:微分積分",
+      "name": "微分積分",
+      "normalized_name": "微分積分",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "藤代 一成"
+      ],
+      "description": "メディア情報学との関わりを大切にしながら，大学数学の基礎分野の一つである微分積分学への入門的事項を学ぶ，",
+      "objectives": "微分積分の諸概念がなぜメディア情報学において大切なのかが分かるようになる．また，将来必要になる局面で困らないように，例題を通し計算力を養うのと同時に，論理的思考も身につける．",
+      "syllabus_ids": [
+        "430201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:情報学基礎",
+      "name": "情報学基礎",
+      "normalized_name": "情報学基礎",
+      "req_type": "required",
+      "credits": 2.0,
+      "year_range": "１年次",
+      "group_labels": [
+        "【専門教育（基礎1）】1年次必修（英語・リテラシー・情報基礎・経営）"
+      ],
+      "instructors": [
+        "明田 守正",
+        "本多 賢",
+        "鈴木 遼",
+        "角谷 啓太"
+      ],
+      "description": "コンピューターおよびネットワーク、および情報技術の基礎知識について解説する。",
+      "objectives": "情報とメディアの利用者、推進者としての基本的なリテラシーを体得し、本学部で履修する科目の基礎となるコンピュータやネットワークに関する知識を習得することを目標とする。",
+      "syllabus_ids": [
+        "407111",
+        "407211",
+        "407311",
+        "407511"
+      ],
+      "offering_count": 4,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:情報社会論",
+      "name": "情報社会論",
+      "normalized_name": "情報社会論",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】文化（選択必修④・2単位）"
+      ],
+      "instructors": [
+        "高 媛"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 本授業は、新聞、ラジオ、映画、テレビ、写真、インターネットなど、さまざまなメディアの歴史をたどりながら、それぞれのメディアを誕生させた時代状況と、その誕生が人間社会にもたらした影響について考察する。本授業は講義形式で進める。",
+      "objectives": "高度情報化が進む現代において、メディア技術の革新はコミュニケーションだけでなく、エンターテイメント、アート、ビジネスなどを通じて、われわれの日常生活や人間関係のあり方を大きく変えつつある。メディアの変容がどのような社会的諸条件のもとで要請されたのか、そしてそれが人間の知覚や精神にいかなる影響を与えたのかを、歴史的・文化論的な視点から掘り下げていく。本講義の基本的な目標は、日本と海外のさまざまな実例を通して、メディアの持つ社会的機能への理解を深めることである。具体的には、以下の三点を重視する。 （１）グローバルな視点から情報社会について読み解く基礎力を養うこと。 （２）歴史的文脈から、情報空間の変貌が身体感覚の変容に与える影響について考察を深めること。 （3）日常生活における現在進行形のメディア現象を受講者自身が振り返り、自らの考えを問い直すこと。",
+      "syllabus_ids": [
+        "430801"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:技術とメディア",
+      "name": "技術とメディア",
+      "normalized_name": "技術とメディア",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】情報（選択必修③・2単位）"
+      ],
+      "instructors": [
+        "青柳 西蔵"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 本講義では、互いに深く関わりながら変化・発展してきた情報メディアと技術の関係について、2つの観点で学ぶ。1つめは「メディアの技術」、すなわち新聞や紙の本等のアナログメディアから、インターネット等の情報技術を活用したデジタルメディアまで、社会の変化とも複雑に絡み合うメディア技術の観点である。その背後にある認知科学やコミュニケーションの基礎理論も含めて、情報メディアを支える技術とその歴史について学ぶ。2つめは「技術を扱うメディア」、すなわち様々な産業技術が社会に受け入れられる仲立ちをしてきた情報メディアの役割の観点である。特にグローバルな課題である環境・エネルギー問題を取り上げ、原子力・火力等の発電技術、メディア社会が生み出す環境破壊を話題として情報メディアが技術と社会の関係に与える影響についてグループワークによって学ぶ。",
+      "objectives": "本講義の履修者は、現代社会に生きる限り情報メディアと深く関わりながら生きてゆくことになるが、具体的には様々な形が考えられる。例えば、技術者や編集者として情報メディアを作る側に立つ、記者や消費者として情報メディアを評価検討する側に立つ等である。本講義は、いずれの場合でも必要とされる技術と情報メディアに関する基礎教養を身につけることをねらいとしている。本講義の目標は、情報メディアとは何かを理解し、そのはたらきを支える原理や技術と、技術と社会の関係に与える影響を理解することである",
+      "syllabus_ids": [
+        "437001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:放送メディア論",
+      "name": "放送メディア論",
+      "normalized_name": "放送メディア論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "増淵 敏之"
+      ],
+      "description": "放送メディアが誕生して以来、その影響力が大きなものになると共に、様々な形で社会システムにも変化を与えてきました。放送メディアの現在までを経年的に追いながら、デジタル化やYoutube、Netflicksなどの動画配信サービスの影響も見ていきます。",
+      "objectives": "到達目標としては放送メディアの本質を捉える力、情報を精査する力を得ることによって、社会に出たときに有効活用できる基礎能力を身につけることにあります。",
+      "syllabus_ids": [
+        "435101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:数理統計",
+      "name": "数理統計",
+      "normalized_name": "数理統計",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "絹川 真哉"
+      ],
+      "description": "ビジネスや政策におけるデータ分析の重要性が、情報通信分野はもとより、多くの産業・経済・社会の分野で増しており、分析の担い手であるデータサイエンティストの社会的な需要も大きくなっている。本講義では、データ分析の際の基礎となる数理統計学の基礎を学ぶ。授業は講義と小テスト・演習から構成され、ほぼ全て対面授業で実施される。授業は各回ごとの内容の積み重ねであり、途中で授業内容が理解できなくなると、その後の授業内容を理解するのは極めて困難である。分からないことは質問する積極性が求められる。",
+      "objectives": "本科目の到達目標は、数理統計学の基礎的知識を習得することである。統計学はデータにもとづく実証分析が必要な学問分野全体で必須の知識であり、グローバル・メディア・スタディーズ学部の学位授与方針2「幅広い教養」を基本としつつ、同学位授与方針3「情報分析力と問題解決」とも関連が深い。実際の統計分析においてはコンピュータを利用するため、統計学の理論に習熟する必要は必ずしもない。しかし、その基礎知識なしでは、分析結果を課題解決に応用することはできないし、分析手法の誤用や分析結果の誤解を犯す可能性もある。この授業の履修により、学生は、様々な統計分析手法を、それらを支える理論的基礎を理解したうえで使うことができるようになる。",
+      "syllabus_ids": [
+        "432601"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:映像コンテンツデザイン",
+      "name": "映像コンテンツデザイン",
+      "normalized_name": "映像コンテンツデザイン",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "藤代 一成"
+      ],
+      "description": "Willian BrickenがACM SIGGRAPH 1990で示した，ビジュアルメディアデザインに関する七つの極意にそって，講師がこれまでに開発してきた具体的な応用コンテンツを紹介し，その意義とさらなる拡張可能性について幅広く議論する．",
+      "objectives": "Wiliam Bricklenの極意が各々意味するところを理解し，講義で紹介した以外にも同様のコンセプトでデザインされたビジュアルメディアコンテンツを指摘でき，受講者自身が目指そうとする応用環境にも具体的に適用できるような力を身につける．",
+      "syllabus_ids": [
+        "436651"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:比較メディア制度論",
+      "name": "比較メディア制度論",
+      "normalized_name": "比較メディア制度論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】国際関係分野"
+      ],
+      "instructors": [
+        "西岡 洋子"
+      ],
+      "description": "放送の世界的な競争の歴史および、日本、米国、EU主要国、アジア主要国の放送制度とその変化の方向性について、特徴および制度形成の背景を学ぶ。ここで言う制度は、市場の状況および法制度を含んでおり、各国の放送市場、法制度、国際放送、コンテンツ規制などを含む。 各国の放送制度は、各国の歴史、文化、政治体制をわかりやすく反映したものであり、また、各国のデジタル技術への対応が現れており、各国の特徴および現在の我が国の状況を理解するのに役立つ。 これまで、世界の放送産業や制度をリードしてきた米国、EUの状況だけでなく、急速にIT分野で存在感を増している韓国や中国の状況についても学ぶ。各国における世論の形成に影響を持つと思われる放送がどのような形で運営をされているのかを理解することは、我が国との関係を考察する際にも重要である。 本講義は講義形式で行う。 通常の講義以外に、放送産業として成立するまでの歴史をまとめた米国の放送番組を教材とするほか、グローバルな現場経験を持つゲストスピーカーをお招きし、お話を伺うことを予定している。",
+      "objectives": "各国の制度の背景を理解すると同時に、各国の制度が互いに独自性を保ちながらも影響し合いグローバルなレベルで進化していくことを理解する。また、各国の間の制度の違いとその背景を知ることで、単純な海外の模倣が無意味であることを理解する。",
+      "syllabus_ids": [
+        "432401"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習i",
+      "name": "海外演習Ⅰ",
+      "normalized_name": "海外演習i",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習ii",
+      "name": "海外演習Ⅱ",
+      "normalized_name": "海外演習ii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習iii",
+      "name": "海外演習Ⅲ",
+      "normalized_name": "海外演習iii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習iv",
+      "name": "海外演習Ⅳ",
+      "normalized_name": "海外演習iv",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習ix",
+      "name": "海外演習Ⅸ",
+      "normalized_name": "海外演習ix",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習v",
+      "name": "海外演習Ⅴ",
+      "normalized_name": "海外演習v",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習vi",
+      "name": "海外演習Ⅵ",
+      "normalized_name": "海外演習vi",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習vii",
+      "name": "海外演習Ⅶ",
+      "normalized_name": "海外演習vii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習viii",
+      "name": "海外演習Ⅷ",
+      "normalized_name": "海外演習viii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習x",
+      "name": "海外演習Ⅹ",
+      "normalized_name": "海外演習x",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習実践講座i",
+      "name": "海外演習実践講座Ⅰ",
+      "normalized_name": "海外演習実践講座i",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習実践講座ii",
+      "name": "海外演習実践講座Ⅱ",
+      "normalized_name": "海外演習実践講座ii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:海外演習実践講座iii",
+      "name": "海外演習実践講座Ⅲ",
+      "normalized_name": "海外演習実践講座iii",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:特許と商標の経済分析",
+      "name": "特許と商標の経済分析",
+      "normalized_name": "特許と商標の経済分析",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "絹川 真哉"
+      ],
+      "description": "特許制度は、インターネットビジネスをはじめ、技術知識をベースとした新しいビジネスモデルの発展を支えており、そして、商標制度は、新技術やサービスの普及に欠かせないブランド戦略を支えている。この授業では、特許制度と技術経営戦略、および商標制度とブランド戦略について、「法と経済学」の視点から学ぶ。授業は講義を主体とし、試験及びレポート課題を実施する。また、各授業回においては、復習のための小テストを課す。法律用語を覚えるだけでなく、様々な概念の理解が必要となり、予習・復習を含めた主体的な学びの姿勢が必要である。",
+      "objectives": "グローバル・メディアを支える重要な法制度である特許と商標の理解が目標である本科目は、グローバル・メディア・スタディーズ学部の卒業認定・学位授与の方針（DP2）「幅広い教養と専門知識」を涵養する。本科目の履修により、学生は、特許法と商標法の知識を身につけるだけではなく、技術の発展のためにはどのような制度・企業戦略が望ましいのか、ブランド戦略の成功には何が必要なのかを理解し、新製品・サービスの開発やマーケティングなどに役立たせることができる。",
+      "syllabus_ids": [
+        "436101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:現代政治過程分析",
+      "name": "現代政治過程分析",
+      "normalized_name": "現代政治過程分析",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "梅田 道生"
+      ],
+      "description": "本授業では民主的な政治制度において、政府の政策が形成され、また執行される政治過程について理解を深めることをその目的とします。特に関連する政治学の理論と具体的な日本の事例を紹介しつつ、有権者の意思が政府の政策にどのような経路をたどって反映されうるのか、またこの過程において政党や選挙制度のような政治的な制度がどのように影響を与えているのかについて学びます。 授業は講義形式で実施しますが、担当教員は毎回提出するリアクションペーパーで授業への質問等を受け付け、こちらに対して次回の授業の冒頭で回答します。また授業内で担当教員が質問を行い、周囲の受講者と短時間議論した上で答える場も設ける予定です。",
+      "objectives": "1) 民主主義体制において、公共政策が形成されまた執行される過程について理解する。 2) 上記の過程において、有権者の意思が反映される経路、またこの経路に政治制度が与える影響について理解する。",
+      "syllabus_ids": [
+        "435631"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:異文化経営論",
+      "name": "異文化経営論",
+      "normalized_name": "異文化経営論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "リンスキー、 Ｍ．"
+      ],
+      "description": "This course provides an introduction to the notion of culture and its role in a business or organizational setting.",
+      "objectives": "This course is on culture and identity, particularly in the context of the workplace, and how managers need to be aware of it in business. The objectives of the course are: 1) to provide students with an overview of culture and how managers need to consider it, particularly when working internationally; 2) to give students exposure to content-based classes in English; and 3) to complement students' other courses in business, globalisation and organisational studies.",
+      "syllabus_ids": [
+        "431301"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:異文化間コミュニケーション論",
+      "name": "異文化間コミュニケーション論",
+      "normalized_name": "異文化間コミュニケーション論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "高 媛"
+      ],
+      "description": "本授業では、まず異文化間コミュニケーションの基本理論を踏まえ、日本と英語圏の国々との比較を通じて、言語・非言語コミュニケーションのそれぞれの特徴とコミュニケーション・スタイルについて考察する。加えて、英語圏の歴史・社会・文化を通して、英語圏のコミュニケーションの背景を理解する。次に、食文化や宗教、グローバル企業の異文化戦略、デジタル空間における異文化、地域間の異文化などの事例を取り上げ、世界における文化の多様性や深層文化の重要性について学ぶ。また、さまざまな文化的背景を持つ人々との交流を通して、文化の多様性や異文化交流の意義に対する体験的理解を深めるため、最低一回以上、国際交流イベントに参加し、その体験についてのレポートを書いてもらう。本授業は講義形式で進める。",
+      "objectives": "本講義では、CMや映画などの多ジャンルの映像を通して、日本と海外のさまざまな異文化現象を読み解き、グローバル時代における異文化間コミュニケーションの意義について学ぶ。併せて、英語の映像資料を用いて、言語の背景にある文化の特有性や多様性、ならびに英語圏の国々の歴史や社会の仕組みなどについて理解を深めることを目標とする。",
+      "syllabus_ids": [
+        "432901"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:知識経営論",
+      "name": "知識経営論",
+      "normalized_name": "知識経営論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "リンスキー、 Ｍ．"
+      ],
+      "description": "An introduction to knowledge and the theory of knowledge management.",
+      "objectives": "This course is on the theme of knowledge, and how companies attempt to manage and capture value from it. The objectives of the course are: 1) to provide students with an overview of ideas about knowledge (& information), our relationship to it, and how firms obtain value from it; 2) to give students exposure to content-based classes in English; and 3) to complement students' other courses in management and technology.",
+      "syllabus_ids": [
+        "431201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:社会科学の計量分析",
+      "name": "社会科学の計量分析",
+      "normalized_name": "社会科学の計量分析",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】法律・政治分野"
+      ],
+      "instructors": [
+        "眞栁 駿人"
+      ],
+      "description": "この授業では統計ソフトRを利用し、実際に「手を動かして」データを分析する経験を積みます。まずデータのおおまかな性質をつかみ、これをグラフで視覚化するための手法を解説し、その後に「因果推論」を行うためのリサーチデザインや統計分析の手法について学びます。また最後に統計分析の手法を有効に使いこなすために、標本と母集団、推定や仮説検定などの統計学的な考え方の基礎について解説します。 授業は実習形式で実施します。毎回の授業への参加、またわからなかったところはその都度質問等を行って解決していくことが重要です。",
+      "objectives": "1. 自分の関心に基づき,因果推論を行うために適切なリサーチデザインを作成する。 2. 統計ソフトRの基本的な扱い方を習得する。 3. データに対して統計分析を行い、仮説を検証・評価する。",
+      "syllabus_ids": [
+        "430001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:社会課題とコミュニケーション",
+      "name": "社会課題とコミュニケーション",
+      "normalized_name": "社会課題とコミュニケーション",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "柴田 邦臣"
+      ],
+      "description": "現代のグローバル社会は、「危機の時代」ともいえる。日本社会の課題そのものとダイレクトに接続されていると言える。一方で、私たちにとってコミュニケーションとは日常生活そのものでもある。つまり私たちの日常的なコミュニケーションの蓄積は、まさに現代社会の〈危機〉の原因でもあり、結果でもあり、さらにいえば、その唯一の解決法ともいえるのである。この授業は、〈危機〉の時代について、私たちの「アングル＝見方・考え方」をアップデートすることで、その原理・構造の把握を目的としている。 この授業では、現代社会の〈危機〉に、２つのテーマから迫りたい。ひとつは、地域社会における〈危機〉である。これらは過疎化、高齢化、少子化などだけではなく、災害や震災においても見出すことができる。さらにその日常的なかたちとしての、「福祉社会」に関するテーマ…たとえば障害や教育についても考えたい。福祉などというと若者である自分たちには関係ないと思うかもしれないが、むしろ日本の、そして世界の課題がまさにそこを目指していることを理解することができるだろう。同時に、能登大震災などの事例から、地域における「生業」の重要性について考えていく。最後に「Civil Volunteer Sector」についても取り上げる。危機に対峙するボランティア活動こそが、良質な市民文化と現代社会を支えるのだということを考えたい。",
+      "objectives": "社会課題とコミュニケーションの具体例から、その本質について学び、自らが市民文化と現代社会の多様性の担い手であることの意味を理解する。",
+      "syllabus_ids": [
+        "430501"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:社会調査法入門",
+      "name": "社会調査法入門",
+      "normalized_name": "社会調査法入門",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "廣瀬 毅士"
+      ],
+      "description": "本授業は、社会調査の理論を概観するとともに、仮説の構築や質問紙の設計などの方法の理解に主眼をおく。 特に、統計的な処理を目的とする量的な調査を中心に講義をする。",
+      "objectives": "科学的な社会調査の理論と方法について理解することで、自力で適切な調査のデザインが出来るようになることを目標とする。各自の研究活動の基礎となるデータ収集・整理の実施技術を身に付ける、「調査リテラシー」の科目である。",
+      "syllabus_ids": [
+        "434811"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:統合リスクマネジメント",
+      "name": "統合リスクマネジメント",
+      "normalized_name": "統合リスクマネジメント",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経営・マーケティング分野"
+      ],
+      "instructors": [
+        "山口 浩"
+      ],
+      "description": "この科目は、企業が直面するリスクとリスクへの対処の手法について学ぶことを目的とします。リスクをできるだけ少なくしようとする従来型のリスクマネジメントだけではなく、不確実性をチャンスととらえるアプローチなども含め、企業とリスクとの関わりについて広く浅く概観していきます。ただ講義を聞くだけでなく、実際に調べ、討議 し、計算し、書くといった作業を重視します。 この科目は、SDGsの目標9［インフラ、産業化、イノベーション］に関連する科目です。 授業は原則として対面の講義形式で行いますが、そのうち一部をリアルタイム配信もしくはオンデマンド配信によるオンライン授業で行う可能性があります（事前に予告します。ただし諸事情により、対面授業とオンライン授業を入れ替えることがあるかもしれません。その場合、実習等の内容を変更することがあります）。 対面授業、及びリアルタイム配信授業の模様は録画し、事後に配信します。 理解度を確認するため、授業時間中に小テストもしくは／及び課題を行います。事後に録画を見て受けることもできますが、得点は下がります。オンデマンド配信授業回の小テストは受験可能期間を別途設定します。 状況に応じ、外部からゲスト講師を招く可能性があります。その際はあらかじめ通知します。 授業の方式に関わらず、質問や意見を歓迎し成績に反映します。",
+      "objectives": "本科目は、グローバル・メディア・スタディーズ学部の教育課程編成・実施の方針の3に深く関連し、これを通じて卒業認定・学位授与の方針の(DP5)「専門分野の知識・技能の活用力」及び(DP3)「情報分析力と問題解決力」の醸成を図るものです。 リスクマネジメントの基礎、及びリスクと企業のさまざまな関わりについて概括的に理解し、自ら実践することができるようになることを目標とします。",
+      "syllabus_ids": [
+        "435701"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:線形代数",
+      "name": "線形代数",
+      "normalized_name": "線形代数",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "１〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "藤代 一成"
+      ],
+      "description": "メディア情報学との関わりを大切にしながら，大学数学の基礎分野の一つである線形代数学への入門的事項を学ぶ．",
+      "objectives": "線型代数の諸概念がなぜメディア情報学において大切なのかが分かるようになる．また，将来必要になる局面で困らないように，例題を通し計算力を養うのと同時に，論理的思考も身につける．",
+      "syllabus_ids": [
+        "430701"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:聴覚コンテンツデザイン",
+      "name": "聴覚コンテンツデザイン",
+      "normalized_name": "聴覚コンテンツデザイン",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": null,
+      "group_labels": [],
+      "instructors": [],
+      "description": "",
+      "objectives": "",
+      "syllabus_ids": [],
+      "offering_count": 0,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:英文法",
+      "name": "英文法",
+      "normalized_name": "英文法",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "アシュウェル、 Ｔ．"
+      ],
+      "description": "This course is for anyone interested in English grammar, but especially for people who are intending to become English teachers. We will explore what grammar is and what it is used for and you will do exercises to try to push your understanding of grammar at a CEFR B1 level. If you have ever wondered which sentence in the following pairs is correct, this course may be for you. Is there any / some rice left? The woman whom / who we met said she would telephone. I wish I were / was younger.",
+      "objectives": "There are two main aims for this course: 1. to give you an opportunity to think about English grammar in new ways; 2. to give you an opportunity to work on areas of grammar you find difficult with the goal of improving your own understanding and ability to use these parts of grammar. In class and for homework, you will complete exercises that are connected to the topics we discuss in class. These exercises are intended to help you improve your ability to use grammar appropriately and to be better able to explain it to others.",
+      "syllabus_ids": [
+        "417651"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:英語圏文学概論",
+      "name": "英語圏文学概論",
+      "normalized_name": "英語圏文学概論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "ラッセル ロバート・ジョン"
+      ],
+      "description": "The class will introduce various stories from English Literature such as Kazuo Ishiguro's 'Never Let Me Go'. The class will be in English with Japanese support such as subtitles and bi-lingual slides. We will first look at the plot and characters of the story. Next, themes will be introduced and discussed. Finally students will present on themes of interest to them in small groups. NOTE: The books/films and any other texts used will be decided based on class specifics and student interests. In the past I have used Never Let Me Go by Kazuo Ishiguro; The Devil Wear's Prada by Lauren Weisberger; Murder on the Orient Express by Agatha Christie; Miller's Crossing, based on Dashiell Hammet stories.",
+      "objectives": "The goals of this course are: 1. To introduce interesting and enjoyable stories from English Literature. 2. For students to understand and remember the characters and main plot points and be able to talk about them in English. 3. For students to think about the themes in the stories (e.g. which characters are weak or strong and why) and express opinions about the themes in English.",
+      "syllabus_ids": [
+        "433201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:英語学概論",
+      "name": "英語学概論",
+      "normalized_name": "英語学概論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "杉森 建太郎"
+      ],
+      "description": "（１）英語学の基礎を扱う （２）英語教育に対する様々な声を、俯瞰的に検証する （３）Global時代に生きる日本住民として、どのように英語を学び、教え、使っていくべきか学ぶ",
+      "objectives": "（１）対照言語学（日英）、音韻論、英語史、形態論、統語論、意味論、語用論、言語政策、英語教育史、社会言語学の基本的概念について、理解できるようになる （２）英語に向けられた様々な声を俯瞰的に理解したうえで、どのような視点で英語学習・教育を進めるべきか、自分の意見をもつことができるようになる",
+      "syllabus_ids": [
+        "433101"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:著作権の経済分析",
+      "name": "著作権の経済分析",
+      "normalized_name": "著作権の経済分析",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】経済・キャリア分野"
+      ],
+      "instructors": [
+        "絹川 真哉"
+      ],
+      "description": "著作権制度は、映画・音楽・マンガ・アニメ等、日本経済の成長を支える産業の一つであるコンテンツ産業に欠かせない重要な法制度である。本授業では、著作権制度とコンテンツビジネスとの関わりについて、「法と経済学」の視点から理解する。授業は講義を主体とし、試験及びレポート課題を実施する。また、各授業回においては、復習のための小テストを課す。法律用語を覚えるだけでなく、様々な概念の理解が必要となり、予習・復習を含めた主体的な学びの姿勢が必要である。",
+      "objectives": "グローバル・メディアを支える重要な法制度の一つである著作権法の理解が目標である本科目は、グローバル・メディア・スタディーズ学部の卒業認定・学位授与の方針（DP2）「幅広い教養と専門知識」を涵養する。本科目の履修により、学生は、著作権法の知識を身につけるだけではなく、コンテンツビジネスの発展のためにどのような著作権制度・企業戦略が望ましいのかという観点から、著作権制度改革の方向性、違法コピーへの対応、そして、著作権を行使しないというビジネスモデルについて理解し、それらの知識をコンテンツビジネスに役立たせることができる。",
+      "syllabus_ids": [
+        "436001"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:表象メディア論",
+      "name": "表象メディア論",
+      "normalized_name": "表象メディア論",
+      "req_type": "elective_required",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（基礎2）】文化（選択必修④・2単位）"
+      ],
+      "instructors": [
+        "テヅカ ヨシハル"
+      ],
+      "description": "【本科目は学部学科が定める主要授業科目です。】 社会学メディア文化研究（カルチュラル・スタディーズ）の入門講座です。 新聞、テレビ等の報道番組のみならず、映画、音楽、アニメ等の「娯楽・芸術・ポピュラー文化」がいかに我々の主体性や価値観を形成し、政治社会的な「現実」を構成しているのかを考えるための理論を学びます。 社会的「現実」の意味は多様であり、立場によって異なる見方が本来可能です。メディアは現実の「意味」をいかに構築し、我々はそれを受け入れているのか？ ソシュールの差異論、ロラン・バルトの記号論、フーコーの力／知識／言説論等によって説明し ます。 メディア（媒体）は、情報を伝えるための透明無垢な、伝達経路ではありません。 「現実」を意味付ける政治的な抗争と交渉の場なのです。 「文化」とリプレゼンテーション（表象）の関係を理解し、テキスト（表徴物）分析の基礎となる理論を学びます。映画・映像研究の基本的な理論を紹介します。",
+      "objectives": "メディア文化理論の基本を理解し、身近な事象を批判的に検証する能力を身につけます。映画・映像研究のための基礎的な力を身につけます。",
+      "syllabus_ids": [
+        "434911"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:視覚コンテンツデザイン",
+      "name": "視覚コンテンツデザイン",
+      "normalized_name": "視覚コンテンツデザイン",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "加藤 卓哉"
+      ],
+      "description": "Webを始め，あらゆるところで目にするマルチメディアコンテンツをデザインを作成するための基本的な概念，原理について学び，実践する． 特に本講義では，視覚メディアに注目する．視覚に関連したマルチメディアデータのデザイン技法として，画像/映像コンテンツについての基本的な概念，原理について学ぶ．また，視覚コンテンツに関連した情報技術について概観し，その作成法についても学ぶ．実際にPCを使った画像，動画コンテンツの作成を行い，その制作過程についても理解する．",
+      "objectives": "視覚メディアに関する基本的な概念やデータ構造を学んだ上で，各種ツールを学び，音メディアコンテンツのデザイン手法を習得する．ツールとしては，今日広く使われている，Adobe Creative Cloudを始めとした各種コンテンツ制作ソフトウェアを用いる．これらの原理や使用方法を理解することで，視覚メディアコンテンツを自らデザインできるようなスキルを習得する．",
+      "syllabus_ids": [
+        "436641"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:都市とメディア",
+      "name": "都市とメディア",
+      "normalized_name": "都市とメディア",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "３〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "高 媛"
+      ],
+      "description": "本授業では、都市とメディアに関する基本的な理論を提示した上で、歌、映画、CM、テレビドラマに登場する多様な都市像を具体的に検討しながら、都市とメディアの関係を資本、国家、権力、欲望、ジェンダーなどの視点から読み解いていく。本授業は講義形式で進める。",
+      "objectives": "現代の都市は、さまざまなメディアに媒介された関係の空間であると同時に、メディアを通して生産・流通・消費されるさまざまなイメージや表象を構成要素とする空間でもある。本講義の基本的な目標は、日本と海外の複数の実例の考察を通して、メディアと都市との関係への理解を深めることである。具体的には、以下の三点を重視する。 （１）グローバルな視点から、都市というコミュニケーション空間について読み解く基礎力を養うこと。 （２）歴史的文脈から、メディアによって都市がいかに表現されてきたかについて考察を深めること。 （３）都市とメディアのさまざまな関係を受講者自身が振り返り、自らの考えを問い直すこと。",
+      "syllabus_ids": [
+        "432501"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:音声学",
+      "name": "音声学",
+      "normalized_name": "音声学",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】英語・ジャーナリズム分野"
+      ],
+      "instructors": [
+        "ウルフ ジェームス Ｐ．"
+      ],
+      "description": "In the 音声学 course, students will learn the most important features of spoken English. Students will focus on the stress, rhythm and intonation of English. Students will recognize that mastering these English features can lead to improved pronunciation, listening comprehension and clearer speech. Important notes: 1. （対応する免許教科）中一種免（英語）、高一種免（英語） 2. （科目区分）英語コミュニケーション 3. （区分上の必・選）選択",
+      "objectives": "The 音声学 course aims to help students develop their English pronunciation, listening comprehension and overall speech clarity. Students will engage in practical English activities with individual words, complete sentences and with longer segments of speech. This experience will enable students to improve both their linguistic and their communication skills in English.",
+      "syllabus_ids": [
+        "442901"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:音楽コンテンツデザイン",
+      "name": "音楽コンテンツデザイン",
+      "normalized_name": "音楽コンテンツデザイン",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】情報・コンピュータ・データサイエンス分野"
+      ],
+      "instructors": [
+        "平井 辰典"
+      ],
+      "description": "人々と音楽との関わり方は情報技術の進化とともに形を変えてきた。特に、コンピュータが音楽制作に与えた影響は大きく、楽器演奏経験の有無に関わらず、コンピュータ１台で音楽制作が可能となっており、その活用はもはや音楽制作の基本的なあり方である。本講義では、情報技術によりいかに音楽コンテンツの創作/鑑賞が変わってきたかを、演習を交えながら学習する。さらに、近年急速な発展を遂げているAIによる音楽生成技術についても扱い、技術によるコンテンツ創作のあり方の将来展望についての考えを持てるようにする。",
+      "objectives": "演習を通じてコンピュータによる音楽制作の基礎を学び、現在の音楽コンテンツデザインにおいて情報技術がどのように活用されているのか、どのように表現の幅を広げ、作業の効率化に寄与しているのかを理解する。音楽そのものの表現技法や理論についても学び、実際に音楽制作ソフトを活用してコンピュータによる音楽制作の基礎を身に着ける。",
+      "syllabus_ids": [
+        "436631"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    },
+    {
+      "subject_key": "komazawa:2026:音楽メディア論",
+      "name": "音楽メディア論",
+      "normalized_name": "音楽メディア論",
+      "req_type": "elective",
+      "credits": 2.0,
+      "year_range": "２〜４年次",
+      "group_labels": [
+        "【専門教育（応用）】文化・メディア・コミュニケーション分野"
+      ],
+      "instructors": [
+        "増淵 敏之"
+      ],
+      "description": "音楽をメディアとして捉えていくためには、音楽の持つ消費財としての側面と文化的財としての側面を見ていく必要があります。事例分析を通じて消費者の受容の背景にある社会の変化、そして音楽そのものの変容についても言及していきます。",
+      "objectives": "到達目標は音楽メディアの産業的側面の理解、社会の変化と音楽の関係についての地域を習得することに置きます。",
+      "syllabus_ids": [
+        "435201"
+      ],
+      "offering_count": 1,
+      "is_seminar": false
+    }
+  ],
+  "sid_to_subject_key": {
+    "442201": "komazawa:2026:advancedenglishi",
+    "442301": "komazawa:2026:advancedenglishii",
+    "442401": "komazawa:2026:advancedenglishiii",
+    "442501": "komazawa:2026:advancedenglishiv",
+    "434401": "komazawa:2026:e-コマース論",
+    "441411": "komazawa:2026:globalenglish1",
+    "441511": "komazawa:2026:globalenglish2",
+    "441611": "komazawa:2026:globalenglish3",
+    "441711": "komazawa:2026:globalenglish4",
+    "417661": "komazawa:2026:globalmanagementoftechnology",
+    "438001": "komazawa:2026:gmsキャリアデザインi",
+    "438051": "komazawa:2026:gmsキャリアデザインii",
+    "438101": "komazawa:2026:gmsキャリアデザインiii",
+    "433901": "komazawa:2026:gmsキャリア講座i",
+    "436801": "komazawa:2026:gmsキャリア講座iii",
+    "436901": "komazawa:2026:gmsキャリア講座iv",
+    "436921": "komazawa:2026:gmsキャリア講座vi",
+    "407911": "komazawa:2026:ict基礎",
+    "408011": "komazawa:2026:ict基礎",
+    "408211": "komazawa:2026:ict基礎",
+    "408311": "komazawa:2026:ict基礎",
+    "408411": "komazawa:2026:ict基礎",
+    "403701": "komazawa:2026:internationalcommunicationi",
+    "403901": "komazawa:2026:internationalcommunicationi",
+    "404001": "komazawa:2026:internationalcommunicationi",
+    "404101": "komazawa:2026:internationalcommunicationi",
+    "404201": "komazawa:2026:internationalcommunicationi",
+    "404211": "komazawa:2026:internationalcommunicationi",
+    "404301": "komazawa:2026:internationalcommunicationi",
+    "404401": "komazawa:2026:internationalcommunicationi",
+    "404501": "komazawa:2026:internationalcommunicationi",
+    "404601": "komazawa:2026:internationalcommunicationi",
+    "404701": "komazawa:2026:internationalcommunicationi",
+    "404801": "komazawa:2026:internationalcommunicationi",
+    "404821": "komazawa:2026:internationalcommunicationi",
+    "404831": "komazawa:2026:internationalcommunicationi",
+    "404841": "komazawa:2026:internationalcommunicationi",
+    "411101": "komazawa:2026:internationalcommunicationii",
+    "411201": "komazawa:2026:internationalcommunicationii",
+    "411301": "komazawa:2026:internationalcommunicationii",
+    "411401": "komazawa:2026:internationalcommunicationii",
+    "411501": "komazawa:2026:internationalcommunicationii",
+    "411601": "komazawa:2026:internationalcommunicationii",
+    "411611": "komazawa:2026:internationalcommunicationii",
+    "411701": "komazawa:2026:internationalcommunicationii",
+    "411801": "komazawa:2026:internationalcommunicationii",
+    "411901": "komazawa:2026:internationalcommunicationii",
+    "412001": "komazawa:2026:internationalcommunicationii",
+    "412101": "komazawa:2026:internationalcommunicationii",
+    "412201": "komazawa:2026:internationalcommunicationii",
+    "412211": "komazawa:2026:internationalcommunicationii",
+    "412221": "komazawa:2026:internationalcommunicationii",
+    "443001": "komazawa:2026:journalismi",
+    "443101": "komazawa:2026:journalismii",
+    "400201": "komazawa:2026:oralcommunicationi",
+    "400301": "komazawa:2026:oralcommunicationi",
+    "400401": "komazawa:2026:oralcommunicationi",
+    "400501": "komazawa:2026:oralcommunicationi",
+    "400601": "komazawa:2026:oralcommunicationi",
+    "400701": "komazawa:2026:oralcommunicationi",
+    "400901": "komazawa:2026:oralcommunicationi",
+    "401001": "komazawa:2026:oralcommunicationi",
+    "401101": "komazawa:2026:oralcommunicationi",
+    "401201": "komazawa:2026:oralcommunicationi",
+    "401211": "komazawa:2026:oralcommunicationi",
+    "401221": "komazawa:2026:oralcommunicationi",
+    "401231": "komazawa:2026:oralcommunicationi",
+    "401241": "komazawa:2026:oralcommunicationi",
+    "401261": "komazawa:2026:oralcommunicationi",
+    "401401": "komazawa:2026:oralcommunicationii",
+    "401501": "komazawa:2026:oralcommunicationii",
+    "401601": "komazawa:2026:oralcommunicationii",
+    "401701": "komazawa:2026:oralcommunicationii",
+    "401801": "komazawa:2026:oralcommunicationii",
+    "401901": "komazawa:2026:oralcommunicationii",
+    "402101": "komazawa:2026:oralcommunicationii",
+    "402201": "komazawa:2026:oralcommunicationii",
+    "402301": "komazawa:2026:oralcommunicationii",
+    "402401": "komazawa:2026:oralcommunicationii",
+    "402411": "komazawa:2026:oralcommunicationii",
+    "402421": "komazawa:2026:oralcommunicationii",
+    "402431": "komazawa:2026:oralcommunicationii",
+    "402441": "komazawa:2026:oralcommunicationii",
+    "402461": "komazawa:2026:oralcommunicationii",
+    "408701": "komazawa:2026:oralcommunicationiii",
+    "408801": "komazawa:2026:oralcommunicationiii",
+    "408901": "komazawa:2026:oralcommunicationiii",
+    "409001": "komazawa:2026:oralcommunicationiii",
+    "409101": "komazawa:2026:oralcommunicationiii",
+    "409201": "komazawa:2026:oralcommunicationiii",
+    "409301": "komazawa:2026:oralcommunicationiii",
+    "409401": "komazawa:2026:oralcommunicationiii",
+    "409501": "komazawa:2026:oralcommunicationiii",
+    "409601": "komazawa:2026:oralcommunicationiii",
+    "409701": "komazawa:2026:oralcommunicationiii",
+    "409801": "komazawa:2026:oralcommunicationiii",
+    "409811": "komazawa:2026:oralcommunicationiii",
+    "409821": "komazawa:2026:oralcommunicationiii",
+    "409831": "komazawa:2026:oralcommunicationiii",
+    "441001": "komazawa:2026:studyabroadi",
+    "441151": "komazawa:2026:studyabroadii",
+    "441201": "komazawa:2026:studyabroadiii",
+    "441351": "komazawa:2026:studyabroadiv",
+    "434711": "komazawa:2026:webデザイン基礎",
+    "430401": "komazawa:2026:webデザイン応用",
+    "402501": "komazawa:2026:writtencommunicationi",
+    "402601": "komazawa:2026:writtencommunicationi",
+    "402801": "komazawa:2026:writtencommunicationi",
+    "402901": "komazawa:2026:writtencommunicationi",
+    "403001": "komazawa:2026:writtencommunicationi",
+    "403101": "komazawa:2026:writtencommunicationi",
+    "403201": "komazawa:2026:writtencommunicationi",
+    "403301": "komazawa:2026:writtencommunicationi",
+    "403401": "komazawa:2026:writtencommunicationi",
+    "403501": "komazawa:2026:writtencommunicationi",
+    "403601": "komazawa:2026:writtencommunicationi",
+    "403641": "komazawa:2026:writtencommunicationi",
+    "403651": "komazawa:2026:writtencommunicationi",
+    "403661": "komazawa:2026:writtencommunicationi",
+    "405011": "komazawa:2026:writtencommunicationi",
+    "404901": "komazawa:2026:writtencommunicationii",
+    "405001": "komazawa:2026:writtencommunicationii",
+    "405201": "komazawa:2026:writtencommunicationii",
+    "405301": "komazawa:2026:writtencommunicationii",
+    "405401": "komazawa:2026:writtencommunicationii",
+    "405501": "komazawa:2026:writtencommunicationii",
+    "405601": "komazawa:2026:writtencommunicationii",
+    "405801": "komazawa:2026:writtencommunicationii",
+    "405901": "komazawa:2026:writtencommunicationii",
+    "406001": "komazawa:2026:writtencommunicationii",
+    "406011": "komazawa:2026:writtencommunicationii",
+    "406031": "komazawa:2026:writtencommunicationii",
+    "406041": "komazawa:2026:writtencommunicationii",
+    "406051": "komazawa:2026:writtencommunicationii",
+    "406081": "komazawa:2026:writtencommunicationii",
+    "409901": "komazawa:2026:writtencommunicationiii",
+    "410001": "komazawa:2026:writtencommunicationiii",
+    "410101": "komazawa:2026:writtencommunicationiii",
+    "410201": "komazawa:2026:writtencommunicationiii",
+    "410301": "komazawa:2026:writtencommunicationiii",
+    "410401": "komazawa:2026:writtencommunicationiii",
+    "410501": "komazawa:2026:writtencommunicationiii",
+    "410601": "komazawa:2026:writtencommunicationiii",
+    "410701": "komazawa:2026:writtencommunicationiii",
+    "410801": "komazawa:2026:writtencommunicationiii",
+    "410901": "komazawa:2026:writtencommunicationiii",
+    "411001": "komazawa:2026:writtencommunicationiii",
+    "411011": "komazawa:2026:writtencommunicationiii",
+    "411021": "komazawa:2026:writtencommunicationiii",
+    "411031": "komazawa:2026:writtencommunicationiii",
+    "416201": "komazawa:2026:アドバンストマーケティング",
+    "430101": "komazawa:2026:インタラクション工学",
+    "417001": "komazawa:2026:インターネットとメディア",
+    "435681": "komazawa:2026:クラウドコンピューティング",
+    "434501": "komazawa:2026:クラウドサービスとデータマイニング",
+    "417621": "komazawa:2026:グローバルイシューと国際公法",
+    "417641": "komazawa:2026:グローバルイシューと国際私法",
+    "431601": "komazawa:2026:グローバルビジネス人材マネジメント",
+    "406901": "komazawa:2026:グローバルマネジメント",
+    "415901": "komazawa:2026:グローバルマーケティング",
+    "432301": "komazawa:2026:グローバルメディアガバナンス論",
+    "433001": "komazawa:2026:グローバル・ポリティックス",
+    "435901": "komazawa:2026:グローバル・マクロ経済論",
+    "436971": "komazawa:2026:グローバル・リレーションズ",
+    "432511": "komazawa:2026:グローバル・リーガルマインド",
+    "432801": "komazawa:2026:グローバル交流論",
+    "416501": "komazawa:2026:グローバル企業行動論",
+    "433401": "komazawa:2026:グローバル市民社会論",
+    "431111": "komazawa:2026:グローバル戦略論",
+    "427911": "komazawa:2026:グローバル経営論",
+    "432101": "komazawa:2026:グローバル経済開発論",
+    "428521": "komazawa:2026:コミュニケーションとテクノロジー",
+    "428501": "komazawa:2026:コミュニケーションとマスメディア",
+    "428541": "komazawa:2026:コミュニケーションと文化",
+    "416101": "komazawa:2026:コンテンツビジネス",
+    "430601": "komazawa:2026:コンピュータグラフィックス",
+    "428301": "komazawa:2026:コンピュータワークショップii",
+    "428001": "komazawa:2026:コンピュータワークショップiii",
+    "435011": "komazawa:2026:スクリーン・カルチャー",
+    "435661": "komazawa:2026:ソフトウェア設計",
+    "430301": "komazawa:2026:ソーシャルコンピューティング概論",
+    "437901": "komazawa:2026:ソーシャルメディア論",
+    "432561": "komazawa:2026:データサイエンス分析実習",
+    "435691": "komazawa:2026:データ構造とアルゴリズム",
+    "432201": "komazawa:2026:データ解析法入門",
+    "436411": "komazawa:2026:ドキュメンタリーの視線と実践",
+    "436511": "komazawa:2026:ドキュメンタリー制作演習",
+    "417211": "komazawa:2026:ヒューマンインタフェース",
+    "431811": "komazawa:2026:ファイナンスと経営学i",
+    "431911": "komazawa:2026:ファイナンスと経営学ii",
+    "432551": "komazawa:2026:プログラミング基礎",
+    "435511": "komazawa:2026:ポリティカル・サイエンス入門",
+    "432001": "komazawa:2026:マクロ経済分析基礎",
+    "435611": "komazawa:2026:マスメディアと政治",
+    "431511": "komazawa:2026:マーケティングコミュニケーション",
+    "431401": "komazawa:2026:マーケティングリサーチ入門",
+    "417301": "komazawa:2026:ミクロ経済分析基礎",
+    "437301": "komazawa:2026:メディアとセキュリティ",
+    "434101": "komazawa:2026:メディアとデータベース",
+    "416301": "komazawa:2026:メディアと企業",
+    "435401": "komazawa:2026:メディアイベント論",
+    "406701": "komazawa:2026:メディアリテラシー",
+    "427501": "komazawa:2026:メディア・コミュニケーション概論",
+    "427811": "komazawa:2026:メディア制度論",
+    "417601": "komazawa:2026:メディア文化論",
+    "436201": "komazawa:2026:メディア法基礎",
+    "436301": "komazawa:2026:メディア法応用",
+    "416701": "komazawa:2026:世界政治とメディア",
+    "434741": "komazawa:2026:中国の文化と社会",
+    "431701": "komazawa:2026:企業会計の実務",
+    "432521": "komazawa:2026:先端技術と法",
+    "421201": "komazawa:2026:入門演習a",
+    "421301": "komazawa:2026:入門演習a",
+    "421401": "komazawa:2026:入門演習a",
+    "421501": "komazawa:2026:入門演習a",
+    "421601": "komazawa:2026:入門演習a",
+    "421701": "komazawa:2026:入門演習a",
+    "421801": "komazawa:2026:入門演習a",
+    "421901": "komazawa:2026:入門演習a",
+    "422001": "komazawa:2026:入門演習a",
+    "422101": "komazawa:2026:入門演習a",
+    "422301": "komazawa:2026:入門演習a",
+    "422401": "komazawa:2026:入門演習a",
+    "422501": "komazawa:2026:入門演習a",
+    "422601": "komazawa:2026:入門演習a",
+    "422701": "komazawa:2026:入門演習a",
+    "422751": "komazawa:2026:入門演習a",
+    "422801": "komazawa:2026:入門演習a",
+    "422821": "komazawa:2026:入門演習a",
+    "422851": "komazawa:2026:入門演習a",
+    "423431": "komazawa:2026:入門演習a",
+    "428152": "komazawa:2026:入門演習a",
+    "420502": "komazawa:2026:入門演習b",
+    "422901": "komazawa:2026:入門演習b",
+    "423101": "komazawa:2026:入門演習b",
+    "423201": "komazawa:2026:入門演習b",
+    "423301": "komazawa:2026:入門演習b",
+    "423351": "komazawa:2026:入門演習b",
+    "423401": "komazawa:2026:入門演習b",
+    "423441": "komazawa:2026:入門演習b",
+    "423501": "komazawa:2026:入門演習b",
+    "423601": "komazawa:2026:入門演習b",
+    "423701": "komazawa:2026:入門演習b",
+    "423801": "komazawa:2026:入門演習b",
+    "423901": "komazawa:2026:入門演習b",
+    "424001": "komazawa:2026:入門演習b",
+    "424101": "komazawa:2026:入門演習b",
+    "424201": "komazawa:2026:入門演習b",
+    "424301": "komazawa:2026:入門演習b",
+    "424401": "komazawa:2026:入門演習b",
+    "424501": "komazawa:2026:入門演習b",
+    "424521": "komazawa:2026:入門演習b",
+    "424551": "komazawa:2026:入門演習b",
+    "414002": "komazawa:2026:卒業研究",
+    "414102": "komazawa:2026:卒業研究",
+    "414202": "komazawa:2026:卒業研究",
+    "414302": "komazawa:2026:卒業研究",
+    "414502": "komazawa:2026:卒業研究",
+    "414552": "komazawa:2026:卒業研究",
+    "414602": "komazawa:2026:卒業研究",
+    "414702": "komazawa:2026:卒業研究",
+    "414802": "komazawa:2026:卒業研究",
+    "414902": "komazawa:2026:卒業研究",
+    "415002": "komazawa:2026:卒業研究",
+    "415102": "komazawa:2026:卒業研究",
+    "415202": "komazawa:2026:卒業研究",
+    "415402": "komazawa:2026:卒業研究",
+    "415502": "komazawa:2026:卒業研究",
+    "415602": "komazawa:2026:卒業研究",
+    "415622": "komazawa:2026:卒業研究",
+    "415652": "komazawa:2026:卒業研究",
+    "415662": "komazawa:2026:卒業研究",
+    "415682": "komazawa:2026:卒業研究",
+    "415722": "komazawa:2026:卒業研究",
+    "435801": "komazawa:2026:国際経済統計入門",
+    "416801": "komazawa:2026:国際関係とメディア",
+    "434771": "komazawa:2026:地域研究i",
+    "434781": "komazawa:2026:地域研究ii",
+    "434791": "komazawa:2026:地域研究iii",
+    "428111": "komazawa:2026:基礎セミナーa",
+    "428121": "komazawa:2026:基礎セミナーa",
+    "428131": "komazawa:2026:基礎セミナーa",
+    "428141": "komazawa:2026:基礎セミナーa",
+    "428151": "komazawa:2026:基礎セミナーa",
+    "428161": "komazawa:2026:基礎セミナーa",
+    "428171": "komazawa:2026:基礎セミナーa",
+    "428181": "komazawa:2026:基礎セミナーa",
+    "428191": "komazawa:2026:基礎セミナーa",
+    "428211": "komazawa:2026:基礎セミナーa",
+    "428221": "komazawa:2026:基礎セミナーa",
+    "428231": "komazawa:2026:基礎セミナーa",
+    "419701": "komazawa:2026:基礎セミナーb",
+    "419751": "komazawa:2026:基礎セミナーb",
+    "419801": "komazawa:2026:基礎セミナーb",
+    "419901": "komazawa:2026:基礎セミナーb",
+    "420001": "komazawa:2026:基礎セミナーb",
+    "420201": "komazawa:2026:基礎セミナーb",
+    "420301": "komazawa:2026:基礎セミナーb",
+    "420401": "komazawa:2026:基礎セミナーb",
+    "420501": "komazawa:2026:基礎セミナーb",
+    "420551": "komazawa:2026:基礎セミナーb",
+    "420601": "komazawa:2026:基礎セミナーb",
+    "420701": "komazawa:2026:基礎セミナーb",
+    "420801": "komazawa:2026:基礎セミナーb",
+    "421001": "komazawa:2026:基礎セミナーb",
+    "421101": "komazawa:2026:基礎セミナーb",
+    "421121": "komazawa:2026:基礎セミナーb",
+    "421151": "komazawa:2026:基礎セミナーb",
+    "435311": "komazawa:2026:広告文化論",
+    "430201": "komazawa:2026:微分積分",
+    "412301": "komazawa:2026:応用演習a",
+    "412401": "komazawa:2026:応用演習a",
+    "412501": "komazawa:2026:応用演習a",
+    "412601": "komazawa:2026:応用演習a",
+    "412801": "komazawa:2026:応用演習a",
+    "412901": "komazawa:2026:応用演習a",
+    "413001": "komazawa:2026:応用演習a",
+    "413101": "komazawa:2026:応用演習a",
+    "413201": "komazawa:2026:応用演習a",
+    "413301": "komazawa:2026:応用演習a",
+    "413401": "komazawa:2026:応用演習a",
+    "413501": "komazawa:2026:応用演習a",
+    "413701": "komazawa:2026:応用演習a",
+    "413801": "komazawa:2026:応用演習a",
+    "413901": "komazawa:2026:応用演習a",
+    "413921": "komazawa:2026:応用演習a",
+    "413951": "komazawa:2026:応用演習a",
+    "413961": "komazawa:2026:応用演習a",
+    "413981": "komazawa:2026:応用演習a",
+    "415671": "komazawa:2026:応用演習a",
+    "415701": "komazawa:2026:応用演習a",
+    "414001": "komazawa:2026:応用演習b",
+    "414101": "komazawa:2026:応用演習b",
+    "414201": "komazawa:2026:応用演習b",
+    "414301": "komazawa:2026:応用演習b",
+    "414501": "komazawa:2026:応用演習b",
+    "414551": "komazawa:2026:応用演習b",
+    "414601": "komazawa:2026:応用演習b",
+    "414701": "komazawa:2026:応用演習b",
+    "414801": "komazawa:2026:応用演習b",
+    "414901": "komazawa:2026:応用演習b",
+    "415001": "komazawa:2026:応用演習b",
+    "415101": "komazawa:2026:応用演習b",
+    "415201": "komazawa:2026:応用演習b",
+    "415401": "komazawa:2026:応用演習b",
+    "415501": "komazawa:2026:応用演習b",
+    "415601": "komazawa:2026:応用演習b",
+    "415621": "komazawa:2026:応用演習b",
+    "415651": "komazawa:2026:応用演習b",
+    "415661": "komazawa:2026:応用演習b",
+    "415681": "komazawa:2026:応用演習b",
+    "415721": "komazawa:2026:応用演習b",
+    "407111": "komazawa:2026:情報学基礎",
+    "407211": "komazawa:2026:情報学基礎",
+    "407311": "komazawa:2026:情報学基礎",
+    "407511": "komazawa:2026:情報学基礎",
+    "430801": "komazawa:2026:情報社会論",
+    "437001": "komazawa:2026:技術とメディア",
+    "435101": "komazawa:2026:放送メディア論",
+    "432601": "komazawa:2026:数理統計",
+    "436651": "komazawa:2026:映像コンテンツデザイン",
+    "432401": "komazawa:2026:比較メディア制度論",
+    "436101": "komazawa:2026:特許と商標の経済分析",
+    "435631": "komazawa:2026:現代政治過程分析",
+    "431301": "komazawa:2026:異文化経営論",
+    "432901": "komazawa:2026:異文化間コミュニケーション論",
+    "431201": "komazawa:2026:知識経営論",
+    "430001": "komazawa:2026:社会科学の計量分析",
+    "430501": "komazawa:2026:社会課題とコミュニケーション",
+    "434811": "komazawa:2026:社会調査法入門",
+    "435701": "komazawa:2026:統合リスクマネジメント",
+    "430701": "komazawa:2026:線形代数",
+    "417651": "komazawa:2026:英文法",
+    "433201": "komazawa:2026:英語圏文学概論",
+    "433101": "komazawa:2026:英語学概論",
+    "436001": "komazawa:2026:著作権の経済分析",
+    "434911": "komazawa:2026:表象メディア論",
+    "436641": "komazawa:2026:視覚コンテンツデザイン",
+    "432501": "komazawa:2026:都市とメディア",
+    "442901": "komazawa:2026:音声学",
+    "436631": "komazawa:2026:音楽コンテンツデザイン",
+    "435201": "komazawa:2026:音楽メディア論"
+  },
+  "seminar_sids": [
+    "412301",
+    "412401",
+    "412501",
+    "412601",
+    "412801",
+    "412901",
+    "413001",
+    "413101",
+    "413201",
+    "413301",
+    "413401",
+    "413501",
+    "413701",
+    "413801",
+    "413901",
+    "413921",
+    "413951",
+    "413961",
+    "413981",
+    "414001",
+    "414002",
+    "414101",
+    "414102",
+    "414201",
+    "414202",
+    "414301",
+    "414302",
+    "414501",
+    "414502",
+    "414551",
+    "414552",
+    "414601",
+    "414602",
+    "414701",
+    "414702",
+    "414801",
+    "414802",
+    "414901",
+    "414902",
+    "415001",
+    "415002",
+    "415101",
+    "415102",
+    "415201",
+    "415202",
+    "415401",
+    "415402",
+    "415501",
+    "415502",
+    "415601",
+    "415602",
+    "415621",
+    "415622",
+    "415651",
+    "415652",
+    "415661",
+    "415662",
+    "415671",
+    "415681",
+    "415682",
+    "415701",
+    "415721",
+    "415722",
+    "419701",
+    "419751",
+    "419801",
+    "419901",
+    "420001",
+    "420201",
+    "420301",
+    "420401",
+    "420501",
+    "420502",
+    "420551",
+    "420601",
+    "420701",
+    "420801",
+    "421001",
+    "421101",
+    "421121",
+    "421151",
+    "421201",
+    "421301",
+    "421401",
+    "421501",
+    "421601",
+    "421701",
+    "421801",
+    "421901",
+    "422001",
+    "422101",
+    "422301",
+    "422401",
+    "422501",
+    "422601",
+    "422701",
+    "422751",
+    "422801",
+    "422821",
+    "422851",
+    "422901",
+    "423101",
+    "423201",
+    "423301",
+    "423351",
+    "423401",
+    "423431",
+    "423441",
+    "423501",
+    "423601",
+    "423701",
+    "423801",
+    "423901",
+    "424001",
+    "424101",
+    "424201",
+    "424301",
+    "424401",
+    "424501",
+    "424521",
+    "424551",
+    "428111",
+    "428121",
+    "428131",
+    "428141",
+    "428151",
+    "428152",
+    "428161",
+    "428171",
+    "428181",
+    "428191",
+    "428211",
+    "428221",
+    "428231"
+  ]
+}

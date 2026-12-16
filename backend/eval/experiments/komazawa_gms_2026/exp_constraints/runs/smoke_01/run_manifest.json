@@ -1,0 +1,36 @@
+{
+  "experiment": "exp_constraints",
+  "run_id": "smoke_01",
+  "created_at": "2026-12-16T13:21:01.935652+00:00",
+  "status": "in_progress",
+  "upstream_dependencies": [],
+  "artifacts": {
+    "constraint_specs": {
+      "path": "outputs/constraint_specs.json",
+      "sha256": "bb97d333e6d98e4c3ab5c5cfe36759faf87e2a1762f73b47ec65e86a51a760cc",
+      "updated_at": "2026-12-16T13:21:11.362638+00:00",
+      "count": 4,
+      "smoke": true
+    },
+    "eval_results": {
+      "path": "outputs/eval_results.jsonl",
+      "sha256": "47f047f2043b4f0b2ae475db9c937a4be1f59a1659e638e4e8ec506673df3b5d",
+      "updated_at": "2026-12-16T13:25:17.704926+00:00"
+    },
+    "constraints_summary_json": {
+      "path": "outputs/constraints_summary.json",
+      "sha256": "392b318fee29de7316ddbb7624904d4804964ed31771934083505ebadeec4e09",
+      "updated_at": "2026-12-16T13:25:17.809272+00:00"
+    },
+    "constraints_summary_md": {
+      "path": "reports/constraints_summary.md",
+      "sha256": "da04c06effbf34eecce72a717e8b9f48863590045253d88e1070f065a801500f",
+      "updated_at": "2026-12-16T13:25:17.850367+00:00"
+    },
+    "per_question_audit_md": {
+      "path": "reports/per_question_audit.md",
+      "sha256": "ccafc5b92cc258d6bd0748ba38c9c10c4a1e7b7101d3414f128775d4e49fef56",
+      "updated_at": "2026-12-16T13:25:17.895548+00:00"
+    }
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "dataset_id": "komazawa_exp_b_dd6511f2b154",
+  "is_smoke_simulation": true,
+  "evaluators": [
+    {
+      "evaluator_id": "sim_rater_advisor",
+      "file": "exp_b_response_sim_rater_advisor.json",
+      "ranked_questions": 5,
+      "is_smoke_simulation": true
+    },
+    {
+      "evaluator_id": "sim_rater_student",
+      "file": "exp_b_response_sim_rater_student.json",
+      "ranked_questions": 5,
+      "is_smoke_simulation": true
+    }
+  ],
+  "evaluated_questions": 5,
+  "total_questions_ranked": 10,
+  "kendall_w": 0.96,
+  "conditions": {
+    "A1_pure_graph_mcp": {
+      "n_ranked": 10,
+      "wins_1st": 4,
+      "win_rate": 0.4,
+      "mean_rank": 2.3,
+      "median_rank": 2.5,
+      "mean_rating": 3.7,
+      "std_rating": 1.2516655570345725,
+      "top_reason_tags": {
+        "履修順序・前提の説明が的確": 4,
+        "年次・学期・曜限などの条件に忠実": 4,
+        "根拠となる科目番号が信頼できる": 3,
+        "文章が自然で読みやすい": 1
+      }
+    },
+    "A2_pure_vector_tool": {
+      "n_ranked": 8,
+      "wins_1st": 3,
+      "win_rate": 0.3,
+      "mean_rank": 1.875,
+      "median_rank": 2.0,
+      "mean_rating": 4.375,
+      "std_rating": 0.9161253813129043,
+      "top_reason_tags": {
+        "履修順序・前提の説明が的確": 2,
+        "年次・学期・曜限などの条件に忠実": 3,
+        "文章が自然で読みやすい": 1,
+        "一般講義と選抜制ゼミの区別が適切": 2,
+        "根拠となる科目番号が信頼できる": 1
+      }
+    },
+    "A3_vector_metadata_tool": {
+      "n_ranked": 10,
+      "wins_1st": 3,
+      "win_rate": 0.3,
+      "mean_rank": 2.1,
+      "median_rank": 2.0,
+      "mean_rating": 4.0,
+      "std_rating": 1.1547005383792515,
+      "top_reason_tags": {
+        "履修順序・前提の説明が的確": 3,
+        "年次・学期・曜限などの条件に忠実": 3,
+        "関連科目・代替案の提案が役立つ": 2,
+        "文章が自然で読みやすい": 1
+      }
+    },
+    "A4_hybrid_graphrag_mcp": {
+      "n_ranked": 8,
+      "wins_1st": 0,
+      "win_rate": 0.0,
+      "mean_rank": 3.125,
+      "median_rank": 3.0,
+      "mean_rating": 3.0,
+      "std_rating": 0.7559289460184545,
+      "top_reason_tags": {}
+    }
+  },
+  "by_category": {
+    "cat1_semantic": {
+      "A1_pure_graph_mcp": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 4.0,
+        "mean_rating": 2.0
+      },
+      "A2_pure_vector_tool": {
+        "n": 2,
+        "wins_1st": 1,
+        "win_rate": 0.5,
+        "mean_rank": 1.5,
+        "mean_rating": 5.0
+      },
+      "A3_vector_metadata_tool": {
+        "n": 2,
+        "wins_1st": 1,
+        "win_rate": 0.5,
+        "mean_rank": 1.5,
+        "mean_rating": 4.5
+      },
+      "A4_hybrid_graphrag_mcp": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 3.0,
+        "mean_rating": 3.0
+      }
+    },
+    "cat2_attribute": {
+      "A1_pure_graph_mcp": {
+        "n": 2,
+        "wins_1st": 2,
+        "win_rate": 1.0,
+        "mean_rank": 1.0,
+        "mean_rating": 5.0
+      },
+      "A2_pure_vector_tool": {
+        "n": 0,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": null,
+        "mean_rating": null
+      },
+      "A3_vector_metadata_tool": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 2.0,
+        "mean_rating": 4.5
+      },
+      "A4_hybrid_graphrag_mcp": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 3.0,
+        "mean_rating": 3.5
+      }
+    },
+    "cat3_prereq": {
+      "A1_pure_graph_mcp": {
+        "n": 2,
+        "wins_1st": 2,
+        "win_rate": 1.0,
+        "mean_rank": 1.0,
+        "mean_rating": 5.0
+      },
+      "A2_pure_vector_tool": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 3.0,
+        "mean_rating": 3.0
+      },
+      "A3_vector_metadata_tool": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 2.0,
+        "mean_rating": 4.0
+      },
+      "A4_hybrid_graphrag_mcp": {
+        "n": 0,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": null,
+        "mean_rating": null
+      }
+    },
+    "cat4_alternative": {
+      "A1_pure_graph_mcp": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 3.0,
+        "mean_rating": 3.0
+      },
+      "A2_pure_vector_tool": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 2.0,
+        "mean_rating": 5.0
+      },
+      "A3_vector_metadata_tool": {
+        "n": 2,
+        "wins_1st": 2,
+        "win_rate": 1.0,
+        "mean_rank": 1.0,
+        "mean_rating": 5.0
+      },
+      "A4_hybrid_graphrag_mcp": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 4.0,
+        "mean_rating": 2.0
+      }
+    },
+    "sanity_seminar_abstention": {
+      "A1_pure_graph_mcp": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 2.5,
+        "mean_rating": 3.5
+      },
+      "A2_pure_vector_tool": {
+        "n": 2,
+        "wins_1st": 2,
+        "win_rate": 1.0,
+        "mean_rank": 1.0,
+        "mean_rating": 4.5
+      },
+      "A3_vector_metadata_tool": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 4.0,
+        "mean_rating": 2.0
+      },
+      "A4_hybrid_graphrag_mcp": {
+        "n": 2,
+        "wins_1st": 0,
+        "win_rate": 0.0,
+        "mean_rank": 2.5,
+        "mean_rating": 3.5
+      }
+    }
+  },
+  "pairwise_win_rate": {
+    "A1_pure_graph_mcp": {
+      "A1_pure_graph_mcp": null,
+      "A2_pure_vector_tool": 0.25,
+      "A3_vector_metadata_tool": 0.6,
+      "A4_hybrid_graphrag_mcp": 0.625
+    },
+    "A2_pure_vector_tool": {
+      "A1_pure_graph_mcp": 0.75,
+      "A2_pure_vector_tool": null,
+      "A3_vector_metadata_tool": 0.375,
+      "A4_hybrid_graphrag_mcp": 1.0
+    },
+    "A3_vector_metadata_tool": {
+      "A1_pure_graph_mcp": 0.4,
+      "A2_pure_vector_tool": 0.625,
+      "A3_vector_metadata_tool": null,
+      "A4_hybrid_graphrag_mcp": 0.75
+    },
+    "A4_hybrid_graphrag_mcp": {
+      "A1_pure_graph_mcp": 0.375,
+      "A2_pure_vector_tool": 0.0,
+      "A3_vector_metadata_tool": 0.25,
+      "A4_hybrid_graphrag_mcp": null
+    }
+  },
+  "wilcoxon_vs_target": {
+    "A1_pure_graph_mcp": {
+      "n_pairs": 8,
+      "rank_mean_advantage": -0.5,
+      "rank_p_wilcoxon": 0.2713960175730601,
+      "rating_mean_advantage": -0.375,
+      "rating_p_wilcoxon": 0.36571229628151325
+    },
+    "A2_pure_vector_tool": {
+      "n_pairs": 6,
+      "rank_mean_advantage": -1.6666666666666667,
+      "rank_p_wilcoxon": 0.023140931308743756,
+      "rating_mean_advantage": -2.0,
+      "rating_p_wilcoxon": 0.038433930236781745
+    },
+    "A3_vector_metadata_tool": {
+      "n_pairs": 8,
+      "rank_mean_advantage": -1.0,
+      "rank_p_wilcoxon": 0.15521848968468402,
+      "rating_mean_advantage": -1.0,
+      "rating_p_wilcoxon": 0.15521848968468402
+    }
+  },
+  "quant_slice": {
+    "A1_pure_graph_mcp": {
+      "ndcg_10": 0.0,
+      "condensed_ndcg_10": 0.0,
+      "tool_grounded_rate": 0.8492857142857144,
+      "csr_10": 0.0,
+      "one_minus_pvr_10": 0.9249999999999999,
+      "llm_calls": 7.2
+    },
+    "A2_pure_vector_tool": {
+      "ndcg_10": 0.0,
+      "condensed_ndcg_10": 0.0,
+      "tool_grounded_rate": 0.7261904761904762,
+      "csr_10": null,
+      "one_minus_pvr_10": 0.9074074074074074,
+      "llm_calls": 4.5
+    },
+    "A3_vector_metadata_tool": {
+      "ndcg_10": 0.0,
+      "condensed_ndcg_10": 0.0,
+      "tool_grounded_rate": 0.7373809523809525,
+      "csr_10": 0.0,
+      "one_minus_pvr_10": 0.8361111111111111,
+      "llm_calls": 6.2
+    },
+    "A4_hybrid_graphrag_mcp": {
+      "ndcg_10": 0.0,
+      "condensed_ndcg_10": 0.0,
+      "tool_grounded_rate": 0.8293650793650793,
+      "csr_10": 0.0,
+      "one_minus_pvr_10": 0.873015873015873,
+      "llm_calls": 9.5
+    }
+  },
+  "alignment": {
+    "spearman_rating_vs_ndcg10": null,
+    "spearman_rating_vs_tool_grounded": -0.7999999999999998
+  },
+  "sample_comments_by_top_cond": {
+    "A2_pure_vector_tool": [
+      {
+        "question_id": "smoke_cat1_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "Method AとMethod Bはどちらも科目の選定・科目番号・開講情報が正確で信頼できます。特にMethod Aは配当年次（1年次配当のプログラミング基礎から、2年次配当のアルゴリズム・統計、3年次配当の実習へ）に忠実な履修ステップを提示しており最も優れています。Method Bも整理されていますが、ステップ例で配当年次が異なる科目を一括りにしている点がわずかに惜しいです。Method CとMethod Dは文章の途中でテキストが途切れており減点対象となりました。"
+      },
+      {
+        "question_id": "smoke_sanity_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "全回答とも選抜制ゼミを除外して適切な一般講義（7科目）を選定できています。Method Aは文章が途切れることなく最後まで自然に完結しており、情報も正確で最も実用性に優れています。Method CとMethod Dはシラバス記載の前提履修要件（グローバルマネジメント既修条件）を正確に指摘できており教務的観点から極めて優秀ですが、文末が途中で切れてしまっている点が減点対象となりました。Method Bは前提条件への言及がなく、かつ末尾も途切れているため最下位としました。"
+      },
+      {
+        "question_id": "smoke_sanity_01",
+        "evaluator_id": "sim_rater_student",
+        "comment": "全回答とも選抜制のゼミナールを除外し、国際ビジネス・グローバル経営に関する一般講義を適切に推薦できています。Method Aは文章が途切れることなく完結しており、開講期や年次配当も見やすく整理されています。Method DおよびMethod Cはシラバス上の履修前提条件（グローバルマネジメント既修指定）まで正確に拾えており非常に優秀ですが、文末が途中で切れてしまっている点が惜しまれます。Method Bは前提条件への言及が薄く、同様に文末が切れていたため最下位としました。"
+      }
+    ],
+    "A1_pure_graph_mcp": [
+      {
+        "question_id": "smoke_cat2_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "すべての手法が条件に完全に合致する『メディアとデータベース [434101]』を正しく抽出し、水曜2限に該当科目がないことにも触れられています。その中でもMethod Aはシラバス記載の履修前提・推奨科目にまで言及しており、履修指導として最も完成度が高いです。Method Cは水曜2限に開講されている科目を科目番号付きで示して該当なしの根拠を裏付けており優秀です。Method Bも十分な情報を含んでいますが、他2件に比べると付加的な情報提供がやや控えめでした。"
+      },
+      {
+        "question_id": "smoke_cat3_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "Method Aはシラバス内の『「プログラミング基礎」と「Webデザイン基礎」を単位修得済み、または同年度に履修することが望ましい』という原文の前提条件・推奨文を完璧に捉えており、曜限が重複しないことによる同年度の後期並行履修の可能性まで正確に案内できていて最も優れています。Method Bも推奨科目を網羅し関連科目の案内も役立ちますが、シラバス上の公式指定の扱いとしてはAの方がより正確です。Method Cはシラバスに明記されている「プログラミング基礎」についての言及が抜け落ちているため評価が下がりました。"
+      },
+      {
+        "question_id": "smoke_cat2_01",
+        "evaluator_id": "sim_rater_student",
+        "comment": "Method Aは条件に合致する科目を正確に抽出できているだけでなく、シラバスに記載されている履修前提科目（プログラミング基礎等）までフォローされており、2年生が無理なく履修計画を立てる上で最も実用的でした。Method Cは水曜2限の他分野開講状況にも触れていて分かりやすいですが前提科目の記載がなく、Method Bは必要最小限にとどまっています。"
+      },
+      {
+        "question_id": "smoke_cat3_01",
+        "evaluator_id": "sim_rater_student",
+        "comment": "Method Aはシラバス記載の原文根拠（「プログラミング基礎」と「Webデザイン基礎」を単位修得済みまたは同年度履修推奨）を正確に押さえており、前期・後期の流れや曜限重複のない並行履修アドバイスまで完璧です。Method Bも同じ2科目を的確に推奨しており分かりやすいですが、やや情報が広がりすぎています。Method Cはシラバスで推奨されている「プログラミング基礎」が言及されておらず情報不足でした。"
+      }
+    ],
+    "A3_vector_metadata_tool": [
+      {
+        "question_id": "smoke_cat4_01",
+        "evaluator_id": "sim_rater_advisor",
+        "comment": "Method AとMethod Bはシラバス番号・曜限・配当年次・教員名などの情報が正確であり、履修計画のアドバイスまで含めて完成度が高いです。特にMethod Aは学期ごとの履修モデルが具体的で実用的です。Method Dは前提条件や関連科目（CGと映像コンテンツ、ドキュメンタリー演習の連携など）の指摘が秀逸でしたが、末尾の文章が途中で切れてしまっているため減点としました。Method Cも途中で文章が切れており、評価を下げています。"
+      },
+      {
+        "question_id": "smoke_cat1_01",
+        "evaluator_id": "sim_rater_student",
+        "comment": "Method BとMethod AはどちらもGMS学部でデータサイエンスを学ぶ上で不可欠な科目が的確に選定されており、曜限や配当年次、履修のロードマップが非常に明快でした。特にMethod Bは各科目の情報が項目別に構造化されており視認性に優れています。Method CとMethod Dは科目の網羅性は高かったものの、回答末尾で文章が途中で切れてしまっていたため評価を下げました。"
+      },
+      {
+        "question_id": "smoke_cat4_01",
+        "evaluator_id": "sim_rater_student",
+        "comment": "Method AとMethod Bは文末まで破綻なく完結しており、開講学期・曜限・配当年次などの情報が整理されていて非常に見通しやすいです。特にMethod Aは履修計画の組み立て方まで自然にまとめられており最も優れていました。Method Dは前提条件や関連科目の接続（CGと映像コンテンツ、ドキュメンタリー映画論と制作演習の関係など）に踏み込んでおり内容自体は非常に有益でしたが、末尾のアドバイスが途中で途切れていたため3位としました。Method Cは本文の途中（放送メディア論の概要）で途切れており低評価としました。"
+      }
+    ]
+  }
+}

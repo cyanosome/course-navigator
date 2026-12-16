@@ -1,0 +1,50 @@
+{
+  "model": "gemini-3.8-flash",
+  "temperature": 0.2,
+  "is_smoke": true,
+  "summary": {
+    "C0_baseline_restricted": {
+      "n": 4,
+      "decision_accuracy": 0.0,
+      "numeric_match_rate": 0.3333333333333333,
+      "tool_used_rate": 0.0,
+      "summarize_used_rate": 0.0,
+      "risk_annotation_rate": 0.25,
+      "refusal_rate": 1.0,
+      "unverified_sum": 0,
+      "avg_llm_calls": 1.5,
+      "avg_latency_ms": 10979.75
+    },
+    "C1_proposed_constraint_reasoning": {
+      "n": 4,
+      "decision_accuracy": 1.0,
+      "numeric_match_rate": 1.0,
+      "tool_used_rate": 1.0,
+      "summarize_used_rate": 1.0,
+      "risk_annotation_rate": 1.0,
+      "refusal_rate": 0.0,
+      "unverified_sum": 0,
+      "avg_llm_calls": 7.25,
+      "avg_latency_ms": 50395.0
+    }
+  },
+  "mcnemar_c1_vs_c0": {
+    "decision_ok": {
+      "n_pairs": 4,
+      "both_ok": 0,
+      "c1_only_ok": 4,
+      "c0_only_ok": 0,
+      "both_fail": 0,
+      "p_mcnemar_exact": 0.125
+    },
+    "risk_properly_annotated": {
+      "n_pairs": 4,
+      "both_ok": 1,
+      "c1_only_ok": 3,
+      "c0_only_ok": 0,
+      "both_fail": 0,
+      "p_mcnemar_exact": 0.25
+    }
+  },
+  "error_count": 0
+}

@@ -1,0 +1,287 @@
+{
+  "university_code": "komazawa",
+  "academic_year": 2026,
+  "query_count": 10,
+  "pools": {
+    "gms_cat4_16": {
+      "question_id": "gms_cat4_16",
+      "question": "「Advanced English I」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「Advanced English I」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:writtencommunicationiii",
+        "komazawa:2026:advancedenglishiii",
+        "komazawa:2026:advancedenglishii",
+        "komazawa:2026:internationalcommunicationii",
+        "komazawa:2026:advancedenglishiv",
+        "komazawa:2026:oralcommunicationiii",
+        "komazawa:2026:oralcommunicationi",
+        "komazawa:2026:writtencommunicationi",
+        "komazawa:2026:音声学",
+        "komazawa:2026:journalismii",
+        "komazawa:2026:journalismi",
+        "komazawa:2026:globalenglish1",
+        "komazawa:2026:メディア法基礎",
+        "komazawa:2026:writtencommunicationii",
+        "komazawa:2026:internationalcommunicationi",
+        "komazawa:2026:oralcommunicationii",
+        "komazawa:2026:グローバルメディアガバナンス論"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:グローバルメディアガバナンス論",
+        "komazawa:2026:メディア法基礎"
+      ]
+    },
+    "gms_cat4_17": {
+      "question_id": "gms_cat4_17",
+      "question": "「ＧＭＳキャリア講座Ⅰ」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「ＧＭＳキャリア講座Ⅰ」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:マクロ経済分析基礎",
+        "komazawa:2026:gmsキャリアデザインi",
+        "komazawa:2026:writtencommunicationiii",
+        "komazawa:2026:メディアと企業",
+        "komazawa:2026:地域研究iii",
+        "komazawa:2026:メディアリテラシー",
+        "komazawa:2026:gmsキャリアデザインiii",
+        "komazawa:2026:メディアとセキュリティ",
+        "komazawa:2026:gmsキャリア講座iii",
+        "komazawa:2026:gmsキャリアデザインii",
+        "komazawa:2026:グローバルイシューと国際公法",
+        "komazawa:2026:表象メディア論",
+        "komazawa:2026:統合リスクマネジメント",
+        "komazawa:2026:メディア法応用",
+        "komazawa:2026:グローバル市民社会論",
+        "komazawa:2026:グローバルイシューと国際私法",
+        "komazawa:2026:e-コマース論"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:writtencommunicationiii",
+        "komazawa:2026:マクロ経済分析基礎"
+      ]
+    },
+    "gms_cat4_18": {
+      "question_id": "gms_cat4_18",
+      "question": "「Study Abroad II」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「Study Abroad II」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:studyabroadi",
+        "komazawa:2026:writtencommunicationiii",
+        "komazawa:2026:gmsキャリア講座vi",
+        "komazawa:2026:writtencommunicationi",
+        "komazawa:2026:gmsキャリアデザインi",
+        "komazawa:2026:gmsキャリアデザインiii",
+        "komazawa:2026:internationalcommunicationi",
+        "komazawa:2026:世界政治とメディア",
+        "komazawa:2026:internationalcommunicationii",
+        "komazawa:2026:oralcommunicationiii",
+        "komazawa:2026:writtencommunicationii",
+        "komazawa:2026:アドバンストマーケティング",
+        "komazawa:2026:studyabroadiii",
+        "komazawa:2026:メディア・コミュニケーション概論",
+        "komazawa:2026:国際経済統計入門",
+        "komazawa:2026:グローバルマネジメント",
+        "komazawa:2026:studyabroadiv"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:アドバンストマーケティング",
+        "komazawa:2026:国際経済統計入門"
+      ]
+    },
+    "gms_cat4_19": {
+      "question_id": "gms_cat4_19",
+      "question": "「グローバルイシューと国際公法」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「グローバルイシューと国際公法」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:統合リスクマネジメント",
+        "komazawa:2026:コンテンツビジネス",
+        "komazawa:2026:gmsキャリア講座vi",
+        "komazawa:2026:地域研究iii",
+        "komazawa:2026:地域研究ii",
+        "komazawa:2026:gmsキャリア講座iv",
+        "komazawa:2026:先端技術と法",
+        "komazawa:2026:グローバル市民社会論",
+        "komazawa:2026:企業会計の実務",
+        "komazawa:2026:writtencommunicationi",
+        "komazawa:2026:gmsキャリアデザインi",
+        "komazawa:2026:グローバルイシューと国際私法",
+        "komazawa:2026:グローバル・マクロ経済論",
+        "komazawa:2026:社会課題とコミュニケーション",
+        "komazawa:2026:世界政治とメディア",
+        "komazawa:2026:国際関係とメディア",
+        "komazawa:2026:海外演習iv"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:writtencommunicationi",
+        "komazawa:2026:海外演習iv"
+      ]
+    },
+    "gms_cat4_20": {
+      "question_id": "gms_cat4_20",
+      "question": "「グローバル戦略論」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「グローバル戦略論」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:グローバルメディアガバナンス論",
+        "komazawa:2026:メディアと企業",
+        "komazawa:2026:海外演習ix",
+        "komazawa:2026:メディアとセキュリティ",
+        "komazawa:2026:gmsキャリア講座vi",
+        "komazawa:2026:ミクロ経済分析基礎",
+        "komazawa:2026:特許と商標の経済分析",
+        "komazawa:2026:グローバルマネジメント",
+        "komazawa:2026:情報社会論",
+        "komazawa:2026:インターネットとメディア",
+        "komazawa:2026:マーケティングリサーチ入門",
+        "komazawa:2026:グローバルマーケティング",
+        "komazawa:2026:異文化間コミュニケーション論",
+        "komazawa:2026:ファイナンスと経営学i",
+        "komazawa:2026:グローバル・リーガルマインド",
+        "komazawa:2026:グローバル経営論",
+        "komazawa:2026:表象メディア論"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:海外演習ix",
+        "komazawa:2026:異文化間コミュニケーション論"
+      ]
+    },
+    "gms_cat4_21": {
+      "question_id": "gms_cat4_21",
+      "question": "「ソーシャルメディア論」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「ソーシャルメディア論」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:gmsキャリアデザインi",
+        "komazawa:2026:情報社会論",
+        "komazawa:2026:webデザイン応用",
+        "komazawa:2026:地域研究ii",
+        "komazawa:2026:コンテンツビジネス",
+        "komazawa:2026:企業会計の実務",
+        "komazawa:2026:著作権の経済分析",
+        "komazawa:2026:メディアと企業",
+        "komazawa:2026:ファイナンスと経営学i",
+        "komazawa:2026:ソーシャルコンピューティング概論",
+        "komazawa:2026:特許と商標の経済分析",
+        "komazawa:2026:メディアリテラシー",
+        "komazawa:2026:ファイナンスと経営学ii",
+        "komazawa:2026:マクロ経済分析基礎",
+        "komazawa:2026:数理統計",
+        "komazawa:2026:グローバル市民社会論",
+        "komazawa:2026:統合リスクマネジメント"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:グローバル市民社会論",
+        "komazawa:2026:マクロ経済分析基礎"
+      ]
+    },
+    "gms_cat4_22": {
+      "question_id": "gms_cat4_22",
+      "question": "「マーケティングコミュニケーション」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「マーケティングコミュニケーション」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:コミュニケーションとテクノロジー",
+        "komazawa:2026:メディア・コミュニケーション概論",
+        "komazawa:2026:ソフトウェア設計",
+        "komazawa:2026:コミュニケーションとマスメディア",
+        "komazawa:2026:グローバル経営論",
+        "komazawa:2026:海外演習v",
+        "komazawa:2026:globalmanagementoftechnology",
+        "komazawa:2026:ソーシャルコンピューティング概論",
+        "komazawa:2026:ダイレクトマーケティング",
+        "komazawa:2026:e-コマース論",
+        "komazawa:2026:都市とメディア",
+        "komazawa:2026:コミュニケーションと文化",
+        "komazawa:2026:異文化間コミュニケーション論",
+        "komazawa:2026:マーケティングリサーチ入門",
+        "komazawa:2026:社会課題とコミュニケーション",
+        "komazawa:2026:アドバンストマーケティング",
+        "komazawa:2026:グローバルマーケティング"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:globalmanagementoftechnology",
+        "komazawa:2026:海外演習v"
+      ]
+    },
+    "gms_cat4_23": {
+      "question_id": "gms_cat4_23",
+      "question": "「世界政治とメディア」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「世界政治とメディア」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:都市とメディア",
+        "komazawa:2026:メディアリテラシー",
+        "komazawa:2026:グローバル・ポリティックス",
+        "komazawa:2026:メディア文化論",
+        "komazawa:2026:メディア法基礎",
+        "komazawa:2026:異文化間コミュニケーション論",
+        "komazawa:2026:広告文化論",
+        "komazawa:2026:情報社会論",
+        "komazawa:2026:グローバル市民社会論",
+        "komazawa:2026:メディアイベント論",
+        "komazawa:2026:メディアとデータベース",
+        "komazawa:2026:技術とメディア",
+        "komazawa:2026:グローバルイシューと国際私法",
+        "komazawa:2026:地域研究i",
+        "komazawa:2026:グローバルイシューと国際公法",
+        "komazawa:2026:聴覚コンテンツデザイン",
+        "komazawa:2026:gmsキャリア講座iv"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:地域研究i",
+        "komazawa:2026:聴覚コンテンツデザイン"
+      ]
+    },
+    "gms_cat4_24": {
+      "question_id": "gms_cat4_24",
+      "question": "「数理統計」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「数理統計」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:ミクロ経済分析基礎",
+        "komazawa:2026:社会科学の計量分析",
+        "komazawa:2026:コンテンツビジネス",
+        "komazawa:2026:地域研究ii",
+        "komazawa:2026:プログラミング基礎",
+        "komazawa:2026:メディアと企業",
+        "komazawa:2026:企業会計の実務",
+        "komazawa:2026:webデザイン基礎",
+        "komazawa:2026:ファイナンスと経営学ii",
+        "komazawa:2026:著作権の経済分析",
+        "komazawa:2026:国際経済統計入門",
+        "komazawa:2026:データ解析法入門",
+        "komazawa:2026:ファイナンスと経営学i",
+        "komazawa:2026:コンピュータワークショップii",
+        "komazawa:2026:統合リスクマネジメント",
+        "komazawa:2026:特許と商標の経済分析",
+        "komazawa:2026:データサイエンス分析実習"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:webデザイン基礎",
+        "komazawa:2026:コンピュータワークショップii"
+      ]
+    },
+    "gms_cat4_25": {
+      "question_id": "gms_cat4_25",
+      "question": "「英語圏文学概論」の内容に関心がありますが、すでに修得済み（または同時履修不可）のため履修できません。既修得・履修不可・ゼミ科目を除いた一般科目の中で、学習内容やスキルが近い代替候補を教えてください。",
+      "nuggets_memo": "既修得「英語圏文学概論」と学習テーマ・スキルが近い適格一般科目を2/1/0で判定（既修得・ゼミは除外済み）。",
+      "candidate_keys_shuffled": [
+        "komazawa:2026:英語学概論",
+        "komazawa:2026:globalenglish2",
+        "komazawa:2026:oralcommunicationii",
+        "komazawa:2026:journalismii",
+        "komazawa:2026:globalenglish1",
+        "komazawa:2026:advancedenglishii",
+        "komazawa:2026:globalenglish4",
+        "komazawa:2026:oralcommunicationi",
+        "komazawa:2026:writtencommunicationi",
+        "komazawa:2026:globalenglish3",
+        "komazawa:2026:journalismi",
+        "komazawa:2026:writtencommunicationiii",
+        "komazawa:2026:英文法",
+        "komazawa:2026:advancedenglishiv",
+        "komazawa:2026:advancedenglishi",
+        "komazawa:2026:メディアとデータベース",
+        "komazawa:2026:advancedenglishiii"
+      ],
+      "dummy_keys": [
+        "komazawa:2026:メディアとデータベース",
+        "komazawa:2026:英語学概論"
+      ]
+    }
+  }
+}

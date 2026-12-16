@@ -1,0 +1,54 @@
+{
+  "experiment": "cat2_4_gt",
+  "run_id": "run_01",
+  "created_at": "2026-12-10T11:23:41.926580+00:00",
+  "status": "in_progress",
+  "upstream_dependencies": [],
+  "artifacts": {
+    "cat2_specs": {
+      "path": "outputs/cat2_specs.json",
+      "sha256": "67204c5c5273dc5d040f048aa123a08aa63437dcf831d93214d1ab78d1e371c9",
+      "updated_at": "2026-12-10T12:10:51.347998+00:00",
+      "count": 25
+    },
+    "cat3_specs": {
+      "path": "outputs/cat3_specs.json",
+      "sha256": "478a429eb843586c0ccd296732bafa9f557cc88252911370d61bbcf7f638c185",
+      "updated_at": "2026-12-10T12:10:51.408239+00:00",
+      "count": 25
+    },
+    "cat4_specs": {
+      "path": "outputs/cat4_specs.json",
+      "sha256": "acdf46c583efb925fc41a62bd433ac6a96985269916cf60391aa62b1b05eff01",
+      "updated_at": "2026-12-10T12:10:51.528498+00:00",
+      "count": 25
+    },
+    "cat4b_pool_manifest": {
+      "path": "outputs/cat4b_pool_manifest.json",
+      "sha256": "9722159f0307c32fc93abd4892080b9482553f42cf4eab2a9d17dee291bb203e",
+      "updated_at": "2026-12-10T12:10:51.635474+00:00",
+      "count": 10
+    },
+    "sanity_specs": {
+      "path": "outputs/sanity_specs.json",
+      "sha256": "139fea6723a64edcdff1dbd2a4f2cb769f0cd937153901a3b12635ff25ec0517",
+      "updated_at": "2026-12-10T12:10:51.800416+00:00",
+      "count": 5
+    },
+    "cat3_implicit_prereq_audit_html": {
+      "path": "outputs/cat3_implicit_prereq_audit.html",
+      "sha256": "bcbe655e12616a08bf6072945dc6911ba3eaae96f13257ab86186216bc9fd5f7",
+      "updated_at": "2026-12-10T12:10:52.060651+00:00"
+    },
+    "cat4b_blind_annotation_html": {
+      "path": "outputs/cat4b_blind_annotation.html",
+      "sha256": "f192a368469b5f3affbc3a9a88ff66c9bd4d32b03f435d3d7de8a02d63b572f5",
+      "updated_at": "2026-12-10T12:10:52.266982+00:00"
+    },
+    "db_parity_report": {
+      "path": "reports/db_parity_report.md",
+      "sha256": "c4b5902e208f25bf92246cde34b25fe928dbc9393b06cff7fb20445d257edee6",
+      "updated_at": "2026-12-10T11:23:48.293085+00:00"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Post-hoc Blind Hole-Filling Annotation</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; max-width: 1120px; background: #f8fafc; color: #0f172a; line-height: 1.5; }
+    .toolbar { position: sticky; top: 0; background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; z-index: 10; }
+    .qbox { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .nugget { background: #eff6ff; border-left: 4px solid #2563eb; padding: 8px 12px; margin: 8px 0 12px; font-size: 0.92rem; }
+    .cand { border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 10px; background: #fff; }
+    .cand-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .meta { color: #475569; font-size: 0.85rem; margin: 4px 0; }
+    .desc { font-size: 0.9rem; color: #334155; margin-top: 6px; }
+    .btns button { border: 1px solid #cbd5e1; background: #f1f5f9; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-left: 4px; }
+    .btns button.active-2 { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btns button.active-1 { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .btns button.active-0 { background: #64748b; color: #fff; border-color: #64748b; }
+    button.export { background: #16a34a; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Post-hoc Blind Hole-Filling Annotation</strong> | 進捗: <span id="progress">0 / 0</span></div>
+    <button class="export" onclick="exportJson()">annotations.json を出力</button>
+  </div>
+  <div id="root"></div>
+  <script>
+    const ITEMS = [{"question_id": "smoke_cat1_01", "question": "将来データサイエンティストを目指したいのですが、Pythonやデータ分析、AIの基礎を実践的に学べるおすすめの科目はありますか？", "nuggets_memo": "", "candidates": [{"subject_key": "komazawa:2026:社会科学の計量分析", "name": "社会科学の計量分析", "req_type": "elective", "credits": 2.0, "year_range": "２〜４年次", "group_labels": ["【専門教育（応用）】法律・政治分野"], "instructors": ["眞栁 駿人"], "description": "この授業では統計ソフトRを利用し、実際に「手を動かして」データを分析する経験を積みます。まずデータのおおまかな性質をつかみ、これをグラフで視覚化するための手法を解説し、その後に「因果推論」を行うためのリサーチデザインや統計分析の手法について学びます。また最後に統計分析の手法を有効に使いこなすために、標本と母集団、推定や仮説検定などの統計学的な考え方の基礎について解説します。 授業は実習形式で実施します。毎回の授業への参加、またわからなかったところはその都度質問等を行って解決していくことが重要です。", "objectives": "1. 自分の関心に基づき,因果推論を行うために適切なリサーチデザインを作成する。 2. 統計ソフトRの基本的な扱い方を習得する。 3. データに対して統計分析を行い、仮説を検証・評価する。"}, {"subject_key": "komazawa:2026:データサイエンス分析実習", "name": "データサイエンス分析実習", "req_type": "elective", "credits": 2.0, "year_range": "３〜４年次", "group_labels": ["【専門教育（応用）】情報・コンピュータ・データサイエンス分野"], "instructors": ["青柳 西蔵", "梅田 道生", "絹川 真哉", "服部 哲"], "description": "データサイエンスとはコンピューターサイエンスと統計学を融合させ、現実の様々な課題解決につながる知見を与えるための新しい学問領域である。インターネットにより種々のデータ、しかもビックデータと呼ばれる膨大なデータが利用可能になってきたことから、メディア産業だけではなく、あらゆる産業においてその重要性が増している。本科目では、コンピューターサイエンスを専門とする教員と統計分析を専門とする教員によるオムニバス授業および実習により、データサイエンスの分析手法の基礎を身に着ける。", "objectives": "本授業は複数教員によるオムニバス授業であるが、分析ツールは授業を通してPythonを用いる。授業の第1段階はPythonの操作やデータ収集・データセット構築など、データサイエンス分析を行うための基礎を身に着ける。第2段階は統計手法によるデータ分析を学び、第3段階においてデータマイニングやディープラーニングなどコンピューターサイエンスにおけるデータ分析を学ぶ。これら3段階での学びを通じ、データサイエンスの分野におけるデファクトスタンダードとなっているPythonに習熟し、データ分析実務において即戦力となることが目標である。"}, {"subject_key": "komazawa:2026:データ解析法入門", "name": "データ解析法入門", "req_type": "elective", "credits": 2.0, "year_range": "２〜４年次", "group_labels": ["【専門教育（応用）】情報・コンピュータ・データサイエンス分野"], "instructors": ["廣瀬 毅士"], "description": "さまざまな施策の立案には正しい現状認識が前提となるが、そのためには適切な情報が必要である。しかしそれらの情報は自然に存在するのではなく、社会についてのデータを分析することによって得られる。この授業では社会調査のミクロデータを素材にしてPCを用いた集計方法を実践的に学び、社会について把握するための基本的なデータ分析手法について学ぶ。", "objectives": "実際の社会調査データを用いて、自ら仮説を立ててデータ分析を通じた検証ができるようになることを目標とする。Excelの機能を用いて基本的な統計量を計算することはもちろん、統計学によって社会や集団についての仮説を検証するための理論と方法を学ぶ。"}, {"subject_key": "komazawa:2026:微分積分", "name": "微分積分", "req_type": "elective", "credits": 2.0, "year_range": "１〜４年次", "group_labels": ["【専門教育（応用）】情報・コンピュータ・データサイエンス分野"], "instructors": ["藤代 一成"], "description": "メディア情報学との関わりを大切にしながら，大学数学の基礎分野の一つである微分積分学への入門的事項を学ぶ，", "objectives": "微分積分の諸概念がなぜメディア情報学において大切なのかが分かるようになる．また，将来必要になる局面で困らないように，例題を通し計算力を養うのと同時に，論理的思考も身につける．"}, {"subject_key": "komazawa:2026:クラウドサービスとデータマイニング", "name": "クラウドサービスとデータマイニング", "req_type": "elective", "credits": 2.0, "year_range": "２〜４年次", "group_labels": ["【専門教育（応用）】情報・コンピュータ・データサイエンス分野"], "instructors": ["吉田 尚史"], "description": "多種多様なメディアをコンピュータ上で実際に実現可能な状況となり、それらをクラウドコンピューティング環境のサービスを利用してメディアを利用することが一般的となった。今後は、それらのクラウドサービスを活用する方法、および、クラウドサービスを実現する方法が重要となる。さらに、クラウドサービス上のメディアやデータを利活用する方法として、データマイニングが重要となっている。この講義では、クラウドサービスを活用する方法論、クラウドサービスを実現する方法論、クラウドサービスの例としての検索技術、データマイニングの方法論などについて実習を伴って学習する。", "objectives": "クラウドサービスおよびデータマイニングに関する基礎事項、クラウドサービスを活用する方法論、実現する方法論、データマイニングの方法論を実習を伴って理解することを目標とする。"}, {"subject_key": "komazawa:2026:メディアとデータベース", "name": "メディアとデータベース", "req_type": "elective", "credits": 2.0, "year_range": "２〜４年次", "group_labels": ["【専門教育（応用）】情報・コンピュータ・データサイエンス分野"], "instructors": ["吉田 尚史"], "description": "現代社会では、インターネットや情報機器、測定機器の発展・普及により、人々の日々の生活が膨大な情報を生成し、コンピュータの管理の元で保存され、サービスを改善したり、公衆の利益のために使われたりする。そのため、情報をコンピュータを用いて活用するための技術、データベースの重要性は計り知れない。本講義では、データベースの基礎概念を学ぶ。次に、現代社会における代表的なデータベース技術であるリレーショナルデータベースの概念、設計、データの登録と検索の方法を学ぶ。さらにそれを用いたアプリケーションソフトウェア開発の実習も実施する。加えて、マルチメディア情報を格納するデータベースや、近年利用の広がるNoSQL等の発展的な技術動向についても学習する。", "objectives": "本講義の受講者は、将来的に技術者の立場でデータベースやそれを利用する情報システムを設計・開発する、あるいは利用者の立場でデータベースを利用して様々なデータを検索・利用することが予想される。本講義のねらいは、上記のような状況でデータベースを利用するための基礎的な知識・技術を習得することである。"}, {"subject_key": "komazawa:2026:データ構造とアルゴリズム", "name": "データ構造とアルゴリズム", "req_type": "elective", "credits": 2.0, "year_range": "２〜４年次", "group_labels": ["【専門教育（応用）】情報・コンピュータ・データサイエンス分野"], "instructors": ["小林 透"], "description": "AI世代を生きる我々にとって、その仕組みを知ることは、大きなアドバンテージとなる。本授業では、AIを構成する基本的仕組みであるデータ構造とアルゴリズムに関する事項を学ぶ。データ構造とは、扱いやすいように関連付けたデータの集まりのことであり、アルゴリズムとは、問題解決のための機械的な処理手順のことである。配列とリスト、スタックとキューなどのデータ構造の実現方法と、データ構造に対する要素の挿入や削除などの基本操作について習熟する。また、ソートなどの基本的なアルゴリズムの特徴を計算量の観点から学ぶ。", "objectives": "基本的なデータ構造とアルゴリズムについて説明できるようになる。実行効率の良いアルゴリズムの設計技法を習得する。目的に応じてPythonやJavaScript等の複数のプログラミング言語を用いて、効率の良いアルゴリズムを実装できるようになる。"}, {"subject_key": "komazawa:2026:プログラミング基礎", "name": "プログラミング基礎", "req_type": "elective_required", "credits": 2.0, "year_range": "１〜４年次", "group_labels": ["【専門教育（基礎2）】情報（選択必修③・2単位）"], "instructors": ["服部 哲"], "description": "【本科目は学部学科が定める主要授業科目です。】 プログラミングに対する基礎的な素養を持つことは、デジタル社会を生きる私たちにとって欠かすことができないものであろう。本科目では、人工知能（AI）やデータサイエンスの分野で利用されることが多いプログラミング言語「Python」により、プログラミングの基礎を学ぶ。実際にコンピュータプログラムを入力・実行することによって、プログラミングに対する基礎的素養を定着させる。したがってこの授業は、【講義】と【実習】が中心となる。", "objectives": "本科目は、グローバル・メディア・スタディーズ学部の学位授与の方針DP2とDP3に関連する。 本科目では、Pythonを通して、プログラミングの基本事項を理解することができる。"}, {"subject_key": "komazawa:2026:数理統計", "name": "数理統計", "req_type": "elective", "credits": 2.0, "year_range": "２〜４年次", "group_labels": ["【専門教育（応用）】情報・コンピュータ・データサイエンス分野"], "instructors": ["絹川 真哉"], "description": "ビジネスや政策におけるデータ分析の重要性が、情報通信分野はもとより、多くの産業・経済・社会の分野で増しており、分析の担い手であるデータサイエンティストの社会的な需要も大きくなっている。本講義では、データ分析の際の基礎となる数理統計学の基礎を学ぶ。授業は講義と小テスト・演習から構成され、ほぼ全て対面授業で実施される。授業は各回ごとの内容の積み重ねであり、途中で授業内容が理解できなくなると、その後の授業内容を理解するのは極めて困難である。分からないことは質問する積極性が求められる。", "objectives": "本科目の到達目標は、数理統計学の基礎的知識を習得することである。統計学はデータにもとづく実証分析が必要な学問分野全体で必須の知識であり、グローバル・メディア・スタディーズ学部の学位授与方針2「幅広い教養」を基本としつつ、同学位授与方針3「情報分析力と問題解決」とも関連が深い。実際の統計分析においてはコンピュータを利用するため、統計学の理論に習熟する必要は必ずしもない。しかし、その基礎知識なしでは、分析結果を課題解決に応用することはできないし、分析手法の誤用や分析結果の誤解を犯す可能性もある。この授業の履修により、学生は、様々な統計分析手法を、それらを支える理論的基礎を理解したうえで使うことができるようになる。"}]}];
+    const STORAGE_KEY = "cat1_blind_annotations_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function setGrade(qid, skey, grade) {
+      state[qid] = state[qid] || {};
+      state[qid][skey] = grade;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateButtons(qid, skey, grade);
+      updateProgress();
+    }
+
+    function updateButtons(qid, skey, grade) {
+      const row = document.getElementById(`row_${qid}_${skey}`);
+      if (!row) return;
+      row.querySelectorAll("button").forEach(b => b.className = "");
+      const btn = row.querySelector(`button[data-g="${grade}"]`);
+      if (btn) btn.className = "active-" + grade;
+    }
+
+    function updateProgress() {
+      let total = 0, done = 0;
+      ITEMS.forEach(it => it.candidates.forEach(c => {
+        total++;
+        if (state[it.question_id] && state[it.question_id][c.subject_key] !== undefined) done++;
+      }));
+      document.getElementById("progress").textContent = `${done} / ${total}`;
+    }
+
+    function render() {
+      const root = document.getElementById("root");
+      root.innerHTML = ITEMS.map(it => {
+        const cands = it.candidates.map(c => {
+          const cur = (state[it.question_id] || {})[c.subject_key];
+          return `
+            <div class="cand">
+              <div class="cand-head">
+                <div><strong>${c.name}</strong> <span class="meta">(${c.year_range} / ${c.req_type} / ${c.credits ?? '-'}単位)</span></div>
+                <div class="btns" id="row_${it.question_id}_${c.subject_key}">
+                  <button data-g="2" class="${cur===2?'active-2':''}" onclick="setGrade('${it.question_id}','${c.subject_key}',2)">2: 中核</button>
+                  <button data-g="1" class="${cur===1?'active-1':''}" onclick="setGrade('${it.question_id}','${c.subject_key}',1)">1: 関連</button>
+                  <button data-g="0" class="${cur===0?'active-0':''}" onclick="setGrade('${it.question_id}','${c.subject_key}',0)">0: 無関係</button>
+                </div>
+              </div>
+              <div class="meta">分野: ${(c.group_labels || []).join(' / ')} | 担当: ${(c.instructors || []).join(', ')}</div>
+              <div class="desc"><strong>概要:</strong> ${c.description || '（記載なし）'}</div>
+              <div class="desc"><strong>到達目標:</strong> ${c.objectives || '（記載なし）'}</div>
+            </div>
+          `;
+        }).join("");
+        return `
+          <div class="qbox">
+            <div><strong>[${it.question_id}]</strong> (${it.candidates.length} 候補)</div>
+            <div style="font-size:1.05rem;margin-top:4px;"><strong>質問:</strong> ${it.question}</div>
+            <div class="nugget"><strong>評価観点 (Nuggets):</strong> ${it.nuggets_memo}</div>
+            ${cands}
+          </div>
+        `;
+      }).join("");
+      updateProgress();
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type: "application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "annotations.json";
+      a.click();
+    }
+    render();
+  </script>
+</body>
+</html>

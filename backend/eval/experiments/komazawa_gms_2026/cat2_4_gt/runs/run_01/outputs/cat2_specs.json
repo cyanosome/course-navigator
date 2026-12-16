@@ -1,0 +1,1052 @@
+[
+  {
+    "question_id": "gms_cat2_01",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "前期（春学期）に開講されているオンライン（ハイブリッド）形式のGMS一般専門科目（ゼミ除く）をすべて教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "delivery_mode": "online_hybrid"
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.delivery_mode = $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "online_hybrid"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND c.delivery_mode = $delivery RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "delivery": "online_hybrid"
+      }
+    },
+    "relevance_grades": {
+      "402461": 2,
+      "416101": 2,
+      "427501": 2,
+      "434811": 2,
+      "436641": 2
+    },
+    "expected_count": 5,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=5）。"
+  },
+  {
+    "question_id": "gms_cat2_02",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "後期（秋学期）に開講されているオンライン（ハイブリッド）形式のGMS一般専門科目（ゼミ除く）をすべて教えてください。",
+    "filter": {
+      "semester_contains": "後期",
+      "delivery_mode": "online_hybrid"
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.delivery_mode = $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%後期%",
+        "online_hybrid"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND c.delivery_mode = $delivery RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "後期",
+        "delivery": "online_hybrid"
+      }
+    },
+    "relevance_grades": {
+      "401261": 2,
+      "406701": 2,
+      "427811": 2,
+      "432201": 2,
+      "432561": 2,
+      "437901": 2
+    },
+    "expected_count": 6,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=6）。"
+  },
+  {
+    "question_id": "gms_cat2_03",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "2年次で履修可能なオンライン（ハイブリッド）形式のGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "delivery_mode": "online_hybrid",
+      "target_year_num": 2
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.year_range = ANY($1) AND c.delivery_mode = $2 ORDER BY c.syllabus_id",
+      "params": [
+        [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ],
+        "online_hybrid"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND c.year_range IN $years AND c.delivery_mode = $delivery RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "years": [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ],
+        "delivery": "online_hybrid"
+      }
+    },
+    "relevance_grades": {
+      "416101": 2,
+      "427501": 2,
+      "427811": 2,
+      "432201": 2,
+      "434811": 2,
+      "436641": 2,
+      "437901": 2
+    },
+    "expected_count": 7,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=7）。"
+  },
+  {
+    "question_id": "gms_cat2_04",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "前期に開講されているGMS選択必修科目（一般開講・ゼミ除く）を一覧で教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "req_type": "elective_required"
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c JOIN course_requirements cr ON cr.syllabus_id = c.syllabus_id WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND cr.requirement_type = $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "elective_required"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course)-[:INSTANCE_OF]->(sub:Subject) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND sub.req_type = $req_type RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "req_type": "elective_required"
+      }
+    },
+    "relevance_grades": {
+      "416301": 2,
+      "416501": 2,
+      "417301": 2,
+      "428541": 2,
+      "430801": 2,
+      "431111": 2,
+      "432001": 2,
+      "432511": 2,
+      "432551": 2,
+      "434911": 2,
+      "435511": 2
+    },
+    "expected_count": 11,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=11）。"
+  },
+  {
+    "question_id": "gms_cat2_05",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "後期に開講されているGMS選択必修科目（一般開講・ゼミ除く）を一覧で教えてください。",
+    "filter": {
+      "semester_contains": "後期",
+      "req_type": "elective_required"
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c JOIN course_requirements cr ON cr.syllabus_id = c.syllabus_id WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND cr.requirement_type = $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%後期%",
+        "elective_required"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course)-[:INSTANCE_OF]->(sub:Subject) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND sub.req_type = $req_type RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "後期",
+        "req_type": "elective_required"
+      }
+    },
+    "relevance_grades": {
+      "415901": 2,
+      "416801": 2,
+      "417001": 2,
+      "417601": 2,
+      "432301": 2,
+      "435611": 2,
+      "436201": 2,
+      "437001": 2,
+      "437301": 2
+    },
+    "expected_count": 9,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=9）。"
+  },
+  {
+    "question_id": "gms_cat2_06",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "前期・月1限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月1",
+      "target_year_num": null
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月1%"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月1"
+      }
+    },
+    "relevance_grades": {
+      "400201": 2,
+      "400301": 2,
+      "402501": 2,
+      "402601": 2,
+      "434501": 2
+    },
+    "expected_count": 5,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=5）。"
+  },
+  {
+    "question_id": "gms_cat2_07",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "1年次が履修可能で、前期・月1限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月1",
+      "target_year_num": 1
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月1%",
+        [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月1",
+        "years": [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "400201": 2,
+      "400301": 2,
+      "402501": 2,
+      "402601": 2
+    },
+    "expected_count": 4,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=4）。"
+  },
+  {
+    "question_id": "gms_cat2_08",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "前期・月2限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月2",
+      "target_year_num": null
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月2%"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月2"
+      }
+    },
+    "relevance_grades": {
+      "400401": 2,
+      "400501": 2,
+      "402801": 2,
+      "402901": 2,
+      "404901": 2,
+      "430801": 2,
+      "432001": 2,
+      "432551": 2,
+      "435661": 2,
+      "436901": 2,
+      "442201": 2
+    },
+    "expected_count": 11,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=11）。"
+  },
+  {
+    "question_id": "gms_cat2_09",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "1年次が履修可能で、前期・月2限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月2",
+      "target_year_num": 1
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月2%",
+        [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月2",
+        "years": [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "400401": 2,
+      "400501": 2,
+      "402801": 2,
+      "402901": 2,
+      "432551": 2,
+      "442201": 2
+    },
+    "expected_count": 6,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=6）。"
+  },
+  {
+    "question_id": "gms_cat2_10",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "2年次が履修可能で、前期・月2限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月2",
+      "target_year_num": 2
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月2%",
+        [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月2",
+        "years": [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "404901": 2,
+      "430801": 2,
+      "432001": 2,
+      "432551": 2,
+      "435661": 2,
+      "436901": 2,
+      "442201": 2
+    },
+    "expected_count": 7,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=7）。"
+  },
+  {
+    "question_id": "gms_cat2_11",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "3年次が履修可能で、前期・月2限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月2",
+      "target_year_num": 3
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月2%",
+        [
+          "３年次",
+          "２〜３年次",
+          "２〜４年次",
+          "３〜４年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月2",
+        "years": [
+          "３年次",
+          "２〜３年次",
+          "２〜４年次",
+          "３〜４年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "430801": 2,
+      "432001": 2,
+      "432551": 2,
+      "435661": 2,
+      "436901": 2,
+      "442201": 2
+    },
+    "expected_count": 6,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=6）。"
+  },
+  {
+    "question_id": "gms_cat2_12",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "前期・月4限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月4",
+      "target_year_num": null
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月4%"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月4"
+      }
+    },
+    "relevance_grades": {
+      "400601": 2,
+      "400701": 2,
+      "403001": 2,
+      "403101": 2,
+      "408011": 2,
+      "408801": 2,
+      "442901": 2,
+      "443001": 2
+    },
+    "expected_count": 8,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=8）。"
+  },
+  {
+    "question_id": "gms_cat2_13",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "1年次が履修可能で、前期・月4限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月4",
+      "target_year_num": 1
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月4%",
+        [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月4",
+        "years": [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "400601": 2,
+      "400701": 2,
+      "403001": 2,
+      "403101": 2,
+      "408011": 2
+    },
+    "expected_count": 5,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=5）。"
+  },
+  {
+    "question_id": "gms_cat2_14",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "2年次が履修可能で、前期・月4限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月4",
+      "target_year_num": 2
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月4%",
+        [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月4",
+        "years": [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "408011": 2,
+      "408801": 2,
+      "442901": 2,
+      "443001": 2
+    },
+    "expected_count": 4,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=4）。"
+  },
+  {
+    "question_id": "gms_cat2_15",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "3年次が履修可能で、前期・月4限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月4",
+      "target_year_num": 3
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月4%",
+        [
+          "３年次",
+          "２〜３年次",
+          "２〜４年次",
+          "３〜４年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月4",
+        "years": [
+          "３年次",
+          "２〜３年次",
+          "２〜４年次",
+          "３〜４年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "442901": 2,
+      "443001": 2
+    },
+    "expected_count": 2,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=2）。"
+  },
+  {
+    "question_id": "gms_cat2_16",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "前期・月5限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月5",
+      "target_year_num": null
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月5%"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月5"
+      }
+    },
+    "relevance_grades": {
+      "400901": 2,
+      "403201": 2,
+      "405001": 2,
+      "408901": 2,
+      "409001": 2
+    },
+    "expected_count": 5,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=5）。"
+  },
+  {
+    "question_id": "gms_cat2_17",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "1年次が履修可能で、前期・月5限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月5",
+      "target_year_num": 1
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月5%",
+        [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月5",
+        "years": [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "400901": 2,
+      "403201": 2
+    },
+    "expected_count": 2,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=2）。"
+  },
+  {
+    "question_id": "gms_cat2_18",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "2年次が履修可能で、前期・月5限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "月5",
+      "target_year_num": 2
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%月5%",
+        [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "月5",
+        "years": [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "405001": 2,
+      "408901": 2,
+      "409001": 2
+    },
+    "expected_count": 3,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=3）。"
+  },
+  {
+    "question_id": "gms_cat2_19",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "前期・火1限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "火1",
+      "target_year_num": null
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%火1%"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "火1"
+      }
+    },
+    "relevance_grades": {
+      "401001": 2,
+      "401101": 2,
+      "403301": 2,
+      "403401": 2,
+      "407311": 2,
+      "416101": 2,
+      "431511": 2,
+      "435311": 2,
+      "435691": 2
+    },
+    "expected_count": 9,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=9）。"
+  },
+  {
+    "question_id": "gms_cat2_20",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "1年次が履修可能で、前期・火1限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "火1",
+      "target_year_num": 1
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%火1%",
+        [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "火1",
+        "years": [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "401001": 2,
+      "401101": 2,
+      "403301": 2,
+      "403401": 2,
+      "407311": 2,
+      "416101": 2,
+      "431511": 2
+    },
+    "expected_count": 7,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=7）。"
+  },
+  {
+    "question_id": "gms_cat2_21",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "2年次が履修可能で、前期・火1限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "火1",
+      "target_year_num": 2
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%火1%",
+        [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "火1",
+        "years": [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "416101": 2,
+      "431511": 2,
+      "435691": 2
+    },
+    "expected_count": 3,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=3）。"
+  },
+  {
+    "question_id": "gms_cat2_22",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "3年次が履修可能で、前期・火1限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "火1",
+      "target_year_num": 3
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%火1%",
+        [
+          "３年次",
+          "２〜３年次",
+          "２〜４年次",
+          "３〜４年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "火1",
+        "years": [
+          "３年次",
+          "２〜３年次",
+          "２〜４年次",
+          "３〜４年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "416101": 2,
+      "431511": 2,
+      "435311": 2,
+      "435691": 2
+    },
+    "expected_count": 4,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=4）。"
+  },
+  {
+    "question_id": "gms_cat2_23",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "前期・火2限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "火2",
+      "target_year_num": null
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%火2%"
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "火2"
+      }
+    },
+    "relevance_grades": {
+      "401201": 2,
+      "401211": 2,
+      "403501": 2,
+      "403601": 2,
+      "407911": 2,
+      "416501": 2,
+      "428501": 2,
+      "432401": 2,
+      "436411": 2
+    },
+    "expected_count": 9,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=9）。"
+  },
+  {
+    "question_id": "gms_cat2_24",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "1年次が履修可能で、前期・火2限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "火2",
+      "target_year_num": 1
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%火2%",
+        [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "火2",
+        "years": [
+          "１年次",
+          "１〜２年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "401201": 2,
+      "401211": 2,
+      "403501": 2,
+      "403601": 2,
+      "407911": 2
+    },
+    "expected_count": 5,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=5）。"
+  },
+  {
+    "question_id": "gms_cat2_25",
+    "category": "cat2_attribute",
+    "eval_granularity": "course",
+    "question": "2年次が履修可能で、前期・火2限に開講されているGMS一般専門科目（ゼミ除く）を教えてください。",
+    "filter": {
+      "semester_contains": "前期",
+      "sched_contains": "火2",
+      "target_year_num": 2
+    },
+    "sql_verification": {
+      "query": "SELECT DISTINCT c.syllabus_id FROM courses c WHERE NOT (c.subject_name LIKE '基礎セミナー%' OR c.subject_name LIKE '入門演習%' OR c.subject_name LIKE '応用演習%' OR c.subject_name LIKE '卒業研究%') AND c.semester LIKE $1 AND c.term_schedule LIKE $2 AND c.year_range = ANY($3) ORDER BY c.syllabus_id",
+      "params": [
+        "%前期%",
+        "%火2%",
+        [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      ]
+    },
+    "cypher_verification": {
+      "query": "MATCH (c:Course) WHERE NOT (c)-[:PART_OF_SEMINAR]->(:Seminar) AND coalesce(c.semester, '') CONTAINS $sem AND coalesce(c.term_schedule, '') CONTAINS $sched AND c.year_range IN $years RETURN DISTINCT c.syllabus_id AS syllabus_id ORDER BY syllabus_id",
+      "params": {
+        "sem": "前期",
+        "sched": "火2",
+        "years": [
+          "２年次",
+          "１〜２年次",
+          "２〜３年次",
+          "２〜４年次",
+          "１〜４年次"
+        ]
+      }
+    },
+    "relevance_grades": {
+      "407911": 2,
+      "416501": 2,
+      "428501": 2
+    },
+    "expected_count": 3,
+    "gt_rationale": "非ゼミ248開講に対する決定論的属性フィルタ（件数=3）。"
+  }
+]
