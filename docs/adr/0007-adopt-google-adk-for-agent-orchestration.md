@@ -1,6 +1,6 @@
 # [ADR-0007] Agent オーケストレーション基盤としての Google ADK (Agent Development Kit) 採用
 
-- **ステータス**: 提案中 (Proposed)
+- **ステータス**: 承認済 (Accepted)
 - **起票日**: 2026-08-24
 - **決定者 / 議論の場**: akiha (@Akitoshi-Hasegawa), yuto (@cyanosome)
 - **関連リンク**: Commit `8560726`, Commit `bcc55ad`, `backend/agent/src/agent/workflow.py`, `backend/agent/src/agent/nodes.py`, `backend/agent/src/agent/runner.py`, `backend/agent/src/agent/trace.py`
@@ -46,6 +46,7 @@
 **採用**: **選択肢 C: Google ADK (Agent Development Kit)**
 
 ### 選定理由
+
 1. **Python 3.14 での完全な動作確認**:
    - 実機検証により、`requires-python = ">=3.14"` のまま `uv add "google-adk[mcp]"` が依存競合を起こさずに導入できることを確認（CPython 3.14.3 / `google-adk` 2.6.2〜2.7.1 / `google-genai` / `mcp` 1.29.0）。
    - Python バージョンの引き下げや、Agent だけを別コンテナに切り出すといったインフラの複雑化を一切回避できた。

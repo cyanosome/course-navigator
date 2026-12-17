@@ -1,6 +1,6 @@
 # [ADR-0011] 専門科目シラバス非公開に伴う長崎大学 Ingestion の一時停止と駒澤大学データへのピボット
 
-- **ステータス**: 提案中 (Proposed)
+- **ステータス**: 承認済 (Accepted)
 - **起票日**: 2026-10-08
 - **決定者 / 議論の場**: yuto (@cyanosome),
 - **関連リンク**: [ADR-0009](0009-prioritize-nagasaki-univ-ingestion-for-prototype.md), `docs/roadmap.md` (Phase 3), `ingestion/README.md`

@@ -1,6 +1,6 @@
 # [ADR-0024] マルチ大学展開・学術オントロジー統合に向けた決定論的 UUIDv5 サロゲートキー基盤の策定
 
-- **ステータス**: 提案中 (Proposed)
+- **ステータス**: 置換済み(Superseded by ADR-0027)
 - **起票日**: 2026-11-10
 - **決定者 / 議論の場**: cyanosome, Antigravity
 - **関連リンク**: [ADR-0002](0002-use-polyglot-persistence-postgres-and-neo4j.md), [ADR-0016](0016-neo4j-curriculum-dag-and-course-loader-architecture.md), [ADR-0017](0017-postgres-schema-and-verification-tool-for-course-ingestion.md), `experiments/exp03_kansai_2026/reports/vector-vs-graph-evaluation.md`
@@ -10,6 +10,7 @@
 ## 1. 背景と課題 (Context & Problem Statement)
 
 ### 客観的事実 (Facts)
+
 1. **現行の自然キー運用**:
    - 現在の「Course Navigator」本番パイプライン（関西大学データ）では、大学シラバスシステム固有の識別子である `syllabus_id`（例: `'011877'`）を PostgreSQL の `courses.syllabus_id`（主キー）および Neo4j の `(:Course {syllabus_id})`（一意制約）として採用し、両 DB の双方向結合を行っている（[ADR-0016](0016-neo4j-curriculum-dag-and-course-loader-architecture.md), [ADR-0017](0017-postgres-schema-and-verification-tool-for-course-ingestion.md)）。
    - 単一大学・単一開講年度（2026年度）においては、各開講クラス・担当教員ごとに一意な `syllabus_id` が発行されているため、キーの衝突は発生せず正常に機能している。
@@ -19,6 +20,7 @@
    - さらに、「ACM/IEEE CS2023 国際標準オントロジー」を共通ハブとし、大学シラバスと学外Web公開教材（Coursera、edX 等）を有機的に結びつける多層知識グラフの構築を目標としている（`experiments/exp03_kansai_2026/reports/vector-vs-graph-evaluation.md`）。
 
 ### 課題と分析・意見 (Opinions / Assessment)
+
 - **大学ローカル採番への依存リスク**:
   - `course_code`（科目コード）は同一科目名（例: 微分積分１）のクラス分け・担当教員違いで重複するため主キーには使えない。
   - 一方で `syllabus_id` は大学内部のWebシステム実装（URLパラメータ等）に強く依存しており、他大学のデータを取り込んだ際に同一文字列のIDが衝突するリスクが極めて高い。
@@ -69,6 +71,7 @@
 ## 5. 各選択肢の評価 (Pros & Cons)
 
 ### 選択肢 A: 自然キーの複合文字列プレフィックス拡張（見送り案）
+
 - **メリット (+)**:
   - 人間が文字列を見ただけで大学・年度・シラバスIDが判読できる。
 - **デメリット・見送り理由 (-)**:
@@ -76,12 +79,14 @@
   - 文字列フォーマットのパーシング依存がシステム全体に広がり、抽象度が低い。
 
 ### 選択肢 B: ランダム UUID (UUIDv4) 生成（見送り案）
+
 - **メリット (+)**:
   - 実装が最も容易。
 - **デメリット・見送り理由 (-)**:
   - パイプラインを再実行するたびに全科目の ID が刷新されてしまい、外部キャッシュ、評価ハーネスのログ、外部教材とのマッピング関係が全滅する致命的な欠陥がある。
 
 ### 選択肢 C: 決定論的 UUID (UUIDv5) サロゲートキー基盤（採用案）
+
 - **メリット (+)**:
   - 冪等性・再現性・抽象度・インデックス性能のすべてを最高水準で満たす。
   - 自然キー `syllabus_id` を消す必要はなく、`course_uuid` を併設（サロゲートキー）として段階的に追加できる。
@@ -102,7 +107,7 @@ NAMESPACE_COURSE_NAVIGATOR = uuid.UUID("7b3f3b92-5e1a-4d2c-8a1a-3a2e5d7c9f01")
 
 def generate_course_uuid(university_code: str, academic_year: int, syllabus_id: str) -> uuid.UUID:
     """決定論的 UUIDv5 を生成する。
-    
+
     Args:
         university_code: 大学識別コード (例: "kansai", "komazawa", "nagasaki")
         academic_year: 開講年度 (例: 2026)
@@ -117,12 +122,14 @@ def generate_course_uuid(university_code: str, academic_year: int, syllabus_id: 
 ### 6.2 データベーススキーマ拡張イメージ
 
 #### PostgreSQL スキーマ拡張
+
 ```sql
 ALTER TABLE courses ADD COLUMN IF NOT EXISTS course_uuid UUID;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_courses_course_uuid ON courses (course_uuid);
 ```
 
 #### Neo4j スキーマ拡張
+
 ```cypher
 CREATE CONSTRAINT IF NOT EXISTS FOR (c:Course) REQUIRE c.course_uuid IS UNIQUE;
 ```

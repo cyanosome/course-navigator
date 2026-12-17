@@ -1,6 +1,6 @@
 # [ADR-0012] Neo4j MCP サーバーの Backend 同居（stdio）方式の採用と動的探索基盤の確立
 
-- **ステータス**: 提案中 (Proposed)
+- **ステータス**: 承認済 (Accepted)
 - **起票日**: 2026-09-12
 - **決定者 / 議論の場**: akiha (@Akitoshi-Hasegawa), yuto (@cyanosome)
 - **関連リンク**: `backend/pyproject.toml`, `backend/Dockerfile`, `backend/tests/test_mcp.py`, ADR-0003, ADR-0005, ADR-0007, ADR-0010

@@ -1,6 +1,6 @@
 # [ADR-0005] グラフ多段探索モジュール (traversal.py) の合意契約と Envelope パターンの採用
 
-- **ステータス**: 提案中 (Proposed)
+- **ステータス**: 承認済 (Accepted)
 - **起票日**: 2026-08-12
 - **決定者 / 議論の場**: akiha (@Akitoshi-Hasegawa), yuto (@cyanosome)
 - **関連リンク**: Commit `032033c`, Commit `010d046`, PR #2, `backend/graph/traversal.py`, `backend/src/course_core/schemas/traversal.py`
