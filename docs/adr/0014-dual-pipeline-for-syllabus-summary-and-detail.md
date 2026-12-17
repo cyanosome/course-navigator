@@ -1,9 +1,12 @@
-# [ADR-0013] シラバス情報パーサーにおけるサマリー版・詳細版の2系統アーキテクチャとスキーマ互換設計
+# [ADR-0014] シラバス情報パーサーにおけるサマリー版・詳細版の2系統アーキテクチャとスキーマ互換設計
 
-- **ステータス**: 提案中 (Proposed)
+- **ステータス**: 置換 (Superseded by ADR-0017, ADR-0025, ADR-0027)
 - **起票日**: 2026-10-10
 - **決定者 / 議論の場**: yuto (@cyanosome)
-- **関連リンク**: [ADR-0002](0002-use-polyglot-persistence-postgres-and-neo4j.md), [ADR-0008](0008-refactor-uv-workspace-and-separate-ingestion.md), [ADR-0011](0011-pivot-from-nagasaki-to-komazawa-ingestion.md), `ingestion/README.md`, `ingestion/src/parsers/komazawa/parser.py`, `ingestion/src/graph/loader.py`
+- **関連リンク**: [ADR-0002](0002-use-polyglot-persistence-postgres-and-neo4j.md), [ADR-0008](0008-refactor-uv-workspace-and-separate-ingestion.md), [ADR-0011](0011-pivot-from-nagasaki-to-komazawa-ingestion.md), [ADR-0017](0017-neo4j-curriculum-dag-and-course-loader-architecture.md), [ADR-0025](0025-separate-ingestion-repo-and-embedding-key-contract.md), [ADR-0027](0027-unified-graph-schema-uuidv7-and-subject-seminar-ontology.md)
+
+> [!NOTE]
+> **置換理由**: 現行アーキテクチャでは `courses_summary.json`・`src/graph/loader.py --source summary|detail`・Neo4j `c.text` 前提は廃止され、詳細 JSON（`courses_detail.json`）に基づく統一スキーマ `CanonicalCourseRecord`（[ADR-0027](0027-unified-graph-schema-uuidv7-and-subject-seminar-ontology.md)）、Neo4j Vector Index（[ADR-0019](0019-adopt-neo4j-vector-index-and-isolate-pgvector-to-eval-branch.md)）、および Ingestion 別リポジトリ化＋GitHub Releases 配布（[ADR-0025](0025-separate-ingestion-repo-and-embedding-key-contract.md)）へ置換された。
 
 ---
 
