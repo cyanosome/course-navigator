@@ -131,7 +131,7 @@ class EmbeddingService:
         model: str = DEFAULT_EMBEDDING_MODEL,
         dimension: int = DEFAULT_DIMENSION,
         task_type: Optional[str] = None,
-        normalized: bool = True,
+        normalized: bool = False,
     ):
         if api_key is not None:
             raw_key = api_key
