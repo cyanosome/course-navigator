@@ -245,12 +245,8 @@ def test_verify_check_all_mocked(monkeypatch):
         mock_result = MagicMock()
         if "CourseGroup" in query:
             mock_result.single.return_value = {"cnt": 18}
-        elif "DiplomaPolicy" in query:
-            mock_result.single.return_value = {"cnt": 3}
         elif "PREREQUISITE_FOR" in query:
             mock_result.single.return_value = {"cnt": 22}
-        elif "CONTRIBUTES_TO" in query:
-            mock_result.single.return_value = {"cnt": 3}
         elif "c.syllabus_id IS NOT NULL" in query:
             if "RETURN c.syllabus_id" in query:
                 return [{"sid": "162242"}]
