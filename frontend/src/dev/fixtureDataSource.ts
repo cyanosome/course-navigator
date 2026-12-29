@@ -1,12 +1,12 @@
-/**
+﻿/**
  * 開発用の見本のデータ源（API が無くても画面を作れるように）。中身は架空の見本（fixtureDepartment.ts）。
  * dataSource.ts が開発ビルドで VITE_NAVI_DATA=fixture のときだけ動的に読み込む。本番のビルドには入らない。
  */
-import { ApiError } from './api'
-import type { CoursePage, CourseQuery, CourseSummary, DepartmentSummary, KindCode } from './apiTypes'
-import type { NaviDataSource } from './dataSource'
+import { ApiError } from '../navi/api'
+import type { CoursePage, CourseQuery, CourseSummary, DepartmentSummary, KindCode } from '../navi/apiTypes'
+import type { NaviDataSource } from '../navi/dataSource'
 import { FIXTURE_DEPARTMENTS } from './fixtureDepartment'
-import type { Course, Department, Kind } from './types'
+import type { Course, Department, Kind } from '../navi/types'
 
 const DEFAULT_LIMIT = 20
 

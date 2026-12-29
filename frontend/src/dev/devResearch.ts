@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 開発ビルドだけで読み込む（research.ts の import.meta.env.DEV の分岐の中の import()）。本番の束には入らない。
  * - 変種の表: ab-variants.md 付録 A の写し。正本は backend の course_core/research/variants.py で、これは画面の確認用
  *   （/navi?variant=V02 で R9 に届かないとき）。
@@ -8,14 +8,14 @@
  *   数字は系列（1: N+P1→A+P2、2: A+P1→N+P2、3: N+P2→A+P1、4: A+P2→N+P1）。練習（ブロック0）は1つ目のブロックの旗。
  *   受け取ったイベントは sessionStorage の navi.devResearch.events に積み、console.debug にも出す。
  */
-import { FORM_SERIAL_PATTERN } from './apiTypes'
-import type { BlockPlan, BlockStartOut, ClientEvent, ConsentIn, EventBatchOut, SessionOut, VariantOut } from './apiTypes'
-import { StudyError } from './research'
-import type { ResearchTransport } from './research'
-import { isNumber, isRecord, isString, isStringArray, readJson, writeJson } from './storage'
-import { CONSENT } from './studyConfig'
-import { FLAGS_VERSION, V00_FLAGS } from './variant'
-import type { VariantFlags } from './variant'
+import { FORM_SERIAL_PATTERN } from '../navi/apiTypes'
+import type { BlockPlan, BlockStartOut, ClientEvent, ConsentIn, EventBatchOut, SessionOut, VariantOut } from '../navi/apiTypes'
+import { StudyError } from '../navi/research'
+import type { ResearchTransport } from '../navi/research'
+import { isNumber, isRecord, isString, isStringArray, readJson, writeJson } from '../navi/storage'
+import { CONSENT } from '../navi/studyConfig'
+import { FLAGS_VERSION, V00_FLAGS } from '../navi/variant'
+import type { VariantFlags } from '../navi/variant'
 
 /* ---------- 変種の表（付録 A） ---------- */
 
