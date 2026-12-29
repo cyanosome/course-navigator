@@ -82,16 +82,17 @@ async def lifespan(app: FastAPI):
     await neo4j_driver.close()
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(
+    lifespan=lifespan,
+    openapi_url="/openapi.json" if config.ENABLE_OPENAPI_DOCS else None,
+    docs_url="/docs" if config.ENABLE_OPENAPI_DOCS else None,
+    redoc_url="/redoc" if config.ENABLE_OPENAPI_DOCS else None,
+)
 
 register_exception_handlers(app)
 
-# 登録対象の全 10 ルーター
-ALL_ROUTERS = [
-    postgres.router,
-    neo4j.router,
-    integrated.router,
-    agent.router,
+# 本番有効ルーター（契約対象 + 現行プロダクト/研究導線）
+PROD_ROUTERS = [
     catalog.router,
     research.router,
     assist.router,
@@ -100,8 +101,21 @@ ALL_ROUTERS = [
     navi.router,
 ]
 
+# 開発・疎通テスト専用ルーター（本番環境 APP_ENV=production では無効化）
+TEST_ROUTERS = [
+    postgres.router,
+    neo4j.router,
+    integrated.router,
+    agent.router,
+]
+
+ALL_ROUTERS = [*PROD_ROUTERS, *TEST_ROUTERS]
+ACTIVE_ROUTERS = (
+    [*PROD_ROUTERS, *TEST_ROUTERS] if config.ENABLE_TEST_ROUTES else PROD_ROUTERS
+)
+
 # Traefik (URLパスから /api を剥離する環境) と、
 # Vite プロキシ/直接アクセス (/api を保持してリクエストする環境) の双方に対応
-for r in ALL_ROUTERS:
+for r in ACTIVE_ROUTERS:
     app.include_router(r)
     app.include_router(r, prefix="/api")
