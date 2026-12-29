@@ -12,11 +12,15 @@ from src.loaders.postgres.loader import (
     PostgresCourseLoader,
     LoadReport,
     UPSERT_COURSE_SQL,
+    validate_unique_course_keys,
+    validate_university_code,
 )
+from src.loaders.postgres.loader_departments import _normalize_manifest_item
 
 
 def test_entry_to_row_full():
     entry = {
+        "university_code": "kansai",
         "syllabus_id": "162242",
         "academic_year": 2026,
         "course_code": "055060",
@@ -76,6 +80,7 @@ def test_entry_to_row_full():
 
 def test_entry_to_row_sparse_defaults():
     entry = {
+        "university_code": "kansai",
         "syllabus_id": "162243",
         "academic_year": 2026,
         "course_code": "055061",
@@ -115,6 +120,7 @@ def test_load_from_json_dry_run(tmp_path: Path):
     json_path = tmp_path / "sample.json"
     sample_data = [
         {
+            "university_code": "kansai",
             "syllabus_id": "162242",
             "academic_year": 2026,
             "course_code": "055060",
@@ -143,6 +149,7 @@ def test_load_from_json_live_success(tmp_path: Path):
     json_path = tmp_path / "sample.json"
     sample_data = [
         {
+            "university_code": "kansai",
             "syllabus_id": "162242",
             "academic_year": 2026,
             "course_code": "055060",
@@ -179,6 +186,7 @@ def test_load_from_json_verification_failure(tmp_path: Path):
     json_path = tmp_path / "sample.json"
     sample_data = [
         {
+            "university_code": "kansai",
             "syllabus_id": "162242",
             "academic_year": 2026,
             "course_code": "055060",

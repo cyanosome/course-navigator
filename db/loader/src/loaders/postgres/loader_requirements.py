@@ -14,6 +14,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from src.loaders.postgres.db import get_connection
+from src.loaders.postgres.loader import validate_university_code
 from src.loaders.postgres.schema_requirements import create_requirements_tables
 
 logging.basicConfig(
@@ -43,6 +44,7 @@ class PostgresRequirementsLoader:
         self,
         json_path: Optional[Path] = None,
         dry_run: bool = False,
+        university_code: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Load graduation and course requirements from JSON into DB."""
         target_path = json_path or DEFAULT_REQUIREMENTS_JSON
@@ -54,6 +56,10 @@ class PostgresRequirementsLoader:
 
         grad_data = data["graduation_requirement"]
         courses_data = data["courses"]
+        univ_code = validate_university_code(
+            university_code or data.get("university_code") or grad_data.get("university_code")
+        )
+        academic_year = grad_data["academic_year"]
 
         # Ensure schema tables exist
         create_requirements_tables(self.conn)
@@ -71,7 +77,7 @@ class PostgresRequirementsLoader:
                 cur.execute(
                     """
                     INSERT INTO graduation_requirements (
-                        requirement_id, academic_year, faculty_code, faculty_name,
+                        requirement_id, university_code, academic_year, faculty_code, faculty_name,
                         department_code, department_name, total_credits,
                         general_education_credits, general_designated_credits,
                         foreign_language_credits, foreign_lang_first_credits, foreign_lang_second_credits,
@@ -79,7 +85,7 @@ class PostgresRequirementsLoader:
                         thesis_requirements, rules_notes,
                         annual_credit_cap, online_credit_cap, wide_elective_credits, elective_required_groups_json
                     ) VALUES (
-                        %(requirement_id)s, %(academic_year)s, %(faculty_code)s, %(faculty_name)s,
+                        %(requirement_id)s, %(university_code)s, %(academic_year)s, %(faculty_code)s, %(faculty_name)s,
                         %(department_code)s, %(department_name)s, %(total_credits)s,
                         %(general_education_credits)s, %(general_designated_credits)s,
                         %(foreign_language_credits)s, %(foreign_lang_first_credits)s, %(foreign_lang_second_credits)s,
@@ -88,6 +94,7 @@ class PostgresRequirementsLoader:
                         %(annual_credit_cap)s, %(online_credit_cap)s, %(wide_elective_credits)s, %(elective_required_groups_json)s
                     )
                     ON CONFLICT (requirement_id) DO UPDATE SET
+                        university_code = EXCLUDED.university_code,
                         total_credits = EXCLUDED.total_credits,
                         general_education_credits = EXCLUDED.general_education_credits,
                         general_designated_credits = EXCLUDED.general_designated_credits,
@@ -106,7 +113,8 @@ class PostgresRequirementsLoader:
                     """,
                     {
                         "requirement_id": grad_data["requirement_id"],
-                        "academic_year": grad_data["academic_year"],
+                        "university_code": univ_code,
+                        "academic_year": academic_year,
                         "faculty_code": grad_data["faculty_code"],
                         "faculty_name": grad_data["faculty_name"],
                         "department_code": grad_data["department_code"],
@@ -133,6 +141,7 @@ class PostgresRequirementsLoader:
                 # 2. Upsert course_requirements
                 # Flatten courses matching syllabus_ids
                 records_to_insert = []
+                seen_req_keys: set[tuple[str, int, str, str]] = set()
                 for item in courses_data:
                     req_type = item["requirement_type"]
                     dept_code = grad_data["department_code"]
@@ -145,7 +154,15 @@ class PostgresRequirementsLoader:
                     el_group = item.get("elective_required_group")
 
                     for s_id in item.get("matched_syllabus_ids", []):
+                        req_key = (univ_code, academic_year, s_id, dept_code)
+                        if req_key in seen_req_keys:
+                            raise ValueError(
+                                f"Duplicate course_requirement key in input JSON: {req_key!r}"
+                            )
+                        seen_req_keys.add(req_key)
                         records_to_insert.append((
+                            univ_code,
+                            academic_year,
                             s_id,
                             dept_code,
                             dept_name,
@@ -162,11 +179,11 @@ class PostgresRequirementsLoader:
                     cur.executemany(
                         """
                         INSERT INTO course_requirements (
-                            syllabus_id, department_code, department_name,
+                            university_code, academic_year, syllabus_id, department_code, department_name,
                             subject_name_bulletin, requirement_type, credits,
                             assigned_year, bulletin_code, field_category, elective_required_group
-                        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                        ON CONFLICT (syllabus_id, department_code) DO UPDATE SET
+                        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        ON CONFLICT (university_code, academic_year, syllabus_id, department_code) DO UPDATE SET
                             subject_name_bulletin = EXCLUDED.subject_name_bulletin,
                             requirement_type = EXCLUDED.requirement_type,
                             credits = EXCLUDED.credits,
