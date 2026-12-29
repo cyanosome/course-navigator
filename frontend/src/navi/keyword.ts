@@ -10,8 +10,8 @@ import { isString, KEYS, readJson, writeJson } from './storage'
 /** 1回に読む件数（D4 の既定と同じ） */
 export const PAGE_SIZE = 20
 /** D4 の上限（語は5つまで、全体 100 文字まで） */
-const MAX_WORDS = 5
-const MAX_QUERY_CHARS = 100
+export const MAX_WORDS = 5
+export const MAX_QUERY_CHARS = 100
 
 /* ---------- 送った語（タブの中だけ） ---------- */
 
