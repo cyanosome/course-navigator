@@ -6,3 +6,6 @@
 db/loader/data/parsed/*
 !db/loader/data/parsed/.gitkeep
 compose.override.yaml
+
+# python cash
+*.pyc
