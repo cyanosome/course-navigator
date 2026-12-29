@@ -164,6 +164,10 @@ make shell SERVICE=backend
 
 ### テスト実行 (Backend)
 ```bash
+# ホストで打つときは、リポのルートから backend に入る
+# （上の shell.bat / shell.sh / make shell でコンテナに入ったときは /backend_app にいるので、cd は要らない）
+cd backend
+
 # CI と同様の高速テスト（DB/LLM 不要の純関数・Golden 14問テスト）
 uv run pytest tests -q -m "not db and not llm"
 
