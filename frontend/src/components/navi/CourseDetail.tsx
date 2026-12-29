@@ -109,7 +109,7 @@ export default function CourseDetail({ code, origin, trail, tab }: CourseDetailP
             この科目は見つかりませんでした
           </h1>
           <p className="text">
-            科目 {code} は、データにありません。<Link to="/navi">さがすに戻る</Link>
+            科目 {code} は、データにありません。<Link to="/">さがすに戻る</Link>
           </p>
         </section>
       )

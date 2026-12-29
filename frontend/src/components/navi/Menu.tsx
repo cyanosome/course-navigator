@@ -39,11 +39,11 @@ export default function Menu({ id, ref }: MenuProps) {
 
   return (
     <div ref={ref} className="menu" id={id}>
-      <Link ref={firstRef} className="menu-item" to="/navi/about">
+      <Link ref={firstRef} className="menu-item" to="/about">
         このAIについて
       </Link>
       {study === null ? (
-        <Link className="menu-item" to="/navi/departments">
+        <Link className="menu-item" to="/departments">
           学科を変える<span className="sub">{dept.name}</span>
         </Link>
       ) : (
@@ -52,7 +52,7 @@ export default function Menu({ id, ref }: MenuProps) {
         </p>
       )}
       {history.enabled && history.current !== null ? (
-        <Link className="menu-item" to="/navi/term">
+        <Link className="menu-item" to="/term">
           今の学期を直す<span className="sub">{termLabel(history.current)}</span>
         </Link>
       ) : (

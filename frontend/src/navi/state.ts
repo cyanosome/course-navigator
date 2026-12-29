@@ -153,24 +153,24 @@ function withFrom(path: string, origin: Origin): string {
 }
 
 export function courseHref(code: string, origin: Origin): string {
-  return withFrom(`/navi/course/${encodeURIComponent(code)}`, origin)
+  return withFrom(`/course/${encodeURIComponent(code)}`, origin)
 }
 
 export function groupHref(frameId: string, origin: Origin): string {
-  return withFrom(`/navi/group/${encodeURIComponent(frameId)}`, origin)
+  return withFrom(`/group/${encodeURIComponent(frameId)}`, origin)
 }
 
 export function listHref(dirId: string): string {
-  return dirId === 'default' ? '/navi' : `/navi?dir=${encodeURIComponent(dirId)}`
+  return dirId === 'default' ? '/' : `/?dir=${encodeURIComponent(dirId)}`
 }
 
-export const TIMETABLE_HREF = '/navi/timetable'
+export const TIMETABLE_HREF = '/timetable'
 
 /** 診断とプラン（diagnose=quiz のときだけ開く） */
-export const DIAGNOSE_HREF = '/navi/diagnose'
+export const DIAGNOSE_HREF = '/diagnose'
 
 /** プランの直しを AI に頼む画面（diagnose=quiz かつ assistant=on のときだけ開く） */
-export const DIAGNOSE_AI_HREF = '/navi/diagnose/ai'
+export const DIAGNOSE_AI_HREF = '/diagnose/ai'
 
 /* ---------- たどった道筋（PC のパンくず、スマホの戻る。UX 仕様 C03、E1 6章） ---------- */
 
