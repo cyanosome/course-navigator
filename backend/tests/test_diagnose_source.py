@@ -79,7 +79,7 @@ def test_load_catalog_reads_all_edge_types(monkeypatch):
         calls.append(("edges", tuple(edge_types)))
         return _EDGES
 
-    async def fetch_courses_for_diagnose(conn, academic_year):
+    async def fetch_courses_for_diagnose(conn, academic_year, **_):
         calls.append(("courses", academic_year))
         return [_row("900001")]
 
