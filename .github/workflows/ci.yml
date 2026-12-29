@@ -20,6 +20,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       - run: npm run build
       - run: npm test
 
@@ -64,3 +65,24 @@ jobs:
       - uses: astral-sh/setup-uv@v3
       - run: uv run --no-project python -m unittest docs/roadmap/test_build.py
       - run: uv run --no-project python docs/roadmap/build.py --check
+
+  api-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Check OpenAPI schema and TypeScript definitions are up to date
+        working-directory: backend
+        run: |
+          uv sync
+          uv run python scripts/export_openapi.py --check
+      - name: Verify Frontend types and contract build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build

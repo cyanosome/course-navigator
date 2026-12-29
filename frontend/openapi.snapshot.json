@@ -1,0 +1,5487 @@
+{
+  "components": {
+    "schemas": {
+      "AssistIn": {
+        "properties": {
+          "client_event_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Event Id"
+          },
+          "options": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "plan_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "raw_input": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Input"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "AssistIn",
+        "type": "object"
+      },
+      "AssistOptions": {
+        "properties": {
+          "citations": {
+            "default": "cards",
+            "enum": [
+              "cards",
+              "text"
+            ],
+            "title": "Citations",
+            "type": "string"
+          },
+          "route": {
+            "default": "mcp_grounded",
+            "enum": [
+              "mcp_grounded",
+              "static"
+            ],
+            "title": "Route",
+            "type": "string"
+          },
+          "style": {
+            "default": "standard",
+            "enum": [
+              "standard",
+              "brief",
+              "detailed"
+            ],
+            "title": "Style",
+            "type": "string"
+          },
+          "verify": {
+            "default": "on",
+            "enum": [
+              "on",
+              "off"
+            ],
+            "title": "Verify",
+            "type": "string"
+          }
+        },
+        "title": "AssistOptions",
+        "type": "object"
+      },
+      "AssistOut": {
+        "description": "既存の応答（McpAgentRunResult）の全項目に、因子の当て方と照合の結果を足したもの。",
+        "properties": {
+          "answer": {
+            "description": "回答文",
+            "title": "Answer",
+            "type": "string"
+          },
+          "cited_codes": {
+            "description": "回答で引用された科目コード",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cited Codes",
+            "type": "array"
+          },
+          "latency_ms": {
+            "description": "ワークフロー実行の所要時間（ミリ秒）",
+            "title": "Latency Ms",
+            "type": "integer"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "使用した LLM モデル名（static ルートでは None）",
+            "title": "Model"
+          },
+          "node_sequence": {
+            "description": "通過した ADK ノード順序",
+            "items": {
+              "type": "string"
+            },
+            "title": "Node Sequence",
+            "type": "array"
+          },
+          "notes": {
+            "description": "検証できなかった理由など",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "options_applied": {
+            "$ref": "#/components/schemas/AssistOptions"
+          },
+          "options_ignored": {
+            "title": "Options Ignored",
+            "type": "boolean"
+          },
+          "plan_suggestions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanSuggestions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "route": {
+            "description": "実際に通ったルート（mcp: LLM + MCP / static: 静的 DAG か、A1 の微修正の道具なしの1回の生成）",
+            "enum": [
+              "mcp",
+              "static"
+            ],
+            "title": "Route",
+            "type": "string"
+          },
+          "route_requested": {
+            "enum": [
+              "mcp_grounded",
+              "static"
+            ],
+            "title": "Route Requested",
+            "type": "string"
+          },
+          "sources": {
+            "description": "DB の行から組み立てた出典",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "tool_calls": {
+            "description": "LlmAgent のツール呼び出し履歴（呼び出し順）",
+            "items": {
+              "$ref": "#/components/schemas/ToolCallRecord"
+            },
+            "title": "Tool Calls",
+            "type": "array"
+          },
+          "unverified_codes": {
+            "description": "引用されたが DB で確認できなかった科目コード",
+            "items": {
+              "type": "string"
+            },
+            "title": "Unverified Codes",
+            "type": "array"
+          },
+          "unverified_items": {
+            "items": {
+              "$ref": "#/components/schemas/UnverifiedItem"
+            },
+            "title": "Unverified Items",
+            "type": "array"
+          },
+          "variant_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant Id"
+          }
+        },
+        "required": [
+          "route",
+          "answer",
+          "latency_ms",
+          "request_id",
+          "variant_id",
+          "options_applied",
+          "options_ignored",
+          "route_requested",
+          "unverified_items"
+        ],
+        "title": "AssistOut",
+        "type": "object"
+      },
+      "BlockPlan": {
+        "properties": {
+          "block": {
+            "title": "Block",
+            "type": "integer"
+          },
+          "condition_id": {
+            "title": "Condition Id",
+            "type": "string"
+          },
+          "task_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Task Ids",
+            "type": "array"
+          },
+          "task_set_id": {
+            "title": "Task Set Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "block",
+          "condition_id",
+          "task_set_id",
+          "task_ids"
+        ],
+        "title": "BlockPlan",
+        "type": "object"
+      },
+      "BlockStartOut": {
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/BlockPlan"
+          },
+          "variant": {
+            "$ref": "#/components/schemas/VariantOut"
+          }
+        },
+        "required": [
+          "plan",
+          "variant"
+        ],
+        "title": "BlockStartOut",
+        "type": "object"
+      },
+      "BulletinInfo": {
+        "properties": {
+          "assigned_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Year"
+          },
+          "bulletin_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bulletin Code"
+          },
+          "credits": {
+            "title": "Credits",
+            "type": "number"
+          },
+          "field_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Category"
+          },
+          "requirement_type": {
+            "enum": [
+              "required",
+              "elective_required",
+              "elective"
+            ],
+            "title": "Requirement Type",
+            "type": "string"
+          },
+          "subject_name_bulletin": {
+            "title": "Subject Name Bulletin",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject_name_bulletin",
+          "requirement_type",
+          "credits",
+          "assigned_year",
+          "bulletin_code",
+          "field_category"
+        ],
+        "title": "BulletinInfo",
+        "type": "object"
+      },
+      "ConsentIn": {
+        "properties": {
+          "agreed": {
+            "title": "Agreed",
+            "type": "boolean"
+          },
+          "consent_version": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Consent Version",
+            "type": "string"
+          },
+          "form_serial": {
+            "pattern": "^[0-9A-Za-z-]{1,16}$",
+            "title": "Form Serial",
+            "type": "string"
+          }
+        },
+        "required": [
+          "consent_version",
+          "form_serial",
+          "agreed"
+        ],
+        "title": "ConsentIn",
+        "type": "object"
+      },
+      "CourseDetail": {
+        "properties": {
+          "academic_year": {
+            "title": "Academic Year",
+            "type": "integer"
+          },
+          "bulletin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BulletinInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "course_code": {
+            "title": "Course Code",
+            "type": "string"
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "detail_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail Url"
+          },
+          "evaluation_criteria": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation Criteria"
+          },
+          "faculties": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Faculties",
+            "type": "array"
+          },
+          "grading_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grading Policy"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "instructors": {
+            "items": {
+              "$ref": "#/components/schemas/Instructor"
+            },
+            "title": "Instructors",
+            "type": "array"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "required",
+                  "elective_required",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "lead": {
+            "title": "Lead",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "objectives": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objectives"
+          },
+          "references": {
+            "items": {
+              "type": "string"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "schedule": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleItem"
+            },
+            "title": "Schedule",
+            "type": "array"
+          },
+          "slot_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot Note"
+          },
+          "slots": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "source": {
+            "default": "postgres:courses",
+            "title": "Source",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "syllabus_id": {
+            "title": "Syllabus Id",
+            "type": "string"
+          },
+          "teacher": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Teacher"
+          },
+          "teaching_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Teaching Type"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "enum": [
+                  "春",
+                  "秋",
+                  "通年"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "term_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term Raw"
+          },
+          "textbook_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Textbook Notes"
+          },
+          "textbooks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Textbooks",
+            "type": "array"
+          },
+          "work_outside_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Work Outside Class"
+          },
+          "year_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year Max"
+          },
+          "year_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year Min"
+          },
+          "year_range": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year Range"
+          }
+        },
+        "required": [
+          "syllabus_id",
+          "course_code",
+          "name",
+          "subtitle",
+          "group_id",
+          "year_min",
+          "year_max",
+          "year_range",
+          "term",
+          "term_raw",
+          "slots",
+          "slot_note",
+          "credits",
+          "faculties",
+          "teacher",
+          "lead",
+          "kind",
+          "detail_url",
+          "academic_year",
+          "description",
+          "objectives",
+          "schedule",
+          "work_outside_class",
+          "grading_policy",
+          "evaluation_criteria",
+          "textbooks",
+          "textbook_notes",
+          "references",
+          "notes",
+          "instructors",
+          "language",
+          "teaching_type",
+          "bulletin"
+        ],
+        "title": "CourseDetail",
+        "type": "object"
+      },
+      "CourseGraphResponse": {
+        "properties": {
+          "course_code": {
+            "title": "Course Code",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GraphEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course_code",
+          "title",
+          "nodes",
+          "edges"
+        ],
+        "title": "CourseGraphResponse",
+        "type": "object"
+      },
+      "CoursePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CourseSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "kinds_status": {
+            "enum": [
+              "available",
+              "pending"
+            ],
+            "title": "Kinds Status",
+            "type": "string"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "limit",
+          "offset",
+          "items",
+          "kinds_status"
+        ],
+        "title": "CoursePage",
+        "type": "object"
+      },
+      "CoursePrereqItem": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          },
+          "depth": {
+            "default": 1,
+            "title": "Depth",
+            "type": "integer"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "title"
+        ],
+        "title": "CoursePrereqItem",
+        "type": "object"
+      },
+      "CourseSearchRequest": {
+        "properties": {
+          "max_depth": {
+            "default": 3,
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/SearchMode",
+            "default": "hybrid",
+            "description": "探索モード"
+          },
+          "query": {
+            "description": "自然言語クエリまたは科目名/コード",
+            "title": "Query",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 5,
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "CourseSearchRequest",
+        "type": "object"
+      },
+      "CourseSearchResponse": {
+        "properties": {
+          "execution_time_ms": {
+            "title": "Execution Time Ms",
+            "type": "number"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/SearchMode"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/CourseSearchResultItem"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "total_hits": {
+            "title": "Total Hits",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "mode",
+          "query",
+          "total_hits",
+          "execution_time_ms",
+          "results"
+        ],
+        "title": "CourseSearchResponse",
+        "type": "object"
+      },
+      "CourseSearchResultItem": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          },
+          "prerequisites": {
+            "items": {
+              "$ref": "#/components/schemas/CoursePrereqItem"
+            },
+            "title": "Prerequisites",
+            "type": "array"
+          },
+          "requirement_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requirement Category"
+          },
+          "score": {
+            "description": "類似度スコア (0.0〜1.0)",
+            "title": "Score",
+            "type": "number"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "score"
+        ],
+        "title": "CourseSearchResultItem",
+        "type": "object"
+      },
+      "CourseSummary": {
+        "properties": {
+          "course_code": {
+            "title": "Course Code",
+            "type": "string"
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          },
+          "detail_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail Url"
+          },
+          "faculties": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Faculties",
+            "type": "array"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "required",
+                  "elective_required",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "lead": {
+            "title": "Lead",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slot_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot Note"
+          },
+          "slots": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "syllabus_id": {
+            "title": "Syllabus Id",
+            "type": "string"
+          },
+          "teacher": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Teacher"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "enum": [
+                  "春",
+                  "秋",
+                  "通年"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "term_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term Raw"
+          },
+          "year_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year Max"
+          },
+          "year_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year Min"
+          },
+          "year_range": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year Range"
+          }
+        },
+        "required": [
+          "syllabus_id",
+          "course_code",
+          "name",
+          "subtitle",
+          "group_id",
+          "year_min",
+          "year_max",
+          "year_range",
+          "term",
+          "term_raw",
+          "slots",
+          "slot_note",
+          "credits",
+          "faculties",
+          "teacher",
+          "lead",
+          "kind",
+          "detail_url"
+        ],
+        "title": "CourseSummary",
+        "type": "object"
+      },
+      "CreditBucket": {
+        "properties": {
+          "credits": {
+            "title": "Credits",
+            "type": "number"
+          },
+          "key": {
+            "enum": [
+              "general_education",
+              "general_designated",
+              "foreign_language",
+              "foreign_lang_first",
+              "foreign_lang_second",
+              "major",
+              "major_required",
+              "major_elective_required"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "credits"
+        ],
+        "title": "CreditBucket",
+        "type": "object"
+      },
+      "DataStatus": {
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "pending"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "DataStatus",
+        "type": "object"
+      },
+      "Department": {
+        "properties": {
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/NaviCourse"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "dataVersion": {
+            "default": "2026.1",
+            "title": "Dataversion",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/FrameEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "faculty": {
+            "title": "Faculty",
+            "type": "string"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/Frame"
+            },
+            "title": "Frames",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "interests": {
+            "items": {
+              "$ref": "#/components/schemas/Interest"
+            },
+            "title": "Interests",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "requirements": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Requirements"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "syllabusYear": {
+            "default": 2026,
+            "title": "Syllabusyear",
+            "type": "integer"
+          },
+          "university": {
+            "title": "University",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "university",
+          "faculty",
+          "name"
+        ],
+        "title": "Department",
+        "type": "object"
+      },
+      "DepartmentDataStatus": {
+        "properties": {
+          "classified_courses": {
+            "title": "Classified Courses",
+            "type": "integer"
+          },
+          "group_edges": {
+            "title": "Group Edges",
+            "type": "integer"
+          },
+          "kinds": {
+            "$ref": "#/components/schemas/DataStatus"
+          },
+          "requirements": {
+            "$ref": "#/components/schemas/DataStatus"
+          },
+          "similar_models": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Similar Models",
+            "type": "array"
+          },
+          "similar_to_edges": {
+            "title": "Similar To Edges",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requirements",
+          "kinds",
+          "classified_courses",
+          "similar_to_edges",
+          "similar_models",
+          "group_edges"
+        ],
+        "title": "DepartmentDataStatus",
+        "type": "object"
+      },
+      "DepartmentGraph": {
+        "properties": {
+          "department_id": {
+            "title": "Department Id",
+            "type": "string"
+          },
+          "edge_types": {
+            "items": {
+              "enum": [
+                "prerequisite",
+                "capstone",
+                "english_track"
+              ],
+              "type": "string"
+            },
+            "title": "Edge Types",
+            "type": "array"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GroupEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/GroupNode"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "interests": {
+            "items": {
+              "$ref": "#/components/schemas/InterestOut"
+            },
+            "title": "Interests",
+            "type": "array"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/CourseSummary"
+            },
+            "title": "Members",
+            "type": "array"
+          }
+        },
+        "required": [
+          "department_id",
+          "edge_types",
+          "groups",
+          "edges",
+          "interests",
+          "members"
+        ],
+        "title": "DepartmentGraph",
+        "type": "object"
+      },
+      "DepartmentOverview": {
+        "properties": {
+          "course_count": {
+            "title": "Course Count",
+            "type": "integer"
+          },
+          "data_status": {
+            "$ref": "#/components/schemas/DepartmentDataStatus"
+          },
+          "data_version": {
+            "title": "Data Version",
+            "type": "string"
+          },
+          "faculty": {
+            "title": "Faculty",
+            "type": "string"
+          },
+          "group_count": {
+            "title": "Group Count",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "syllabus_year": {
+            "title": "Syllabus Year",
+            "type": "integer"
+          },
+          "university": {
+            "title": "University",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "university",
+          "faculty",
+          "name",
+          "syllabus_year",
+          "data_version",
+          "course_count",
+          "group_count",
+          "data_status"
+        ],
+        "title": "DepartmentOverview",
+        "type": "object"
+      },
+      "DepartmentSummary": {
+        "properties": {
+          "course_count": {
+            "title": "Course Count",
+            "type": "integer"
+          },
+          "data_version": {
+            "title": "Data Version",
+            "type": "string"
+          },
+          "faculty": {
+            "title": "Faculty",
+            "type": "string"
+          },
+          "group_count": {
+            "title": "Group Count",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "syllabus_year": {
+            "title": "Syllabus Year",
+            "type": "integer"
+          },
+          "university": {
+            "title": "University",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "university",
+          "faculty",
+          "name",
+          "syllabus_year",
+          "data_version",
+          "course_count",
+          "group_count"
+        ],
+        "title": "DepartmentSummary",
+        "type": "object"
+      },
+      "DiagnoseConfigOut": {
+        "properties": {
+          "config": {
+            "additionalProperties": true,
+            "title": "Config",
+            "type": "object"
+          },
+          "department_id": {
+            "title": "Department Id",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "department_id",
+          "version",
+          "config"
+        ],
+        "title": "DiagnoseConfigOut",
+        "type": "object"
+      },
+      "DiagnosePlanIn": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Answers",
+            "type": "object"
+          },
+          "completed": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 20,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 200,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed"
+          },
+          "config_version": {
+            "title": "Config Version",
+            "type": "string"
+          },
+          "department_id": {
+            "title": "Department Id",
+            "type": "string"
+          },
+          "registered": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/RegisteredTermIn"
+                },
+                "maxItems": 8,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registered"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TermIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "department_id",
+          "config_version",
+          "answers"
+        ],
+        "title": "DiagnosePlanIn",
+        "type": "object"
+      },
+      "DiagnosePlanOut": {
+        "properties": {
+          "answers_digest": {
+            "title": "Answers Digest",
+            "type": "string"
+          },
+          "config_version": {
+            "title": "Config Version",
+            "type": "string"
+          },
+          "context_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Digest"
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/PlanTermOut"
+            },
+            "title": "Terms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "config_version",
+          "answers_digest",
+          "terms"
+        ],
+        "title": "DiagnosePlanOut",
+        "type": "object"
+      },
+      "DroppedSuggestion": {
+        "description": "照合で外した提案。action は LLM が足す（add）・外す（remove）のどちらで出したか。",
+        "properties": {
+          "action": {
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "not_in_db",
+              "already_in_plan",
+              "not_in_plan",
+              "not_candidate",
+              "locked",
+              "completed"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "syllabus_id": {
+            "title": "Syllabus Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "syllabus_id",
+          "reason"
+        ],
+        "title": "DroppedSuggestion",
+        "type": "object"
+      },
+      "EventBatchOut": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "duplicates": {
+            "title": "Duplicates",
+            "type": "integer"
+          },
+          "last_seq": {
+            "title": "Last Seq",
+            "type": "integer"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "accepted",
+          "duplicates",
+          "last_seq",
+          "warnings"
+        ],
+        "title": "EventBatchOut",
+        "type": "object"
+      },
+      "Frame": {
+        "properties": {
+          "common": {
+            "default": false,
+            "title": "Common",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "year",
+          "name",
+          "plain"
+        ],
+        "title": "Frame",
+        "type": "object"
+      },
+      "FrameEdge": {
+        "properties": {
+          "from": {
+            "title": "From",
+            "type": "string"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "title": "FrameEdge",
+        "type": "object"
+      },
+      "GradNeed": {
+        "properties": {
+          "category": {
+            "enum": [
+              "必修",
+              "選択",
+              "教養"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "need": {
+            "title": "Need",
+            "type": "number"
+          }
+        },
+        "required": [
+          "category",
+          "need"
+        ],
+        "title": "GradNeed",
+        "type": "object"
+      },
+      "GraduationRequirements": {
+        "properties": {
+          "academic_year": {
+            "title": "Academic Year",
+            "type": "integer"
+          },
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/CreditBucket"
+            },
+            "title": "Buckets",
+            "type": "array"
+          },
+          "requirement_id": {
+            "title": "Requirement Id",
+            "type": "string"
+          },
+          "rules_notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rules Notes",
+            "type": "array"
+          },
+          "term_cap": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term Cap"
+          },
+          "thesis": {
+            "$ref": "#/components/schemas/ThesisRule"
+          },
+          "total_credits": {
+            "title": "Total Credits",
+            "type": "number"
+          }
+        },
+        "required": [
+          "requirement_id",
+          "academic_year",
+          "total_credits",
+          "buckets",
+          "thesis",
+          "rules_notes"
+        ],
+        "title": "GraduationRequirements",
+        "type": "object"
+      },
+      "GraphEdge": {
+        "properties": {
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "type"
+        ],
+        "title": "GraphEdge",
+        "type": "object"
+      },
+      "GraphNode": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "node_type": {
+            "default": "course",
+            "title": "Node Type",
+            "type": "string"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "title"
+        ],
+        "title": "GraphNode",
+        "type": "object"
+      },
+      "GroupEdge": {
+        "properties": {
+          "edge_type": {
+            "enum": [
+              "prerequisite",
+              "capstone",
+              "english_track"
+            ],
+            "title": "Edge Type",
+            "type": "string"
+          },
+          "is_major": {
+            "title": "Is Major",
+            "type": "boolean"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "edge_type",
+          "is_major"
+        ],
+        "title": "GroupEdge",
+        "type": "object"
+      },
+      "GroupNode": {
+        "properties": {
+          "academic_year": {
+            "title": "Academic Year",
+            "type": "integer"
+          },
+          "common": {
+            "title": "Common",
+            "type": "boolean"
+          },
+          "group_id": {
+            "title": "Group Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "member_count": {
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plain"
+          },
+          "semester": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semester"
+          }
+        },
+        "required": [
+          "group_id",
+          "label",
+          "name",
+          "plain",
+          "common",
+          "academic_year",
+          "semester",
+          "member_count"
+        ],
+        "title": "GroupNode",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Instructor": {
+        "properties": {
+          "is_primary": {
+            "title": "Is Primary",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "is_primary"
+        ],
+        "title": "Instructor",
+        "type": "object"
+      },
+      "Interest": {
+        "properties": {
+          "extras": {
+            "items": {
+              "$ref": "#/components/schemas/InterestExtra"
+            },
+            "title": "Extras",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "targets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Targets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "Interest",
+        "type": "object"
+      },
+      "InterestExtra": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "why": {
+            "title": "Why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "why",
+          "source"
+        ],
+        "title": "InterestExtra",
+        "type": "object"
+      },
+      "InterestExtraOut": {
+        "properties": {
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "syllabus_id": {
+            "title": "Syllabus Id",
+            "type": "string"
+          },
+          "why": {
+            "title": "Why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "syllabus_id",
+          "why",
+          "source"
+        ],
+        "title": "InterestExtraOut",
+        "type": "object"
+      },
+      "InterestOut": {
+        "properties": {
+          "extras": {
+            "items": {
+              "$ref": "#/components/schemas/InterestExtraOut"
+            },
+            "title": "Extras",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "targets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Targets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "targets",
+          "extras"
+        ],
+        "title": "InterestOut",
+        "type": "object"
+      },
+      "NaviCourse": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          },
+          "faculty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Faculty"
+          },
+          "frameId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frameid"
+          },
+          "grad": {
+            "anyOf": [
+              {
+                "enum": [
+                  "必修",
+                  "選択",
+                  "教養"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grad"
+          },
+          "grading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grading"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "必修",
+                  "選択",
+                  "他学部"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "learn": {
+            "default": "",
+            "title": "Learn",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plan": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Plan",
+            "type": "array"
+          },
+          "short": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Short"
+          },
+          "slotNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slotnote"
+          },
+          "slots": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "summary": {
+            "default": "",
+            "title": "Summary",
+            "type": "string"
+          },
+          "syllabusUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Syllabusurl"
+          },
+          "teacher": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeacherKnown"
+              },
+              {
+                "$ref": "#/components/schemas/TeacherNotInSyllabus"
+              },
+              {
+                "$ref": "#/components/schemas/TeacherNotDelivered"
+              }
+            ],
+            "title": "Teacher"
+          },
+          "term": {
+            "default": "春",
+            "enum": [
+              "春",
+              "秋",
+              "通年"
+            ],
+            "title": "Term",
+            "type": "string"
+          },
+          "textbook": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Textbook"
+          },
+          "year": {
+            "default": 1,
+            "title": "Year",
+            "type": "integer"
+          },
+          "yearRange": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yearrange"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "NaviCourse",
+        "type": "object"
+      },
+      "PlanContext": {
+        "description": "診断のプラン（A1 の任意の入力）。あれば AI は利用者の頼みに沿って足す・外すを提案する。\n\nconfig_version と answers（POST /diagnose/plan と同じ形の診断の答え）は任意で、送るなら両方とも送る。\nあれば静的の経路（道具なしの1回の生成）で、診断のエンジンの候補から選ばせる。\nstart・completed・registered（POST /diagnose/plan と同じ形の履修の状況）も任意で、静的の経路だけが使う\n（診断の答えといっしょでなければ断る）。registered の科目は terms の同じ学期にも入れる。",
+        "properties": {
+          "answers": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "maxProperties": 16,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers"
+          },
+          "answers_summary": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Answers Summary",
+            "type": "string"
+          },
+          "completed": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 20,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 200,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed"
+          },
+          "config_version": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Config Version"
+          },
+          "registered": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/RegisteredTermIn"
+                },
+                "maxItems": 8,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registered"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TermIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/PlanTerm"
+            },
+            "maxItems": 16,
+            "title": "Terms",
+            "type": "array"
+          }
+        },
+        "title": "PlanContext",
+        "type": "object"
+      },
+      "PlanCourseOut": {
+        "properties": {
+          "credits": {
+            "title": "Credits",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/ReasonOut"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "slot_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot Note"
+          },
+          "slots": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "status": {
+            "default": "planned",
+            "enum": [
+              "planned",
+              "registered"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "syllabus_id": {
+            "title": "Syllabus Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "syllabus_id",
+          "name",
+          "credits",
+          "slots",
+          "slot_note",
+          "score",
+          "reasons"
+        ],
+        "title": "PlanCourseOut",
+        "type": "object"
+      },
+      "PlanSuggestion": {
+        "description": "照合を通った提案1件。title は DB の科目名（外す科目がプランにだけあって DB に無いときは None）。\n\nstatus は外す科目が登録済み（plan_context.registered にある）なら registered。ほかは planned。",
+        "properties": {
+          "reason": {
+            "default": "",
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "default": "planned",
+            "enum": [
+              "planned",
+              "registered"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "syllabus_id": {
+            "title": "Syllabus Id",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "syllabus_id"
+        ],
+        "title": "PlanSuggestion",
+        "type": "object"
+      },
+      "PlanSuggestions": {
+        "description": "プランの微修正の提案（照合の後）。足す科目は DB に実在しプランに無いもの、外す科目はプランにあるもの。\n\n診断の答えがある微修正では、さらに足す科目は「選べる科目」の中のもの、外す科目は系統図に載らないものだけ。\nただし同じ学期の同じ名前の別クラスへ移す組（外す＋足す）は、系統図の科目でも残す。\n登録済みの科目を外す案は残し、status を registered にする。履修済みと同じ名前の科目を足す案は completed で外す。",
+        "properties": {
+          "add": {
+            "items": {
+              "$ref": "#/components/schemas/PlanSuggestion"
+            },
+            "title": "Add",
+            "type": "array"
+          },
+          "dropped": {
+            "items": {
+              "$ref": "#/components/schemas/DroppedSuggestion"
+            },
+            "title": "Dropped",
+            "type": "array"
+          },
+          "remove": {
+            "items": {
+              "$ref": "#/components/schemas/PlanSuggestion"
+            },
+            "title": "Remove",
+            "type": "array"
+          }
+        },
+        "title": "PlanSuggestions",
+        "type": "object"
+      },
+      "PlanTerm": {
+        "description": "今のプランの1学期分。",
+        "properties": {
+          "syllabus_ids": {
+            "items": {
+              "maxLength": 20,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 40,
+            "title": "Syllabus Ids",
+            "type": "array"
+          },
+          "term": {
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Term",
+            "type": "string"
+          },
+          "year": {
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "term"
+        ],
+        "title": "PlanTerm",
+        "type": "object"
+      },
+      "PlanTermOut": {
+        "properties": {
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/PlanCourseOut"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "credits_total": {
+            "title": "Credits Total",
+            "type": "number"
+          },
+          "term": {
+            "enum": [
+              "春",
+              "秋"
+            ],
+            "title": "Term",
+            "type": "string"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "term",
+          "credits_total",
+          "courses"
+        ],
+        "title": "PlanTermOut",
+        "type": "object"
+      },
+      "ReasonOut": {
+        "properties": {
+          "primitive": {
+            "title": "Primitive",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "primitive",
+          "text"
+        ],
+        "title": "ReasonOut",
+        "type": "object"
+      },
+      "RegisteredTermIn": {
+        "additionalProperties": false,
+        "description": "その学期にもう登録した科目（registered の1学期分）。",
+        "properties": {
+          "syllabus_ids": {
+            "items": {
+              "maxLength": 20,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 40,
+            "title": "Syllabus Ids",
+            "type": "array"
+          },
+          "term": {
+            "enum": [
+              "春",
+              "秋"
+            ],
+            "title": "Term",
+            "type": "string"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "term",
+          "syllabus_ids"
+        ],
+        "title": "RegisteredTermIn",
+        "type": "object"
+      },
+      "Requirements": {
+        "properties": {
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/GradNeed"
+            },
+            "title": "Needs",
+            "type": "array"
+          },
+          "termCap": {
+            "default": 24.0,
+            "title": "Termcap",
+            "type": "number"
+          },
+          "total": {
+            "title": "Total",
+            "type": "number"
+          }
+        },
+        "required": [
+          "total"
+        ],
+        "title": "Requirements",
+        "type": "object"
+      },
+      "RequirementsOut": {
+        "properties": {
+          "department_id": {
+            "title": "Department Id",
+            "type": "string"
+          },
+          "kinds": {
+            "$ref": "#/components/schemas/DataStatus"
+          },
+          "kinds_count": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Kinds Count",
+            "type": "object"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "requirements": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraduationRequirements"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "default": "postgres:graduation_requirements,course_requirements",
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "pending"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "department_id",
+          "status",
+          "reason",
+          "requirements",
+          "kinds",
+          "kinds_count"
+        ],
+        "title": "RequirementsOut",
+        "type": "object"
+      },
+      "ScheduleItem": {
+        "properties": {
+          "number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number"
+          },
+          "topic": {
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "number",
+          "topic"
+        ],
+        "title": "ScheduleItem",
+        "type": "object"
+      },
+      "SearchMode": {
+        "enum": [
+          "hybrid",
+          "similarity",
+          "pure_graph"
+        ],
+        "title": "SearchMode",
+        "type": "string"
+      },
+      "SessionOut": {
+        "properties": {
+          "backend_version": {
+            "title": "Backend Version",
+            "type": "string"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/BlockPlan"
+            },
+            "title": "Blocks",
+            "type": "array"
+          },
+          "completed_blocks": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Completed Blocks",
+            "type": "array"
+          },
+          "consent_recorded": {
+            "title": "Consent Recorded",
+            "type": "boolean"
+          },
+          "consent_version": {
+            "title": "Consent Version",
+            "type": "string"
+          },
+          "current_block": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Block"
+          },
+          "department_id": {
+            "title": "Department Id",
+            "type": "string"
+          },
+          "last_seq": {
+            "title": "Last Seq",
+            "type": "integer"
+          },
+          "mode": {
+            "enum": [
+              "onsite",
+              "remote"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "pid": {
+            "title": "Pid",
+            "type": "string"
+          },
+          "sequence_id": {
+            "title": "Sequence Id",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "study_id": {
+            "title": "Study Id",
+            "type": "string"
+          },
+          "variant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VariantOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "session_id",
+          "pid",
+          "study_id",
+          "sequence_id",
+          "mode",
+          "department_id",
+          "consent_version",
+          "consent_recorded",
+          "blocks",
+          "current_block",
+          "variant",
+          "backend_version",
+          "completed_blocks",
+          "last_seq"
+        ],
+        "title": "SessionOut",
+        "type": "object"
+      },
+      "SessionStartIn": {
+        "properties": {
+          "token": {
+            "maxLength": 64,
+            "minLength": 12,
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "SessionStartIn",
+        "type": "object"
+      },
+      "Source": {
+        "description": "回答の出典1件。LLM の生成テキストではなく DB の行だけから組み立てる。",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          },
+          "excerpt": {
+            "default": "",
+            "title": "Excerpt",
+            "type": "string"
+          },
+          "instructor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instructor"
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "string"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedule"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "origin"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "TeacherKnown": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "status": {
+            "const": "known",
+            "default": "known",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "TeacherKnown",
+        "type": "object"
+      },
+      "TeacherNotDelivered": {
+        "properties": {
+          "status": {
+            "const": "notDelivered",
+            "default": "notDelivered",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "TeacherNotDelivered",
+        "type": "object"
+      },
+      "TeacherNotInSyllabus": {
+        "properties": {
+          "status": {
+            "const": "notInSyllabus",
+            "default": "notInSyllabus",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "TeacherNotInSyllabus",
+        "type": "object"
+      },
+      "TermIn": {
+        "additionalProperties": false,
+        "description": "学期（start）。設定の scope の学期のどれか。",
+        "properties": {
+          "term": {
+            "enum": [
+              "春",
+              "秋"
+            ],
+            "title": "Term",
+            "type": "string"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "term"
+        ],
+        "title": "TermIn",
+        "type": "object"
+      },
+      "ThesisRule": {
+        "description": "thesis_requirements JSONB（ingestion の bulletin_schema.ThesisRequirementRule の形）。",
+        "properties": {
+          "mandatory_courses_completed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Mandatory Courses Completed",
+            "type": "array"
+          },
+          "max_unearned_required_courses": {
+            "title": "Max Unearned Required Courses",
+            "type": "integer"
+          },
+          "max_unearned_required_credits": {
+            "title": "Max Unearned Required Credits",
+            "type": "integer"
+          },
+          "min_major_elective_required_credits": {
+            "title": "Min Major Elective Required Credits",
+            "type": "number"
+          },
+          "prerequisite_course": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prerequisite Course"
+          },
+          "raw_condition_text": {
+            "title": "Raw Condition Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "max_unearned_required_courses",
+          "max_unearned_required_credits",
+          "min_major_elective_required_credits",
+          "mandatory_courses_completed",
+          "prerequisite_course",
+          "raw_condition_text"
+        ],
+        "title": "ThesisRule",
+        "type": "object"
+      },
+      "ToolCallRecord": {
+        "description": "LlmAgent のツール呼び出し1件（adk web の Events 表示に相当）。",
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "title": "Args",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "result_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Summary"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "ToolCallRecord",
+        "type": "object"
+      },
+      "UnverifiedItem": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "not_in_db",
+              "lookup_failed"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "reason"
+        ],
+        "title": "UnverifiedItem",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "VariantFlags": {
+        "additionalProperties": false,
+        "description": "20 個の旗（F01〜F20）。AI の旗は assistant=off のとき None（C3）。",
+        "properties": {
+          "ai_edges": {
+            "anyOf": [
+              {
+                "enum": [
+                  "official",
+                  "with_similar",
+                  "with_inferred"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Edges"
+          },
+          "ai_route": {
+            "anyOf": [
+              {
+                "enum": [
+                  "mcp_grounded",
+                  "mcp_free",
+                  "static",
+                  "static_llm"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Route"
+          },
+          "assistant": {
+            "enum": [
+              "on",
+              "off"
+            ],
+            "title": "Assistant",
+            "type": "string"
+          },
+          "citations": {
+            "anyOf": [
+              {
+                "enum": [
+                  "cards",
+                  "text"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citations"
+          },
+          "detail": {
+            "enum": [
+              "full",
+              "core"
+            ],
+            "title": "Detail",
+            "type": "string"
+          },
+          "diagnose": {
+            "enum": [
+              "off",
+              "quiz"
+            ],
+            "title": "Diagnose",
+            "type": "string"
+          },
+          "first_suggestion": {
+            "enum": [
+              "rule",
+              "llm",
+              "none"
+            ],
+            "title": "First Suggestion",
+            "type": "string"
+          },
+          "graph": {
+            "enum": [
+              "on",
+              "off"
+            ],
+            "title": "Graph",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "enum": [
+                  "default",
+                  "alt"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "question_frame": {
+            "anyOf": [
+              {
+                "enum": [
+                  "composed",
+                  "raw",
+                  "composed_guardrail"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Frame"
+          },
+          "recommend": {
+            "enum": [
+              "reach",
+              "reach_seeded",
+              "catalog",
+              "off"
+            ],
+            "title": "Recommend",
+            "type": "string"
+          },
+          "requirements": {
+            "enum": [
+              "shown",
+              "hidden"
+            ],
+            "title": "Requirements",
+            "type": "string"
+          },
+          "retrieval": {
+            "anyOf": [
+              {
+                "enum": [
+                  "agent_tools",
+                  "vector_seed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieval"
+          },
+          "rule_edges": {
+            "enum": [
+              "official_all",
+              "official_prereq",
+              "with_inferred"
+            ],
+            "title": "Rule Edges",
+            "type": "string"
+          },
+          "search": {
+            "enum": [
+              "kw",
+              "kw_filter",
+              "off"
+            ],
+            "title": "Search",
+            "type": "string"
+          },
+          "similar_panel": {
+            "enum": [
+              "off",
+              "on"
+            ],
+            "title": "Similar Panel",
+            "type": "string"
+          },
+          "style": {
+            "anyOf": [
+              {
+                "enum": [
+                  "standard",
+                  "brief",
+                  "detailed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Style"
+          },
+          "timetable": {
+            "enum": [
+              "on",
+              "off"
+            ],
+            "title": "Timetable",
+            "type": "string"
+          },
+          "toolset": {
+            "anyOf": [
+              {
+                "enum": [
+                  "reused",
+                  "per_request"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Toolset"
+          },
+          "verify": {
+            "anyOf": [
+              {
+                "enum": [
+                  "on",
+                  "off"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verify"
+          }
+        },
+        "required": [
+          "search",
+          "graph",
+          "recommend",
+          "assistant",
+          "ai_route",
+          "verify",
+          "citations",
+          "first_suggestion",
+          "style",
+          "timetable",
+          "detail",
+          "question_frame",
+          "toolset",
+          "rule_edges",
+          "ai_edges",
+          "model",
+          "retrieval",
+          "similar_panel",
+          "requirements",
+          "diagnose"
+        ],
+        "title": "VariantFlags",
+        "type": "object"
+      },
+      "VariantOut": {
+        "properties": {
+          "condition_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition Id"
+          },
+          "flags": {
+            "$ref": "#/components/schemas/VariantFlags"
+          },
+          "flags_version": {
+            "title": "Flags Version",
+            "type": "string"
+          },
+          "variant_id": {
+            "title": "Variant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "variant_id",
+          "condition_id",
+          "flags",
+          "flags_version"
+        ],
+        "title": "VariantOut",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "FastAPI",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/assist/ask": {
+      "post": {
+        "description": "A1: AI に聞く。調査のセッションでは本文の options を使わず、今のブロックの旗で決める。",
+        "operationId": "ask_api_assist_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask",
+        "tags": [
+          "assist"
+        ]
+      }
+    },
+    "/api/courses": {
+      "get": {
+        "description": "D4: 科目の検索。q は空白区切りの語の AND（科目名・概要・到達目標の部分一致）。",
+        "operationId": "search_courses_api_courses_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dept",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dept"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 4,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Year"
+            }
+          },
+          {
+            "in": "query",
+            "name": "term",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "春",
+                    "秋",
+                    "通年"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Term"
+            }
+          },
+          {
+            "in": "query",
+            "name": "slot",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Slot",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Group",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "enum": [
+                  "required",
+                  "elective_required",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              "title": "Kind",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoursePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Courses",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/courses/{code}/graph": {
+      "get": {
+        "description": "Retrieve course prerequisite DAG and similarity edges for graph visualization.",
+        "operationId": "get_course_graph_api_courses__code__graph_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseGraphResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Course Graph",
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/api/courses/{syllabus_id}": {
+      "get": {
+        "description": "D5: 科目の詳細（区分の表があれば要覧の行も）。",
+        "operationId": "get_course_api_courses__syllabus_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "syllabus_id",
+            "required": true,
+            "schema": {
+              "title": "Syllabus Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dept",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dept"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Course",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/departments": {
+      "get": {
+        "description": "D1: データのある学科の一覧。",
+        "operationId": "list_departments_api_departments_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DepartmentSummary"
+                  },
+                  "title": "Response List Departments Api Departments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Departments",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/departments/{dept_id}": {
+      "get": {
+        "description": "D2: 学科の概要とデータの状態（区分・卒業要件の有無、類似度の線の本数など）。",
+        "operationId": "get_department_api_departments__dept_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dept_id",
+            "required": true,
+            "schema": {
+              "title": "Dept Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentOverview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Department",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/departments/{dept_id}/graph": {
+      "get": {
+        "description": "D3: まとまり・まとまりどうしの線・興味関心・系統図に載る科目の一覧の項目。",
+        "operationId": "get_department_graph_api_departments__dept_id__graph_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dept_id",
+            "required": true,
+            "schema": {
+              "title": "Dept Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "カンマ区切り。既定は prerequisite,capstone,english_track",
+            "in": "query",
+            "name": "edge_types",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "カンマ区切り。既定は prerequisite,capstone,english_track",
+              "title": "Edge Types"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentGraph"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Department Graph",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/departments/{dept_id}/requirements": {
+      "get": {
+        "description": "D6: 卒業要件と区分。DB に問い合わせ、表か学科の行が無いときだけ pending。",
+        "operationId": "get_requirements_api_departments__dept_id__requirements_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dept_id",
+            "required": true,
+            "schema": {
+              "title": "Dept Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequirementsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Requirements",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/diagnose/config": {
+      "get": {
+        "description": "いま有効な設定（質問・選択肢・重み・理由の文）と version。",
+        "operationId": "get_config_api_diagnose_config_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "department_id",
+            "required": true,
+            "schema": {
+              "title": "Department Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnoseConfigOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Config",
+        "tags": [
+          "diagnose"
+        ]
+      }
+    },
+    "/api/diagnose/plan": {
+      "post": {
+        "description": "答えから、埋める学期ごとの科目と理由を返す。同じ設定・同じデータ・同じ答えなら同じプラン。",
+        "operationId": "make_plan_api_diagnose_plan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosePlanIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosePlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Make Plan",
+        "tags": [
+          "diagnose"
+        ]
+      }
+    },
+    "/api/navi/departments/{department_id}": {
+      "get": {
+        "description": "Retrieve full department syllabus, cluster frames, prerequisite edges, and graduation requirements.",
+        "operationId": "get_department_api_navi_departments__department_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "department_id",
+            "required": true,
+            "schema": {
+              "title": "Department Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Department"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Department",
+        "tags": [
+          "navi"
+        ]
+      }
+    },
+    "/api/research/blocks/{block}/end": {
+      "post": {
+        "description": "R5: ブロックの終了。開いていないブロックは 409。",
+        "operationId": "end_block_api_research_blocks__block__end_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "block",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Block",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "End Block",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/research/blocks/{block}/start": {
+      "post": {
+        "description": "R4: ブロックの開始。同意の前・前のブロックが終わっていない・次の番号でないときは 409。",
+        "operationId": "start_block_api_research_blocks__block__start_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "block",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Block",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockStartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Block",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/research/consent": {
+      "post": {
+        "description": "R3: 同意の記録。版が study と違えば 409。同意しないときも記録して 200（画面は先へ進めない）。",
+        "operationId": "record_consent_api_research_consent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Consent",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/research/events": {
+      "post": {
+        "description": "R6: イベントの一括送信（本文は EventBatchIn。1回 100 件・256 KB まで）。\n\nセッションが無ければ本文を読まずに 401（何も書かない）。sendBeacon の text/plain でも受けるよう、\n本文は自分で読んで検査する。種類が一覧に無いイベントを含めば 422。",
+        "operationId": "post_events_api_research_events_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventBatchOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Post Events",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/research/sessions": {
+      "post": {
+        "description": "R1: カードのトークンでセッションを始める。同じトークンの2回目は前のセッションを返す（タブの開き直し）。",
+        "operationId": "start_session_api_research_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionStartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Session",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/research/sessions/current": {
+      "get": {
+        "description": "R2: 開き直したときの再開。セッションが無いか終わっていれば 404。",
+        "operationId": "current_session_api_research_sessions_current_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Current Session",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/research/sessions/current/end": {
+      "post": {
+        "description": "R7: セッションの終了。クッキーを消す。終わったセッションの2回目は何も書かずに 204。",
+        "operationId": "end_session_api_research_sessions_current_end_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "End Session",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/research/variants/default": {
+      "get": {
+        "description": "R8: 調査でないとき（トークン無し）の画面の旗。環境変数 NAVI_DEFAULT_VARIANT（既定 V01）。",
+        "operationId": "default_variant_api_research_variants_default_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VariantOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Default Variant",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/research/variants/{variant_id}": {
+      "get": {
+        "description": "R9: 変種の旗（開発用）。RESEARCH_DEV=true のときだけ。それ以外は 404。",
+        "operationId": "variant_by_id_api_research_variants__variant_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "variant_id",
+            "required": true,
+            "schema": {
+              "title": "Variant Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VariantOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Variant By Id",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/api/search/courses": {
+      "post": {
+        "description": "Multi-mode course search endpoint.\n\nModes:\n- hybrid: Dynamic Neo4j vector index search + topology prerequisite traversal\n- similarity: Traverse precomputed [:SIMILAR_TO] edges\n- pure_graph: Keyword lookup + prerequisite DAG traversal",
+        "operationId": "search_courses_api_search_courses_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseSearchResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Courses",
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/assist/ask": {
+      "post": {
+        "description": "A1: AI に聞く。調査のセッションでは本文の options を使わず、今のブロックの旗で決める。",
+        "operationId": "ask_assist_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask",
+        "tags": [
+          "assist"
+        ]
+      }
+    },
+    "/courses": {
+      "get": {
+        "description": "D4: 科目の検索。q は空白区切りの語の AND（科目名・概要・到達目標の部分一致）。",
+        "operationId": "search_courses_courses_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dept",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dept"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 4,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Year"
+            }
+          },
+          {
+            "in": "query",
+            "name": "term",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "春",
+                    "秋",
+                    "通年"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Term"
+            }
+          },
+          {
+            "in": "query",
+            "name": "slot",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Slot",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Group",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "enum": [
+                  "required",
+                  "elective_required",
+                  "elective"
+                ],
+                "type": "string"
+              },
+              "title": "Kind",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoursePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Courses",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/courses/{code}/graph": {
+      "get": {
+        "description": "Retrieve course prerequisite DAG and similarity edges for graph visualization.",
+        "operationId": "get_course_graph_courses__code__graph_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseGraphResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Course Graph",
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/courses/{syllabus_id}": {
+      "get": {
+        "description": "D5: 科目の詳細（区分の表があれば要覧の行も）。",
+        "operationId": "get_course_courses__syllabus_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "syllabus_id",
+            "required": true,
+            "schema": {
+              "title": "Syllabus Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dept",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dept"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Course",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/departments": {
+      "get": {
+        "description": "D1: データのある学科の一覧。",
+        "operationId": "list_departments_departments_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DepartmentSummary"
+                  },
+                  "title": "Response List Departments Departments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Departments",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/departments/{dept_id}": {
+      "get": {
+        "description": "D2: 学科の概要とデータの状態（区分・卒業要件の有無、類似度の線の本数など）。",
+        "operationId": "get_department_departments__dept_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dept_id",
+            "required": true,
+            "schema": {
+              "title": "Dept Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentOverview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Department",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/departments/{dept_id}/graph": {
+      "get": {
+        "description": "D3: まとまり・まとまりどうしの線・興味関心・系統図に載る科目の一覧の項目。",
+        "operationId": "get_department_graph_departments__dept_id__graph_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dept_id",
+            "required": true,
+            "schema": {
+              "title": "Dept Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "カンマ区切り。既定は prerequisite,capstone,english_track",
+            "in": "query",
+            "name": "edge_types",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "カンマ区切り。既定は prerequisite,capstone,english_track",
+              "title": "Edge Types"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentGraph"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Department Graph",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/departments/{dept_id}/requirements": {
+      "get": {
+        "description": "D6: 卒業要件と区分。DB に問い合わせ、表か学科の行が無いときだけ pending。",
+        "operationId": "get_requirements_departments__dept_id__requirements_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dept_id",
+            "required": true,
+            "schema": {
+              "title": "Dept Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequirementsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Requirements",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/diagnose/config": {
+      "get": {
+        "description": "いま有効な設定（質問・選択肢・重み・理由の文）と version。",
+        "operationId": "get_config_diagnose_config_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "department_id",
+            "required": true,
+            "schema": {
+              "title": "Department Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnoseConfigOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Config",
+        "tags": [
+          "diagnose"
+        ]
+      }
+    },
+    "/diagnose/plan": {
+      "post": {
+        "description": "答えから、埋める学期ごとの科目と理由を返す。同じ設定・同じデータ・同じ答えなら同じプラン。",
+        "operationId": "make_plan_diagnose_plan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosePlanIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosePlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Make Plan",
+        "tags": [
+          "diagnose"
+        ]
+      }
+    },
+    "/navi/departments/{department_id}": {
+      "get": {
+        "description": "Retrieve full department syllabus, cluster frames, prerequisite edges, and graduation requirements.",
+        "operationId": "get_department_navi_departments__department_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "department_id",
+            "required": true,
+            "schema": {
+              "title": "Department Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Department"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Department",
+        "tags": [
+          "navi"
+        ]
+      }
+    },
+    "/research/blocks/{block}/end": {
+      "post": {
+        "description": "R5: ブロックの終了。開いていないブロックは 409。",
+        "operationId": "end_block_research_blocks__block__end_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "block",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Block",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "End Block",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/research/blocks/{block}/start": {
+      "post": {
+        "description": "R4: ブロックの開始。同意の前・前のブロックが終わっていない・次の番号でないときは 409。",
+        "operationId": "start_block_research_blocks__block__start_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "block",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Block",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockStartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Block",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/research/consent": {
+      "post": {
+        "description": "R3: 同意の記録。版が study と違えば 409。同意しないときも記録して 200（画面は先へ進めない）。",
+        "operationId": "record_consent_research_consent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Consent",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/research/events": {
+      "post": {
+        "description": "R6: イベントの一括送信（本文は EventBatchIn。1回 100 件・256 KB まで）。\n\nセッションが無ければ本文を読まずに 401（何も書かない）。sendBeacon の text/plain でも受けるよう、\n本文は自分で読んで検査する。種類が一覧に無いイベントを含めば 422。",
+        "operationId": "post_events_research_events_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventBatchOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Post Events",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/research/sessions": {
+      "post": {
+        "description": "R1: カードのトークンでセッションを始める。同じトークンの2回目は前のセッションを返す（タブの開き直し）。",
+        "operationId": "start_session_research_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionStartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Session",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/research/sessions/current": {
+      "get": {
+        "description": "R2: 開き直したときの再開。セッションが無いか終わっていれば 404。",
+        "operationId": "current_session_research_sessions_current_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Current Session",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/research/sessions/current/end": {
+      "post": {
+        "description": "R7: セッションの終了。クッキーを消す。終わったセッションの2回目は何も書かずに 204。",
+        "operationId": "end_session_research_sessions_current_end_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "End Session",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/research/variants/default": {
+      "get": {
+        "description": "R8: 調査でないとき（トークン無し）の画面の旗。環境変数 NAVI_DEFAULT_VARIANT（既定 V01）。",
+        "operationId": "default_variant_research_variants_default_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VariantOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Default Variant",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/research/variants/{variant_id}": {
+      "get": {
+        "description": "R9: 変種の旗（開発用）。RESEARCH_DEV=true のときだけ。それ以外は 404。",
+        "operationId": "variant_by_id_research_variants__variant_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "variant_id",
+            "required": true,
+            "schema": {
+              "title": "Variant Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VariantOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Variant By Id",
+        "tags": [
+          "research"
+        ]
+      }
+    },
+    "/search/courses": {
+      "post": {
+        "description": "Multi-mode course search endpoint.\n\nModes:\n- hybrid: Dynamic Neo4j vector index search + topology prerequisite traversal\n- similarity: Traverse precomputed [:SIMILAR_TO] edges\n- pure_graph: Keyword lookup + prerequisite DAG traversal",
+        "operationId": "search_courses_search_courses_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseSearchResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Courses",
+        "tags": [
+          "search"
+        ]
+      }
+    }
+  }
+}

@@ -19,6 +19,11 @@ dev = [
     "pytest>=8.0",
 ]
 
+[tool.uv]
+constraint-dependencies = [
+    "authlib>=1.9.0",
+]
+
 [tool.pytest.ini_options]
 markers = [
     "db: 実 Neo4j / PostgreSQL が要るテスト（CI では -m 'not db' で除外する）",

@@ -9,7 +9,7 @@
  * - 調査でないときの旗は R8（開発ビルドで ?variant=V02 のように指定したときは R9）から取る。
  */
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react'
-import { CLIENT_EVENT_TYPES, CONTRACT_VERSION } from './apiTypes'
+import { CLIENT_EVENT_TYPES } from './apiTypes'
 import type {
   BlockPlan,
   BlockStartOut,
@@ -22,6 +22,7 @@ import type {
   VariantOut,
 } from './apiTypes'
 import { PC_QUERY } from './hooks'
+import { fetchJson, HttpClientError, sendBeaconJson } from './httpClient'
 import { isNumber, isRecord, isString, isStringArray, readJson, RESEARCH_KEYS, setStudyStorage, writeJson } from './storage'
 import { DEFAULT_VARIANT, flagsDigest, isVariantFlags, toVariantState } from './variant'
 import type { VariantFlags, VariantState } from './variant'
@@ -244,37 +245,28 @@ export const FRONTEND_VERSION: string = (() => {
 const EVENTS_PATH = '/api/research/events'
 
 async function callApi(path: string, method: 'GET' | 'POST', sessionId: string | null, body?: unknown): Promise<unknown> {
-  const headers: Record<string, string> = { Accept: 'application/json', 'X-Navi-Frontend': FRONTEND_VERSION }
+  const headers: Record<string, string> = { 'X-Navi-Frontend': FRONTEND_VERSION }
   if (sessionId !== null) headers['X-Navi-Session'] = sessionId
   if (body !== undefined) headers['Content-Type'] = 'application/json'
-  let res: Response
   try {
-    res = await fetch(path, {
-      method,
-      headers,
-      credentials: 'same-origin',
-      body: body === undefined ? undefined : JSON.stringify(body),
-    })
+    return await fetchJson(
+      path,
+      {
+        method,
+        headers,
+        credentials: 'same-origin',
+        body: body === undefined ? undefined : JSON.stringify(body),
+      },
+      path,
+      { allowNoContent: true, rawPath: true },
+    )
   } catch (err) {
-    throw new StudyError(null, `${path} に届きませんでした: ${String(err)}`)
-  }
-  if (!res.ok) {
-    let detail = ''
-    try {
-      const data: unknown = await res.json()
-      if (isRecord(data) && isString(data.detail)) detail = data.detail
-    } catch {
-      // 本文が JSON でなければ状態だけで書き分ける
+    if (err instanceof HttpClientError) {
+      if (err.kind === 'network') throw new StudyError(null, `${path} に届きませんでした: ${String(err.cause ?? err.message)}`)
+      if (err.kind === 'http') throw new StudyError(err.status, `${path} が ${err.status} を返しました ${err.detail ?? ''}`.trim())
+      throw new StudyError(null, `${path} の応答が JSON ではありません`)
     }
-    throw new StudyError(res.status, `${path} が ${res.status} を返しました ${detail}`.trim())
-  }
-  const contract = res.headers.get('X-Navi-Contract')
-  if (contract !== null && contract !== CONTRACT_VERSION) console.warn(`${path} の約束の版が ${contract} です（画面は ${CONTRACT_VERSION}）`)
-  if (res.status === 204) return null
-  try {
-    return (await res.json()) as unknown
-  } catch {
-    throw new StudyError(null, `${path} の応答が JSON ではありません`)
+    throw err
   }
 }
 
@@ -311,10 +303,7 @@ const HTTP_TRANSPORT: ResearchTransport = {
     return expect(await callApi(EVENTS_PATH, 'POST', sessionId, { events }), isEventBatchOut, 'R6 の応答')
   },
   beaconEvents(events) {
-    // sendBeacon はヘッダを付けられないので、セッションはクッキー（navi_sid）で伝わる。
-    // 型は CORS の単純な型の text/plain にする（R6 は本文を UTF-8 の JSON として読む）
-    const blob = new Blob([JSON.stringify({ events })], { type: 'text/plain;charset=UTF-8' })
-    return navigator.sendBeacon(EVENTS_PATH, blob)
+    return sendBeaconJson(EVENTS_PATH, { events })
   },
   async endSession(sessionId) {
     await callApi('/api/research/sessions/current/end', 'POST', sessionId, {})

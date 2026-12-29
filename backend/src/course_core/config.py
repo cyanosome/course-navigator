@@ -7,6 +7,16 @@
 
 import os
 
+# 実行環境（development / production）と本番APIゲート
+APP_ENV = os.getenv("APP_ENV", "development").lower()
+IS_PRODUCTION = APP_ENV == "production"
+ENABLE_TEST_ROUTES = os.getenv(
+    "ENABLE_TEST_ROUTES", "false" if IS_PRODUCTION else "true"
+).lower() in ("true", "1", "yes")
+ENABLE_OPENAPI_DOCS = os.getenv(
+    "ENABLE_OPENAPI_DOCS", "false" if IS_PRODUCTION else "true"
+).lower() in ("true", "1", "yes")
+
 # PostgreSQL 接続設定
 DB_HOST = os.getenv("DB_HOST", "postgres")
 DB_PORT = os.getenv("DB_PORT", "5432")
