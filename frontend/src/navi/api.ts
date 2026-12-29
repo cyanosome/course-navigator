@@ -34,12 +34,9 @@ import type {
   PlanTerm,
   RequirementsOut,
 } from './apiTypes'
-import { CONTRACT_VERSION } from './apiTypes'
+import { fetchJson, HttpClientError, isAbortError } from './httpClient'
 import { isNumber, isRecord, isString, isStringArray } from './storage'
 import type { AgentSource, AgentToolCall } from './types'
-
-const API_BASE = '/api'
-const CONTRACT_HEADER = 'X-Navi-Contract'
 
 /* ---------- 失敗 ---------- */
 
@@ -83,9 +80,7 @@ export function apiErrorMessage(err: unknown): string {
   }
 }
 
-export function isAbortError(err: unknown): boolean {
-  return err instanceof DOMException && err.name === 'AbortError'
-}
+export { isAbortError }
 
 /* ---------- 形の検査 ---------- */
 
@@ -401,41 +396,17 @@ export const isDiagnosePlanOut = shape<DiagnosePlanOut>({
 
 /* ---------- 呼び出し ---------- */
 
-/** 応答の detail（FastAPI の既定 {"detail": …}）。読めなければ null */
-async function readDetail(res: Response): Promise<string | null> {
-  let body: unknown
-  try {
-    body = await res.json()
-  } catch {
-    return null // 本文が JSON でない（プロキシのエラー画面など）。状態の番号だけで書き分ける
-  }
-  if (!isRecord(body) || body.detail === undefined) return null
-  return isString(body.detail) ? body.detail : JSON.stringify(body.detail)
-}
-
 async function request<T>(path: string, init: RequestInit, guard: Guard<T>, what: string): Promise<T> {
-  let res: Response
-  try {
-    res = await fetch(`${API_BASE}${path}`, { ...init, headers: { Accept: 'application/json', ...init.headers } })
-  } catch (err) {
-    if (isAbortError(err)) throw err
-    throw new ApiError('network', null, null, `${what}: サーバーにつながりません`, err)
-  }
-  const contract = res.headers.get(CONTRACT_HEADER)
-  if (contract !== null && contract !== CONTRACT_VERSION) {
-    console.warn(`${what}: 約束の版が違います（受け取った ${contract}、画面は ${CONTRACT_VERSION}）`)
-  }
-  if (!res.ok) {
-    throw new ApiError('http', res.status, await readDetail(res), `${what}: HTTP ${res.status}`)
-  }
   let body: unknown
   try {
-    body = await res.json()
+    body = await fetchJson(path, init, what)
   } catch (err) {
-    if (isAbortError(err)) throw err
-    throw new ApiError('shape', res.status, null, `${what}: 応答が JSON ではありません`, err)
+    if (err instanceof HttpClientError) {
+      throw new ApiError(err.kind, err.status, err.detail, err.message, err.cause)
+    }
+    throw err
   }
-  if (!guard(body)) throw new ApiError('shape', res.status, null, `${what}: 応答の形が約束と違います`)
+  if (!guard(body)) throw new ApiError('shape', null, null, `${what}: 応答の形が約束と違います`)
   return body
 }
 
