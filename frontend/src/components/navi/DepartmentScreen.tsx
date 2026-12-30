@@ -22,11 +22,11 @@ export default function DepartmentScreen({ departments, onChoose }: DepartmentSc
         {departments.map((d) => (
           <li key={d.id}>
             <a
-              href={`/navi?d=${encodeURIComponent(d.id)}`}
+              href={`/?d=${encodeURIComponent(d.id)}`}
               onClick={(e) => {
                 e.preventDefault()
                 onChoose(d.id)
-                navigate('/navi')
+                navigate('/')
               }}
             >
               <span>

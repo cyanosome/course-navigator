@@ -1,4 +1,4 @@
-/**
+﻿/**
  * これは画面モック用の架空の見本データ（fixture）です。本物の AI の回答ではありません。
  *
  * 偽のアダプタ（ask.ts の createFakeAskAdapter）が返す McpAgentRunResult。
@@ -6,9 +6,9 @@
  * 本文の書式は backend/src/agent/prompts/compose_answer.md の「科目名 [コード]」の見出しに合わせた。
  * 確認できなかった科目名1件（unverified_codes）は、W5-3 の「確認できなかった科目名が1件あります」を出すため。
  */
-import type { PlanContextIn, PlanSuggestion, PlanSuggestions } from './apiTypes'
+import type { PlanContextIn, PlanSuggestion, PlanSuggestions } from '../navi/apiTypes'
 import { FIXTURE_DEPARTMENTS } from './fixtureDepartment'
-import type { McpAgentRunResult } from './types'
+import type { McpAgentRunResult } from '../navi/types'
 
 export const FIXTURE_ASK_RESULT: McpAgentRunResult = {
   route: 'mcp',

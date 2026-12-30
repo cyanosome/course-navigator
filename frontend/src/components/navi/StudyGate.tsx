@@ -55,7 +55,7 @@ type Open = { status: 'pending' } | { status: 'ready' } | { status: 'error'; tex
 export default function StudyGate({ token, chooseDept }: StudyGateProps) {
   const study = useStudy()
   const navigate = useNavigate()
-  const gatePath = `/navi/s/${encodeURIComponent(token)}`
+  const gatePath = `/study/s/${encodeURIComponent(token)}`
   const [open, setOpen] = useState<Open>({ status: 'pending' })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -131,9 +131,9 @@ export default function StudyGate({ token, chooseDept }: StudyGateProps) {
         onEnterTask={() => {
           startTask()
           chooseDept(study.session.department_id)
-          navigate('/navi')
+          navigate('/')
         }}
-        onBackToTask={() => navigate('/navi')}
+        onBackToTask={() => navigate('/')}
       />
     )
   }

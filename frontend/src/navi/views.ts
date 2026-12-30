@@ -433,7 +433,7 @@ export function rootEntry(dept: Department, origin: Origin): TrailEntry {
     case 'dir':
       return { label: findInterest(dept, origin.dirId)?.label ?? 'さがす', href: listHref(origin.dirId) }
     case 'ask':
-      return { label: '探した結果', href: `/navi/ask/${encodeURIComponent(origin.localId)}` }
+      return { label: '探した結果', href: `/ask/${encodeURIComponent(origin.localId)}` }
     case 'tt':
       return { label: '時間割', href: TIMETABLE_HREF }
     case 'plan':
@@ -450,6 +450,6 @@ export function rootEntry(dept: Department, origin: Origin): TrailEntry {
       return { label: frame?.name ?? 'さがす', href: groupHref(origin.frameId, { kind: 'none' }) }
     }
     case 'none':
-      return { label: 'さがす', href: '/navi' }
+      return { label: 'さがす', href: '/' }
   }
 }

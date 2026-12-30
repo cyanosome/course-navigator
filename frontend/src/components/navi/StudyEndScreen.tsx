@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { FIXTURE_STUDY_CONFIG } from '../../navi/fixtureStudyConfig'
+import { FIXTURE_STUDY_CONFIG } from '../../dev/fixtureStudyConfig'
 import { findCourse, findInterest } from '../../navi/graph'
 import { formatDuration } from '../../navi/hooks'
 import { useStudy } from '../../navi/research'

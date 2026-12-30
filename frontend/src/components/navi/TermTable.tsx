@@ -113,7 +113,7 @@ export function TermPicker({ mode }: TermPickerProps) {
       return
     }
     history.pick(t)
-    if (termIndex(t) > 0) navigate('/navi/history?from=pick')
+    if (termIndex(t) > 0) navigate('/history?from=pick')
   }
   const current = history.current
   const titleId = useId()

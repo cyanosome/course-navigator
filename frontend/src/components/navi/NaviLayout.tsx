@@ -9,7 +9,7 @@ import SearchList from './SearchList'
 import TimetablePanel from './TimetablePanel'
 import TimetableSide from './TimetableSide'
 
-const COURSE_IN_HREF = /\/navi\/course\/([^?]+)/
+const COURSE_IN_HREF = /\/course\/([^?]+)/
 
 /**
  * さがす・詳細・まとまり・時間割の外枠。スマホは画面をそのまま出す。
@@ -22,9 +22,9 @@ export default function NaviLayout() {
   const [keyword] = useKeywordQuery()
   const location = useLocation()
   const [params] = useSearchParams()
-  const courseMatch = useMatch('/navi/course/:code')
-  const askMatch = useMatch('/navi/ask/:localId')
-  const ttMatch = useMatch('/navi/timetable')
+  const courseMatch = useMatch('/course/:code')
+  const askMatch = useMatch('/ask/:localId')
+  const ttMatch = useMatch('/timetable')
   if (!isPc) return <Outlet />
 
   const pane = readPaneState(location.state)
@@ -46,7 +46,7 @@ export default function NaviLayout() {
   }
 
   const dirParam = params.get('dir')
-  const onList = location.pathname === '/navi' || location.pathname === '/navi/' || askMatch !== null
+  const onList = location.pathname === '/' || askMatch !== null
   const validParam = dirParam !== null && listInterest(ctx, dirParam) !== undefined ? dirParam : null
   // 左の一覧の興味関心: 一覧の URL の指定 → 詳細の来た一覧（?from=dir:…）→ 最後に選んだもの
   const dirId =

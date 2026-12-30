@@ -55,7 +55,7 @@ export default function GroupScreen() {
           このまとまりは見つかりませんでした
         </h1>
         <p className="text">
-          <Link to="/navi">さがすに戻る</Link>
+          <Link to="/">さがすに戻る</Link>
         </p>
       </section>
     )

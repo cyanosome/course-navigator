@@ -3,7 +3,7 @@
  * 見た目と時間割を組む体験を合わせた。データは要るときに backend の API へ問い合わせる（src/navi/dataSource.ts）。
  * 架空の見本（src/navi/fixture*.ts）は開発ビルドだけのデータ源。
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation, useMatch } from 'react-router-dom'
 import '../../navi/fonts.css'
@@ -60,9 +60,9 @@ import PageFrame from './PageFrame'
 import PlanAi from './PlanAi'
 import PlanLayout from './PlanLayout'
 import SearchScreen from './SearchScreen'
-import StudyEndScreen from './StudyEndScreen'
-import StudyGate from './StudyGate'
-import StudyStartScreen from './StudyStartScreen'
+const StudyEndScreen = lazy(() => import('./StudyEndScreen'))
+const StudyGate = lazy(() => import('./StudyGate'))
+const StudyStartScreen = lazy(() => import('./StudyStartScreen'))
 import { TermPicker } from './TermTable'
 import TimetableScreen from './TimetableScreen'
 
@@ -167,7 +167,7 @@ function newStudyRecord(surveyId: string): StudyRecord {
 function NaviProviders({ children }: { children: ReactNode }) {
   const study = useStudy()
   const location = useLocation()
-  const onGate = useMatch('/navi/s/:token') !== null
+  const onGate = useMatch('/study/s/:token') !== null
   const fallback = useFallbackVariant(study === null, location.search)
   const studyVariant = study?.variant ?? null
   const fromStudy = useMemo(() => (studyVariant === null ? DEFAULT_VARIANT : toVariantState(studyVariant)), [studyVariant])
@@ -214,7 +214,7 @@ function StatusScreen({ heading, message, onRetry }: StatusScreenProps) {
 
 export default function NaviApp() {
   const location = useLocation()
-  const studyLink = useMatch('/navi/s/:token')
+  const studyLink = useMatch('/study/s/:token')
   const [initial] = useState(() => readInitialParams(location.search))
   const [source] = useState<NaviDataSource>(createNaviDataSource)
   // 系統図の線の種類は旗（rule_edges）で決まる。旗はいまは既定（V00 相当）
@@ -265,7 +265,9 @@ export default function NaviApp() {
   if (studyLink !== null) {
     return (
       <NaviProviders>
-        <StudyGate token={studyLink.params.token ?? ''} chooseDept={chooseDept} />
+        <Suspense fallback={<StatusScreen heading="読み込んでいます" />}>
+          <StudyGate token={studyLink.params.token ?? ''} chooseDept={chooseDept} />
+        </Suspense>
       </NaviProviders>
     )
   }
@@ -783,15 +785,29 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
   // 調査のリンク（?mode=study&s=）で開いたときは、調査の始めの画面へ
   const studyRedirect =
     initial.studySurveyId !== null && location.key === 'default' ? (
-      <Navigate to={`/navi/study?s=${encodeURIComponent(initial.studySurveyId)}`} replace />
+      <Navigate to={`/study?s=${encodeURIComponent(initial.studySurveyId)}`} replace />
     ) : null
   const sharedRoutes = (
     <>
       <Route path="about" element={<AboutScreen />} />
       <Route path="departments" element={<DepartmentScreen departments={departments} onChoose={chooseDept} />} />
-      <Route path="study" element={<StudyStartScreen />} />
-      <Route path="study/end" element={<StudyEndScreen />} />
-      <Route path="*" element={<Navigate to="/navi" replace />} />
+      <Route
+        path="study"
+        element={
+          <Suspense fallback={<StatusScreen heading="読み込んでいます" />}>
+            <StudyStartScreen />
+          </Suspense>
+        }
+      />
+      <Route
+        path="study/end"
+        element={
+          <Suspense fallback={<StatusScreen heading="読み込んでいます" />}>
+            <StudyEndScreen />
+          </Suspense>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </>
   )
 
@@ -847,7 +863,7 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
                     <Route path="timetable" element={<TimetableScreen />} />
                   </Route>
                   {/* 改訂前の候補の画面のリンク */}
-                  <Route path="shortlist" element={<Navigate to="/navi/timetable" replace />} />
+                  <Route path="shortlist" element={<Navigate to="/timetable" replace />} />
                   <Route path="diagnose" element={<DiagnoseScreen />} />
                   {sharedRoutes}
                 </Routes>

@@ -322,7 +322,7 @@ let devTransport: ResearchTransport | null = null
 export async function researchTransport(kind: TransportKind): Promise<ResearchTransport> {
   if (kind === 'http') return HTTP_TRANSPORT
   if (!import.meta.env.DEV) throw new StudyError(null, '開発用の調査は開発ビルドだけで動きます')
-  if (devTransport === null) devTransport = (await import('./devResearch')).DEV_TRANSPORT
+  if (devTransport === null) devTransport = (await import('../dev/devResearch')).DEV_TRANSPORT
   return devTransport
 }
 
@@ -598,7 +598,7 @@ async function resolveVariant(devId: string | null): Promise<VariantState> {
     try {
       return await fetchVariant(`/api/research/variants/${encodeURIComponent(devId)}`)
     } catch (err) {
-      const { devVariantOut } = await import('./devResearch')
+      const { devVariantOut } = await import('../dev/devResearch')
       const local = devVariantOut(devId)
       if (local === null) {
         console.error(`変種 ${devId} は変種の表にありません。V00 相当で出します`, err)
