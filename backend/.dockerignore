@@ -9,6 +9,14 @@ __pycache__/
 # UV Cache
 .uv/
 
+# Logs
+logs/
+
+# Environment files
+.env
+.env.*
+!.env.sample
+
 # Git metadata
 .git/
 .gitignore

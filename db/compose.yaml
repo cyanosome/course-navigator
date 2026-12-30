@@ -15,9 +15,20 @@ services:
       TZ: ${TZ}
     volumes:
       - postgres_data:/var/lib/postgresql
-      - ./postgres/init:/docker-entrypoint-initdb.d
     networks:
-      - gateway
+      - db_internal
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   neo4j:
     build:
@@ -40,47 +51,30 @@ services:
       - neo4j_import:/import
       - neo4j_plugins:/plugins
     networks:
-      - gateway
-    labels:
-      - "traefik.enable=true"
-      # /browser 自体の通常ルーティング
-      - "traefik.http.routers.neo4j.rule=Host(`${DOMAIN}`) && PathPrefix(`/browser`)"
-      - "traefik.http.routers.neo4j.entrypoints=web"
-      - "traefik.http.services.neo4j.loadbalancer.server.port=7474"
-      
-      # /neo4j へのアクセスを /browser/ にリダイレクトする設定
-      - "traefik.http.routers.neo4j-redirect.rule=Host(`${DOMAIN}`) && (Path(`/neo4j`) || PathPrefix(`/neo4j/`))"
-      - "traefik.http.routers.neo4j-redirect.entrypoints=web"
-      - "traefik.http.routers.neo4j-redirect.middlewares=neo4j-redirect-url"
-      - "traefik.http.middlewares.neo4j-redirect-url.redirectregex.regex=^http://([^/]+)/neo4j(.*)$$"
-      - "traefik.http.middlewares.neo4j-redirect-url.redirectregex.replacement=http://$$1/browser/"
+      - db_internal
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   adminer:
     image: adminer:latest
     container_name: adminer
-    restart: always
+    restart: "no"
+    profiles:
+      - tools
     environment:
       ADMINER_DEFAULT_SERVER: "postgres"
       TZ: ${TZ}
     networks:
-      - gateway
+      - db_internal
     depends_on:
       - postgres
-    labels:
-      - "traefik.enable=true"
-      # /adminer (末尾スラッシュなし) へのアクセスを /adminer/ にリダイレクトして Cookie path=/adminer/ と整合性を保つ
-      - "traefik.http.routers.adminer-redirect.rule=Host(`${DOMAIN}`) && Path(`/adminer`)"
-      - "traefik.http.routers.adminer-redirect.entrypoints=web"
-      - "traefik.http.routers.adminer-redirect.middlewares=adminer-redirect-url"
-      - "traefik.http.middlewares.adminer-redirect-url.redirectregex.regex=^http://([^/]+)/adminer$$"
-      - "traefik.http.middlewares.adminer-redirect-url.redirectregex.replacement=http://$$1/adminer/"
-
-      # /adminer/ 配下のアクセスをプレフィックス除去してコンテナのルート / に転送
-      - "traefik.http.routers.adminer.rule=Host(`${DOMAIN}`) && PathPrefix(`/adminer/`)"
-      - "traefik.http.routers.adminer.entrypoints=web"
-      - "traefik.http.routers.adminer.middlewares=adminer-stripprefix"
-      - "traefik.http.middlewares.adminer-stripprefix.stripprefix.prefixes=/adminer"
-      - "traefik.http.services.adminer.loadbalancer.server.port=8080"
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   postgres_data:
@@ -95,5 +89,7 @@ volumes:
     name: neo4j_plugins
 
 networks:
-  gateway:
-    external: true
+  db_internal:
+    name: ${DB_NETWORK:-db_internal}
+    driver: bridge
+    internal: true

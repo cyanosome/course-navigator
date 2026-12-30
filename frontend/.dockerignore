@@ -13,6 +13,11 @@ npm-debug.log*
 .git/
 .gitignore
 
+# Environment files
+.env
+.env.*
+!.env.sample
+
 # Docker config
 Dockerfile
 .dockerignore

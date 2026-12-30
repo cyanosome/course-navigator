@@ -1,60 +1,130 @@
 services:
   backend:
+    image: ${BACKEND_IMAGE:-course-navigator-backend:local}
     build:
       context: ./backend
       dockerfile: Dockerfile
-    networks:
-      - gateway
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      # uv run neo4j-mcp-server が /tmp 配下を使うため noexec は付けない
+      - /tmp:size=128M,nosuid,nodev
     env_file:
       - .env
-    volumes:
-      - ./backend:/backend_app
-      - /backend_app/.venv
-    command: ["uv", "run", "fastapi", "dev", "src/api/main.py", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      APP_ENV: "production"
+      ENABLE_TEST_ROUTES: "false"
+      ENABLE_OPENAPI_DOCS: "false"
+      COURSE_TRACE_DIR: "/tmp/trace"
+      UV_NO_SYNC: "1"
+      UV_OFFLINE: "1"
+      UV_CACHE_DIR: "/tmp/uv-cache"
+      HOME: "/tmp"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    command: ["fastapi", "run", "src/api/main.py", "--host", "0.0.0.0", "--port", "8000"]
+    networks:
+      - edge
+      - db_internal
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+          pids: 200
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     labels:
-      - "traefik.enable=true"
-      # 環境変数 $DOMAIN を使用してルーティング
-      - "traefik.http.routers.backend.rule=Host(`${DOMAIN}`) && PathPrefix(`/api`)"
-      - "traefik.http.routers.backend.entrypoints=web" # 本番環境時は websecure に変更して自動TLSを使用
-      # /api プレフィックスを削除する設定
-      - "traefik.http.routers.backend.middlewares=backend-stripprefix"
-      - "traefik.http.middlewares.backend-stripprefix.stripprefix.prefixes=/api"
-      - "traefik.http.services.backend.loadbalancer.server.port=8000"
+      traefik.enable: "true"
+      traefik.http.routers.course-navi-backend.rule: Host(`${DOMAIN}`) && PathPrefix(`/api`)
+      traefik.http.routers.course-navi-backend.middlewares: course-navi-backend-stripprefix
+      traefik.http.middlewares.course-navi-backend-stripprefix.stripprefix.prefixes: /api
+      traefik.http.routers.course-navi-backend.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.course-navi-backend.tls.certresolver: ${CERT_RESOLVER:-le-http-01}
+      traefik.http.services.course-navi-backend.loadbalancer.server.port: "8000"
+      traefik.docker.network: ${EDGE_NETWORK:-gateway}
+
+  frontend:
+    image: ${FRONTEND_IMAGE:-course-navigator-frontend:local}
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    user: "101:101"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=32M,noexec,nosuid,nodev
+      - /var/cache/nginx:size=32M,noexec,nosuid,nodev
+      - /var/run:size=16M,noexec,nosuid,nodev
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - edge
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+          pids: 100
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.course-navi-frontend.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.course-navi-frontend.tls.certresolver: ${CERT_RESOLVER:-le-http-01}
+      traefik.http.routers.course-navi-frontend.rule: Host(`${DOMAIN}`)
+      traefik.http.services.course-navi-frontend.loadbalancer.server.port: "8080"
+      traefik.docker.network: ${EDGE_NETWORK:-gateway}
 
   loader:
     build:
       context: ./db/loader
       dockerfile: Dockerfile
     networks:
-      - gateway
+      - db_internal
     env_file:
       - .env
     profiles:
       - tools
-    volumes:
-      - ./db/loader:/loader_app
-      - /loader_app/.venv
+    security_opt:
+      - no-new-privileges:true
 
-
-  frontend:
+  ingestion:
     build:
-      context: ./frontend
+      context: ./ingestion
       dockerfile: Dockerfile
     networks:
-      - gateway
+      - edge
     env_file:
       - .env
-    volumes:
-      - ./frontend:/frontend_app
-      - /frontend_app/node_modules
-    labels:
-      - "traefik.enable=true"
-      # 環境変数 $DOMAIN を使用してルーティング
-      - "traefik.http.routers.frontend.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.frontend.entrypoints=web" # 本番環境時は websecure に変更して自動TLSを使用
-      - "traefik.http.services.frontend.loadbalancer.server.port=5173"
-
+    profiles:
+      - tools
+    security_opt:
+      - no-new-privileges:true
 
 networks:
-  gateway:
+  edge:
+    name: ${EDGE_NETWORK:-gateway}
+    external: true
+  db_internal:
+    name: ${DB_NETWORK:-db_internal}
     external: true
