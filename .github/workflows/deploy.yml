@@ -1,15 +1,16 @@
 name: Deploy
 
 on:
+  # zizmor: ignore[dangerous-triggers] -- CI 成功後の自動 CD のため workflow_run を使用。
+  # build-and-scan の if で event=='push' && head_branch=='main' && head_repository.full_name==github.repository
+  # && conclusion=='success' を強制し、フォーク PR 由来コードは実行されないよう制限済み。
   workflow_run:
     workflows: ["CI"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: write
+permissions: {}
 
 concurrency:
   group: deploy-production
@@ -20,41 +21,55 @@ env:
 
 jobs:
   build-and-scan:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name == 'workflow_dispatch' || (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository
+      )
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     outputs:
       backend_image: ${{ steps.meta.outputs.backend_image }}
       frontend_image: ${{ steps.meta.outputs.frontend_image }}
       image_tag: ${{ steps.meta.outputs.image_tag }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
 
       - name: Compute image names and tag
         id: meta
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+          TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
-          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
-          SHORT_SHA="${SHA:0:7}"
-          echo "backend_image=${REGISTRY}/${OWNER}/course-navigator-backend" >> "$GITHUB_OUTPUT"
-          echo "frontend_image=${REGISTRY}/${OWNER}/course-navigator-frontend" >> "$GITHUB_OUTPUT"
-          echo "image_tag=sha-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
-          echo "commit_sha=${SHA}" >> "$GITHUB_OUTPUT"
+          OWNER=$(echo "$REPO_OWNER" | tr '[:upper:]' '[:lower:]')
+          SHORT_SHA="${TARGET_SHA:0:7}"
+          {
+            echo "backend_image=${REGISTRY}/${OWNER}/course-navigator-backend"
+            echo "frontend_image=${REGISTRY}/${OWNER}/course-navigator-frontend"
+            echo "image_tag=sha-${SHORT_SHA}"
+            echo "commit_sha=${TARGET_SHA}"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build backend image (local load for Trivy scan)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: ./backend
           file: ./backend/Dockerfile
@@ -66,7 +81,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=backend
 
       - name: Build frontend image (local load for Trivy scan)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: ./frontend
           file: ./frontend/Dockerfile
@@ -79,24 +94,30 @@ jobs:
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
 
+      # 注意: Dependabot は run: 内の docker run ...@sha256:... を自動更新しないため、
+      # 四半期ごと（または脆弱性通知時）に最新ダイジェストを手動確認・更新すること。
       - name: Scan backend image with Trivy
+        env:
+          IMAGE_REF: ${{ steps.meta.outputs.backend_image }}:${{ steps.meta.outputs.image_tag }}
         run: |
           docker run --rm \
             -v /var/run/docker.sock:/var/run/docker.sock:ro \
             aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image \
             --severity HIGH,CRITICAL --ignore-unfixed \
             --format table --exit-code 0 --quiet \
-            "${{ steps.meta.outputs.backend_image }}:${{ steps.meta.outputs.image_tag }}" \
+            "$IMAGE_REF" \
             > trivy-backend.txt
 
       - name: Scan frontend image with Trivy
+        env:
+          IMAGE_REF: ${{ steps.meta.outputs.frontend_image }}:${{ steps.meta.outputs.image_tag }}
         run: |
           docker run --rm \
             -v /var/run/docker.sock:/var/run/docker.sock:ro \
             aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image \
             --severity HIGH,CRITICAL --ignore-unfixed \
             --format table --exit-code 0 --quiet \
-            "${{ steps.meta.outputs.frontend_image }}:${{ steps.meta.outputs.image_tag }}" \
+            "$IMAGE_REF" \
             > trivy-frontend.txt
 
       - name: Publish Trivy summary and upload reports
@@ -115,7 +136,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Trivy reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: trivy-reports-${{ steps.meta.outputs.image_tag }}
           path: |
@@ -124,22 +145,30 @@ jobs:
           retention-days: 14
 
       - name: Push backend image to GHCR
+        env:
+          BACKEND_IMAGE: ${{ steps.meta.outputs.backend_image }}
+          IMAGE_TAG: ${{ steps.meta.outputs.image_tag }}
         run: |
-          docker push "${{ steps.meta.outputs.backend_image }}:${{ steps.meta.outputs.image_tag }}"
-          docker push "${{ steps.meta.outputs.backend_image }}:latest"
+          docker push "${BACKEND_IMAGE}:${IMAGE_TAG}"
+          docker push "${BACKEND_IMAGE}:latest"
 
       - name: Push frontend image to GHCR
+        env:
+          FRONTEND_IMAGE: ${{ steps.meta.outputs.frontend_image }}
+          IMAGE_TAG: ${{ steps.meta.outputs.image_tag }}
         run: |
-          docker push "${{ steps.meta.outputs.frontend_image }}:${{ steps.meta.outputs.image_tag }}"
-          docker push "${{ steps.meta.outputs.frontend_image }}:latest"
+          docker push "${FRONTEND_IMAGE}:${IMAGE_TAG}"
+          docker push "${FRONTEND_IMAGE}:latest"
 
   deploy:
     needs: build-and-scan
     runs-on: ubuntu-latest
     environment: production
+    # GHCR pull には専用 PAT (secrets.GHCR_READ_TOKEN) を使用するため GITHUB_TOKEN の packages 権限は不要。
+    permissions: {}
     steps:
       - name: Deploy via SSH (pull & up)
-        uses: appleboy/ssh-action@v1.2.0
+        uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17 # v1.2.0
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
