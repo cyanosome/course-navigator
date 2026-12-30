@@ -27,20 +27,22 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Compute image names and tag
         id: meta
         env:
           REPO_OWNER: ${{ github.repository_owner }}
-          TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          TARGET_SHA: ${{ github.sha }}
         run: |
-          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          SHA="${{ github.sha }}"
-          SHORT_SHA="${SHA:0:7}"
-          echo "backend_image=${REGISTRY}/${OWNER}/course-navigator-backend" >> "$GITHUB_OUTPUT"
-          echo "frontend_image=${REGISTRY}/${OWNER}/course-navigator-frontend" >> "$GITHUB_OUTPUT"
-          echo "image_tag=sha-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
-          echo "commit_sha=${SHA}" >> "$GITHUB_OUTPUT"
+          OWNER=$(echo "$REPO_OWNER" | tr '[:upper:]' '[:lower:]')
+          SHORT_SHA="${TARGET_SHA:0:7}"
+          {
+            echo "backend_image=${REGISTRY}/${OWNER}/course-navigator-backend"
+            echo "frontend_image=${REGISTRY}/${OWNER}/course-navigator-frontend"
+            echo "image_tag=sha-${SHORT_SHA}"
+            echo "commit_sha=${TARGET_SHA}"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
