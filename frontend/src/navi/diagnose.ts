@@ -33,7 +33,7 @@ export interface DiagnoseSource {
 
 export function createDiagnoseSource(): DiagnoseSource {
   if (import.meta.env.DEV && import.meta.env.VITE_NAVI_DATA === 'fixture') {
-    const loading = import('./fixtureDiagnose').then((m) => m.createFixtureDiagnoseSource())
+    const loading = import('../dev/fixtureDiagnose').then((m) => m.createFixtureDiagnoseSource())
     return {
       getConfig: async (deptId, signal) => (await loading).getConfig(deptId, signal),
       makePlan: async (input, signal) => (await loading).makePlan(input, signal),

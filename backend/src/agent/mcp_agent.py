@@ -216,10 +216,17 @@ def build_kansai_mcp_agent(
     )
 
 
+def load_university_refine_instruction(university_code: str = "kansai") -> str:
+    from course_core.university import UniversityManager
+
+    path = UniversityManager.get(university_code).refine_prompt_path()
+    if not path.is_file():
+        raise FileNotFoundError(f"微修正の指示文が見つかりません: {path}")
+    return path.read_text(encoding="utf-8")
+
+
 def load_kansai_refine_instruction() -> str:
-    if not _KANSAI_REFINE_INSTRUCTION_PATH.is_file():
-        raise FileNotFoundError(f"微修正の指示文が見つかりません: {_KANSAI_REFINE_INSTRUCTION_PATH}")
-    return _KANSAI_REFINE_INSTRUCTION_PATH.read_text(encoding="utf-8")
+    return load_university_refine_instruction("kansai")
 
 
 def build_kansai_refine_agent(

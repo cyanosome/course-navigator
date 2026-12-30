@@ -6,14 +6,15 @@ with idempotent upsert (ON CONFLICT DO UPDATE), transaction safety, and
 automated post-load diff verification.
 """
 
-import os
-import sys
-import json
-import time
 import argparse
-from pathlib import Path
+import json
+import os
+import re
+import sys
+import time
 from dataclasses import dataclass
-from typing import List, Dict, Any, Optional, Tuple
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
 
 import psycopg
 from psycopg.types.json import Jsonb
@@ -33,6 +34,45 @@ DEFAULT_JSON_PATH = (
     / "2026"
     / "courses_detail.json"
 )
+
+_UNIVERSITY_CODE_RE = re.compile(r"^[a-z0-9_]+$")
+
+
+def validate_university_code(code: Optional[str]) -> str:
+    """Validate university_code against lowercase alphanumeric/underscore format."""
+    if not isinstance(code, str) or not _UNIVERSITY_CODE_RE.fullmatch(code):
+        raise ValueError(
+            f"Invalid university_code {code!r}: must be non-empty and match ^[a-z0-9_]+$"
+        )
+    return code
+
+
+def validate_unique_course_keys(
+    entries: List[Dict[str, Any]],
+    university_code: Optional[str] = None,
+) -> None:
+    """Fail-Fast check for duplicate (university_code, academic_year, syllabus_id) in input JSON."""
+    seen: set[tuple[str, int, str]] = set()
+    duplicates: list[tuple[str, int, str]] = []
+    for entry in entries:
+        u_code = validate_university_code(entry.get("university_code") or university_code)
+        year = entry.get("academic_year")
+        sid = entry.get("syllabus_id")
+        if not isinstance(year, int) or not isinstance(sid, str) or not sid:
+            raise ValueError(
+                f"Course entry missing valid academic_year/syllabus_id: {(u_code, year, sid)!r}"
+            )
+        key = (u_code, year, sid)
+        if key in seen:
+            duplicates.append(key)
+        else:
+            seen.add(key)
+    if duplicates:
+        sample = ", ".join(repr(k) for k in duplicates[:5])
+        raise ValueError(
+            f"Duplicate (university_code, academic_year, syllabus_id) detected in input JSON ({len(duplicates)}): {sample}"
+        )
+
 
 UPSERT_COURSE_SQL = """
 INSERT INTO courses (
@@ -91,10 +131,8 @@ INSERT INTO courses (
     %s, %s, %s, %s, %s,
     %s, %s, %s, %s
 )
-ON CONFLICT (syllabus_id) DO UPDATE SET
+ON CONFLICT (university_code, academic_year, syllabus_id) DO UPDATE SET
     course_uuid = COALESCE(courses.course_uuid, EXCLUDED.course_uuid),
-    university_code = COALESCE(EXCLUDED.university_code, courses.university_code),
-    academic_year = EXCLUDED.academic_year,
     course_code = EXCLUDED.course_code,
     timetable_code = EXCLUDED.timetable_code,
     subject_name = EXCLUDED.subject_name,
@@ -183,7 +221,7 @@ class PostgresCourseLoader:
         schedule_sessions = entry.get("schedule_sessions") or []
         paired_slots = entry.get("paired_slots") or []
         course_uuid = entry.get("course_uuid") or str(generate_uuidv7())
-        univ_code = entry.get("university_code") or university_code
+        univ_code = validate_university_code(entry.get("university_code") or university_code)
 
         return (
             entry.get("syllabus_id"),
@@ -239,6 +277,7 @@ class PostgresCourseLoader:
         dry_run: bool = False,
         skip_verify: bool = False,
         auto_create_table: bool = True,
+        university_code: Optional[str] = None,
     ) -> LoadReport:
         """Load courses from JSON into PostgreSQL.
 
@@ -272,11 +311,14 @@ class PostgresCourseLoader:
                 verification_diffs=0,
             )
 
+        # Validate unique composite keys and university_code before touching DB
+        validate_unique_course_keys(entries, university_code=university_code)
+
         if auto_create_table:
             create_courses_table(conn)
 
         # Prepare tuples
-        rows = [self.entry_to_row(e) for e in entries]
+        rows = [self.entry_to_row(e, university_code=university_code) for e in entries]
 
         # Process in batches within a transaction
         if dry_run:
@@ -306,7 +348,12 @@ class PostgresCourseLoader:
         is_verified = False
         verification_diffs = 0
         if not skip_verify:
-            diff_result = diff_with_json(conn, json_path=json_path)
+            diff_result = diff_with_json(
+                conn,
+                json_path=json_path,
+                university_code=university_code or entries[0].get("university_code"),
+                academic_year=entries[0].get("academic_year"),
+            )
             verification_diffs = diff_result["mismatches_count"] + diff_result["missing_in_db_count"]
             is_verified = diff_result["is_perfect_match"]
             if not is_verified:

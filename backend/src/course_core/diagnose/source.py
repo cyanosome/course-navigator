@@ -17,6 +17,7 @@ from course_core.diagnose.model import Catalog, DiagCourse, GroupInfo, normalize
 from course_core.repositories import neo4j_curriculum_repo, postgres_diagnose_repo
 from course_core.repositories.neo4j_curriculum_repo import GroupRecord
 from course_core.schemas.catalog import EdgeType
+from course_core.university import UniversityManager
 
 if TYPE_CHECKING:  # 実行時の型は asyncpg の Connection と neo4j の AsyncSession（テストは偽物を渡す）
     import asyncpg
@@ -38,14 +39,14 @@ _LABEL_BRACKET_RE: Final = re.compile(r"【([^】]+)】")
 _GROUP_SUFFIX: Final = "グループ"
 
 
-def is_own_department(faculties: Sequence[str], own_faculty: str) -> bool:
-    """科目の対象学部（faculties の略号）が自学部だけなら真（変更記録 2026-11-07 (1)。関西のデータで 104 件）。
-
-    略号は学部名の頭の文字（例 環 → 環境都市工学部）。全 1,029 件の対象に「環」が入るので「含む」では区別できない。
-    対象が空の科目は自学部と言えないので偽。画面の otherFaculty（「含む」で判定）とは決め方が違う。
-    """
-    named = [faculty for faculty in faculties if faculty]
-    return bool(named) and all(own_faculty.startswith(faculty) for faculty in named)
+def is_own_department(
+    faculties: Sequence[str],
+    own_faculty: str,
+    *,
+    university_code: str = "kansai",
+) -> bool:
+    """科目の対象学部が自学部のみかを `UniversityManager` の大学ポリシーで判定する。"""
+    return UniversityManager.get(university_code).is_own_department(faculties, own_faculty)
 
 
 def group_name(label: str, meta_name: str | None) -> str:
@@ -73,7 +74,13 @@ def membership(groups: Iterable[GroupRecord]) -> dict[str, str]:
     return result
 
 
-def course_from_row(row: Mapping[str, Any], *, group_id: str | None, own_faculty: str) -> DiagCourse:
+def course_from_row(
+    row: Mapping[str, Any],
+    *,
+    group_id: str | None,
+    own_faculty: str,
+    university_code: str = "kansai",
+) -> DiagCourse:
     """courses の1行（一覧の列＋ objectives）から診断の科目を作る。"""
     summary = mapping.course_summary_from_row(row, group_id=group_id)
     return DiagCourse(
@@ -86,7 +93,9 @@ def course_from_row(row: Mapping[str, Any], *, group_id: str | None, own_faculty
         slots=tuple(summary.slots),
         slot_note=summary.slot_note,
         group_id=group_id,
-        own_department=is_own_department(summary.faculties, own_faculty),
+        own_department=is_own_department(
+            summary.faculties, own_faculty, university_code=university_code
+        ),
         texts={
             "name": normalize_text(summary.name),
             "summary": normalize_text(row["description"] or ""),
@@ -108,7 +117,12 @@ def build_catalog(
         department_id=department.id,
         data_version=department.data_version,
         courses=[
-            course_from_row(row, group_id=member_of.get(row["syllabus_id"]), own_faculty=department.faculty)
+            course_from_row(
+                row,
+                group_id=member_of.get(row["syllabus_id"]),
+                own_faculty=department.faculty,
+                university_code=department.university_code,
+            )
             for row in rows
         ],
         groups=[
@@ -129,5 +143,7 @@ async def load_catalog(conn: asyncpg.Connection, session: AsyncSession, departme
     edges = await neo4j_curriculum_repo.fetch_group_edges(
         session, department.neo4j.faculty, department.neo4j.department, DEFAULT_EDGE_TYPES
     )
-    rows = await postgres_diagnose_repo.fetch_courses_for_diagnose(conn, department.pg.academic_year)
+    rows = await postgres_diagnose_repo.fetch_courses_for_diagnose(
+        conn, department.pg.academic_year, university_code=department.university_code
+    )
     return build_catalog(department=department, rows=rows, groups=groups, edges=edges, meta=load_group_meta(department.id))

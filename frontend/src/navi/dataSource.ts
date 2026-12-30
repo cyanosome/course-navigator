@@ -50,7 +50,7 @@ export function createNaviDataSource(): NaviDataSource {
 }
 
 function createDevFixtureSource(): NaviDataSource {
-  const loading = import('./fixtureDataSource').then((m) => m.createFixtureDataSource())
+  const loading = import('../dev/fixtureDataSource').then((m) => m.createFixtureDataSource())
   return {
     listDepartments: async (signal) => (await loading).listDepartments(signal),
     loadDepartment: async (id, edgeTypes, signal) => (await loading).loadDepartment(id, edgeTypes, signal),

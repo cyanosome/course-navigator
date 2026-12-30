@@ -14,7 +14,7 @@ export default function WaitLine() {
   const seconds = useElapsedSeconds(ask?.startedAt ?? 0, waiting)
   if (ask === null) return null
 
-  const view = () => navigate(`/navi/ask/${encodeURIComponent(ask.localId)}`)
+  const view = () => navigate(`/ask/${encodeURIComponent(ask.localId)}`)
 
   if (waiting) {
     return (

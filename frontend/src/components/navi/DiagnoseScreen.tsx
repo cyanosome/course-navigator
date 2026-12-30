@@ -36,7 +36,7 @@ export default function DiagnoseScreen() {
   }, [flags.diagnose, markShown])
 
   // 旗を受け取る前（variantId が null）は、診断の無い既定の旗なので、まだ送り返さない
-  if (flags.diagnose !== 'quiz' && variantId !== null) return <Navigate to="/navi" replace />
+  if (flags.diagnose !== 'quiz' && variantId !== null) return <Navigate to="/" replace />
   if (flags.diagnose === 'quiz' && history.enabled && history.current === null) {
     return (
       <div className="page pl-page">

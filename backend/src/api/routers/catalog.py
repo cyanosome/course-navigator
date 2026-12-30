@@ -97,7 +97,12 @@ async def _kinds(
     if not tables.course:
         return _Kinds(DataStatus(status="pending", reason=_REASON_NO_TABLE), None, {})
     code = department.pg.department_code
-    counts = await postgres_requirements_repo.count_course_kinds(conn, code)
+    counts = await postgres_requirements_repo.count_course_kinds(
+        conn,
+        code,
+        university_code=department.university_code,
+        academic_year=department.pg.academic_year,
+    )
     if not counts:
         return _Kinds(DataStatus(status="pending", reason=_REASON_NO_ROWS), code, counts)
     return _Kinds(_AVAILABLE, code, counts)
@@ -112,7 +117,11 @@ async def _graduation(
         return DataStatus(status="pending", reason=_REASON_NO_TABLE), None
     pg = department.pg
     row = await postgres_requirements_repo.fetch_graduation_requirements(
-        conn, pg.academic_year, pg.faculty_code, pg.department_code
+        conn,
+        pg.academic_year,
+        pg.faculty_code,
+        pg.department_code,
+        university_code=department.university_code,
     )
     if row is None:
         return DataStatus(status="pending", reason=_REASON_NO_ROWS), None
@@ -130,7 +139,9 @@ def _membership(groups: Iterable[neo4j_curriculum_repo.GroupRecord]) -> dict[str
 
 async def _summary(request: Request, department: DepartmentEntry) -> DepartmentSummary:
     async with _pool(request).acquire() as conn:
-        course_count = await postgres_courses_repo.count_courses(conn, department.pg.academic_year)
+        course_count = await postgres_courses_repo.count_courses(
+            conn, department.pg.academic_year, university_code=department.university_code
+        )
     async with _driver(request).session() as session:
         groups = await neo4j_curriculum_repo.fetch_groups(
             session, department.neo4j.faculty, department.neo4j.department
@@ -332,6 +343,7 @@ async def search_courses(
             academic_year=department.pg.academic_year,
             patterns=[ilike_pattern(word) for word in words],
             kinds_department_code=kinds.join_code,
+            university_code=department.university_code,
         )
     async with _driver(request).session() as session:
         groups = await neo4j_curriculum_repo.fetch_groups(
@@ -375,9 +387,17 @@ async def get_course(syllabus_id: str, request: Request, dept: str | None = None
             conn,
             syllabus_id,
             kinds_department_code=department.pg.department_code if tables.course else None,
+            university_code=department.university_code,
+            academic_year=department.pg.academic_year,
         )
     if row is None:
-        raise HTTPException(status_code=404, detail=f"科目が見つかりません: {syllabus_id}")
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                f"科目が見つかりません: ({department.university_code}, "
+                f"{department.pg.academic_year}, {syllabus_id})"
+            ),
+        )
     async with _driver(request).session() as session:
         group_ids = await neo4j_curriculum_repo.fetch_course_group(
             session, syllabus_id, department.neo4j.faculty, department.neo4j.department

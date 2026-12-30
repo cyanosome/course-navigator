@@ -78,7 +78,7 @@ export function createFakeAskAdapter(mode: FakeWaitMode): AskAdapter {
         throw new ApiError('http', 504, null, 'AI の回答: HTTP 504（モック: サーバーの打ち切りを真似ています）')
       }
       await delay(mode === 'long' ? LONG_WAIT_MS : SHORT_WAIT_MS, signal)
-      const { FIXTURE_ASK_RESULT } = await import('./fixtureAsk')
+      const { FIXTURE_ASK_RESULT } = await import('../dev/fixtureAsk')
       const latency = Date.now() - started
       if (mode === 'empty') {
         return {
@@ -93,7 +93,7 @@ export function createFakeAskAdapter(mode: FakeWaitMode): AskAdapter {
       }
       if (request.planContext !== undefined) {
         // プランの微修正には、A1 と同じく照合の後の提案（plan_suggestions）を付ける
-        const { fixturePlanSuggestions } = await import('./fixtureAsk')
+        const { fixturePlanSuggestions } = await import('../dev/fixtureAsk')
         const withPlan: McpAgentRunResult & { plan_suggestions: PlanSuggestions } = {
           ...FIXTURE_ASK_RESULT,
           latency_ms: latency,

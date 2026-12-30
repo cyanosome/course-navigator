@@ -1,7 +1,6 @@
 """診断のエンジンが使う科目の一覧を読む SQL（読み取り専用）。
 
-一覧の項目（CourseSummary）と同じ列に、keyword の「到達目標」（objectives）を足して、学科の全科目を1回で読む。
-列は postgres_courses_repo の一覧と同じものを使う（API と診断で同じ行の読み方にする）。区分は使わないので kind は NULL。
+一覧の項目（CourseSummary）と同じ列に、keyword の「到達目標」（objectives）を足して、大学・年度の全科目を1回で読む。
 """
 
 from typing import TYPE_CHECKING, Final
@@ -17,8 +16,19 @@ _FETCH_COURSES: Final = (
     f"SELECT {_SUMMARY_COLUMNS}, c.objectives, NULL::text AS kind FROM courses c "
     "WHERE c.academic_year = $1 ORDER BY c.syllabus_id"
 )
+_FETCH_COURSES_SCOPED: Final = (
+    f"SELECT {_SUMMARY_COLUMNS}, c.objectives, NULL::text AS kind FROM courses c "
+    "WHERE c.university_code = $1 AND c.academic_year = $2 ORDER BY c.syllabus_id"
+)
 
 
-async def fetch_courses_for_diagnose(conn: asyncpg.Connection, academic_year: int) -> list[asyncpg.Record]:
-    """学科の全科目（今は1学科分の取り込みなので年度で読む。api-contract.md 2.0）。並びは syllabus_id の昇順。"""
+async def fetch_courses_for_diagnose(
+    conn: "asyncpg.Connection",
+    academic_year: int,
+    *,
+    university_code: str | None = None,
+) -> list["asyncpg.Record"]:
+    """大学・年度の全科目を読む。並びは syllabus_id の昇順。"""
+    if university_code is not None:
+        return await conn.fetch(_FETCH_COURSES_SCOPED, university_code, academic_year)
     return await conn.fetch(_FETCH_COURSES, academic_year)

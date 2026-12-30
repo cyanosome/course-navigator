@@ -26,7 +26,7 @@ export default function StudyStartScreen() {
 
   const begin = (mode: 'fresh' | 'continue') => {
     startStudy(surveyId, mode)
-    navigate('/navi', { replace: true })
+    navigate('/', { replace: true })
   }
 
   const onStart = () => {

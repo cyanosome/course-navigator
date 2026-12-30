@@ -1,4 +1,4 @@
-/**
+﻿/**
  * これは画面モック用の架空の見本（fixture）です。本物の診断の設定とエンジンではありません。
  *
  * 開発用の診断のデータ源（API が無くても診断の画面を作れるように）。diagnose.ts が開発ビルドで VITE_NAVI_DATA=fixture のときだけ
@@ -12,7 +12,7 @@
  * - 履修の状況（start・completed・registered）は backend の course_core.diagnose.history をまねる: start から先だけを埋め、
  *   履修済み・登録済みと同じ名前を入れず、登録済みは学期のはじめに置く。誤りは 422（見本の学科の科目で引く）。
  */
-import { ApiError } from './api'
+import { ApiError } from '../navi/api'
 import type {
   DiagnoseAnswers,
   DiagnoseConfig,
@@ -22,11 +22,11 @@ import type {
   DiagnoseScopeTerm,
   PlanCourse,
   PlanReason,
-} from './apiTypes'
-import type { DiagnoseSource } from './diagnose'
-import { firstUnanswered, isAnswered } from './diagnose'
+} from '../navi/apiTypes'
+import type { DiagnoseSource } from '../navi/diagnose'
+import { firstUnanswered, isAnswered } from '../navi/diagnose'
 import { FIXTURE_DEPARTMENTS } from './fixtureDepartment'
-import type { Course, Department } from './types'
+import type { Course, Department } from '../navi/types'
 
 const WAIT_MS = 400
 /** 理由の文は1科目に2つまで */

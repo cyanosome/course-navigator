@@ -196,8 +196,14 @@ class Neo4jCurriculumLoader:
         with open(courses_path, "r", encoding="utf-8") as f:
             raw_courses: List[Dict[str, Any]] = json.load(f)
 
-        inferred_univ = university_code or (
-            "komazawa" if "komazawa" in str(courses_path).lower() else "kansai"
+        inferred_univ = university_code or infer_university_code(
+            (raw_courses[0].get("university_code") if raw_courses else None)
+            or (
+                courses_path.parts[courses_path.parts.index("university") + 1]
+                if "university" in courses_path.parts
+                and courses_path.parts.index("university") + 1 < len(courses_path.parts)
+                else ("komazawa" if "komazawa" in str(courses_path).lower() else None)
+            )
         )
         courses_data: List[Dict[str, Any]] = []
         for row in raw_courses:

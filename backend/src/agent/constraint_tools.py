@@ -17,7 +17,12 @@ from typing import Any
 
 from agent import deps
 from agent.grounding import normalize_codes
-from course_core.repositories import postgres_courses_repo, postgres_requirements_repo
+from course_core.repositories import (
+    postgres_courses_repo,
+    postgres_departments_repo,
+    postgres_requirements_repo,
+)
+from course_core.university import UniversityManager
 
 __all__ = [
     "compute_plan_status",
@@ -143,9 +148,13 @@ def compute_plan_status(
     }
 
     dept_code = str(grad_req.get("department_code") or "031")
-    is_gms = dept_code == "GM"
+    university_code = str(
+        grad_req.get("university_code") or ("komazawa" if dept_code == "GM" else "kansai")
+    )
+    policy = UniversityManager.get(university_code)
+    is_gms = university_code == "komazawa"
 
-    # rules_notes: 指定科目超過分(関西) / 選択必修超過分→選択→広域選択(駒澤GMS)
+    # rules_notes: 大学別ポリシーで指定科目・選択必修超過分の配分を決定
     gen_des_req = _to_float(grad_req.get("general_designated_credits") or (0.0 if is_gms else 12.0))
     total_req = _to_float(grad_req.get("total_credits") or (132.0 if is_gms else 128.0))
     gen_total_req = _to_float(grad_req.get("general_education_credits") or (14.0 if is_gms else 20.0))
@@ -153,21 +162,32 @@ def compute_plan_status(
     major_req_total = _to_float(grad_req.get("major_credits") or (98.0 if is_gms else 96.0))
     major_compulsory_req = _to_float(grad_req.get("major_required_credits") or (22.0 if is_gms else 53.0))
     major_el_req_req = _to_float(grad_req.get("major_elective_required_credits") or (12.0 if is_gms else 30.0))
+    wide_req = _to_float(grad_req.get("wide_elective_credits") or (20.0 if is_gms else 0.0))
 
+    overflow = policy.allocate_elective_overflow(
+        general_designated_earned=projected["general_designated"],
+        general_designated_required=gen_des_req,
+        major_elective_required_earned=projected["major_elective_required"],
+        major_elective_required_target=major_el_req_req,
+        wide_elective_target=wide_req,
+    )
+    excess_gen_des = overflow.designated_overflow_to_elective
+    projected_major_elective_effective = round(
+        projected["major_elective"]
+        + excess_gen_des
+        + overflow.elective_required_overflow_to_wide
+        + overflow.major_elective_overflow_to_elective,
+        1,
+    )
     if is_gms:
-        excess_gen_des = 0.0
-        excess_el_req = max(0.0, round(projected["major_elective_required"] - major_el_req_req, 1))
-        projected_major_elective_effective = round(projected["major_elective"] + excess_el_req, 1)
         major_elective_target = max(0.0, round(major_req_total - major_compulsory_req - major_el_req_req, 1))
-        wide_req = _to_float(grad_req.get("wide_elective_credits") or 20.0)
         wide_earned = max(0.0, round(projected_major_elective_effective - major_elective_target, 1))
         projected_gen_effective = round(projected["general_designated"] + projected["general_other"], 1)
     else:
-        excess_gen_des = max(0.0, round(projected["general_designated"] - gen_des_req, 1))
-        projected_major_elective_effective = round(projected["major_elective"] + excess_gen_des, 1)
-        wide_req = 0.0
         wide_earned = 0.0
-        projected_gen_effective = round(min(projected["general_designated"], gen_des_req) + projected["general_other"], 1)
+        projected_gen_effective = round(
+            min(projected["general_designated"], gen_des_req) + projected["general_other"], 1
+        )
 
     projected_major_total = round(
         projected["major_required"] + projected["major_elective_required"] + projected_major_elective_effective,
@@ -383,15 +403,39 @@ def compute_plan_status(
     }
 
 
-async def _fetch_grad_req_and_master(department_code: str) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+async def _fetch_grad_req_and_master(
+    department_code: str,
+    *,
+    university_code: str | None = None,
+    academic_year: int = 2026,
+) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
     pool = deps.db_pool()
     if pool is not None:
         async with pool.acquire() as conn:
             tables = await postgres_requirements_repo.requirements_tables_exist(conn)
             if tables.graduation:
-                fac_code = "GMS" if department_code == "GM" else "320"
+                resolved_univ = university_code
+                resolved_fac: str | None = None
+                resolved_year = academic_year
+                if await postgres_departments_repo.departments_table_exists(conn):
+                    for drow in await postgres_departments_repo.fetch_departments(conn):
+                        if drow["pg_department_code"] == department_code and (
+                            resolved_univ is None or drow["university_code"] == resolved_univ
+                        ):
+                            resolved_univ = drow["university_code"]
+                            resolved_fac = drow["pg_faculty_code"]
+                            resolved_year = int(drow["pg_academic_year"])
+                            break
+                if resolved_fac is None:
+                    resolved_fac = "GMS" if department_code == "GM" else "320"
+                if resolved_univ is None:
+                    resolved_univ = "komazawa" if department_code == "GM" else "kansai"
                 row = await postgres_requirements_repo.fetch_graduation_requirements(
-                    conn, 2026, fac_code, department_code
+                    conn,
+                    resolved_year,
+                    resolved_fac,
+                    department_code,
+                    university_code=resolved_univ,
                 )
                 if row is not None:
                     grad = dict(row)
@@ -407,10 +451,17 @@ async def _fetch_grad_req_and_master(department_code: str) -> tuple[dict[str, An
                                    c.subject_name, c.course_code, c.year_range, c.semester, c.term_schedule,
                                    c.delivery_mode, c.registration_method, c.paired_slots
                             FROM course_requirements cr
-                            JOIN courses c ON c.syllabus_id = cr.syllabus_id
-                            WHERE cr.department_code = $1
+                            JOIN courses c
+                              ON c.university_code = cr.university_code
+                             AND c.academic_year = cr.academic_year
+                             AND c.syllabus_id = cr.syllabus_id
+                            WHERE cr.university_code = $1
+                              AND cr.academic_year = $2
+                              AND cr.department_code = $3
                             ORDER BY cr.assigned_year NULLS LAST, cr.syllabus_id
                             """,
+                            resolved_univ,
+                            resolved_year,
                             department_code,
                         )
                         grouped: dict[tuple[str, str], dict[str, Any]] = {}
@@ -625,10 +676,14 @@ async def summarize_plan_status(
     all_ids = normalize_codes([*comp_ids, *plan_ids])
     async with pool.acquire() as conn:
         tables = await postgres_requirements_repo.requirements_tables_exist(conn)
+        grad_univ = grad.get("university_code")
+        grad_year = int(grad.get("academic_year") or 2026)
         rows = await postgres_courses_repo.fetch_courses_by_ids(
             conn,
             all_ids,
             kinds_department_code=department_code if tables.course else None,
+            university_code=grad_univ,
+            academic_year=grad_year,
         )
         extra_meta: dict[str, dict[str, Any]] = {}
         if tables.course and all_ids:
@@ -636,9 +691,14 @@ async def summarize_plan_status(
                 "SELECT c.syllabus_id, c.delivery_mode, c.registration_method, c.paired_slots, c.teaching_type, "
                 "cr.bulletin_code, cr.field_category, cr.assigned_year, cr.elective_required_group "
                 "FROM courses c LEFT JOIN course_requirements cr "
-                "ON cr.syllabus_id = c.syllabus_id AND cr.department_code = $1 "
-                "WHERE c.syllabus_id = ANY($2::text[])",
+                "ON cr.university_code = c.university_code "
+                "AND cr.academic_year = c.academic_year "
+                "AND cr.syllabus_id = c.syllabus_id "
+                "AND cr.department_code = $1 "
+                "WHERE c.university_code = $2 AND c.academic_year = $3 AND c.syllabus_id = ANY($4::text[])",
                 department_code,
+                grad_univ,
+                grad_year,
                 all_ids,
             )
             extra_meta = {str(mr["syllabus_id"]): dict(mr) for mr in mrows}

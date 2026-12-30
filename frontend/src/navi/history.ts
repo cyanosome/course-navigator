@@ -105,7 +105,7 @@ export function termParam(t: TermKey): string {
 
 /** 取った科目の画面の、その学期の節へのリンク */
 export function historyHref(t: TermKey): string {
-  return `/navi/history?term=${encodeURIComponent(termParam(t))}`
+  return `/history?term=${encodeURIComponent(termParam(t))}`
 }
 
 export function termAt(index: number): TermKey {

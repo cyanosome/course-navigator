@@ -79,7 +79,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3
       - run: uv sync
-      - run: uv run pytest -q -m "not db and not llm"
+      - run: uv run pytest -q -m "not db and not data and not llm"
 
   loader:
     runs-on: ubuntu-latest

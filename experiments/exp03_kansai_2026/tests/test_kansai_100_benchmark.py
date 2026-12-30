@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from experiments.shared import notebooklm_export
 from experiments.exp03_kansai_2026.scripts import kansai_100_generator
 from experiments.exp03_kansai_2026.scripts import kansai_gt_verifier
@@ -46,6 +48,7 @@ class _FakeModels:
         )
 
 
+@pytest.mark.data
 def test_100_generator_is_independent_and_verifiable(tmp_path: Path):
     assert "experiments.shared.retrievers" not in sys.modules or "kansai_retrievers" not in kansai_100_generator.__dict__
 
@@ -81,6 +84,7 @@ def test_100_generator_is_independent_and_verifiable(tmp_path: Path):
     assert "cat4_25" in guide
 
 
+@pytest.mark.data
 def test_export_notebooklm_bundle_covers_all_courses(tmp_path: Path):
     res = notebooklm_export.export_notebooklm_bundle(out_dir=tmp_path)
     assert res["total_courses"] == 1029

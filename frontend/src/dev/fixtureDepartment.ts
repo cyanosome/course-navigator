@@ -1,4 +1,4 @@
-/**
+﻿/**
  * これは画面モック用の架空の見本データ（fixture）です。本物の学科データではありません。
  *
  * - 科目名・まとまりの名前の一部は UX 仕様（docs/frontend/ux-spec.md）6.2 のワイヤーフレームと、
@@ -13,7 +13,7 @@
  *   （担当が「シラバスに記載なし」「準備中」、区分が準備中、単位が記載なし、曜限が随時・集中講義・研究室で決める、
  *   授業でやることが無く授業計画で代える、どちらも無い、原文の URL が無い、2コマの科目）。
  */
-import type { Course, Department, GradCategory, Kind, TeacherInfo, Term } from './types'
+import type { Course, Department, GradCategory, Kind, TeacherInfo, Term } from '../navi/types'
 
 /** シラバス原文の URL（仮）。example.com は説明用に予約されたドメインで、実在のページではない */
 export const FIXTURE_SYLLABUS_BASE = 'https://example.com/syllabus/'

@@ -49,6 +49,7 @@ def test_build_exp_a_agent_orthogonal_tools_and_temp(monkeypatch):
     assert len(set(CONDITION_ALIASES.values())) == 4
 
 
+@pytest.mark.data
 def test_score_agent_run_and_aggregate():
     bundle = load_kansai_bundle()
     lookups = build_corpus_lookups(bundle.courses, bundle.curriculum_graph, DIRECT_PREREQ_RULES)
