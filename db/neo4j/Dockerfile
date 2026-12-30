@@ -1,1 +1,1 @@
-FROM neo4j:5.26.27-community-trixie
+FROM neo4j:5.26.35-community-trixie
