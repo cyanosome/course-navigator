@@ -9,7 +9,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from experiments.exp03_kansai_2026.scripts.kansai_100_generator import Kansai100QuerySpec
+from experiments.kansai_2026.scripts.kansai_100_generator import Kansai100QuerySpec
 from experiments.shared.metrics_base import (
     csr_at_k,
     forbidden_at_k,

@@ -19,10 +19,10 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["..", "../backend/src", "../backend/tests"]
 testpaths = [
-    "exp04_komazawa_gms_2026",
-    "exp03_kansai_2026",
-    "exp02_study1_diag_ab",
-    "exp01_seed_and_nodes",
+    "komazawa_gms_2026",
+    "kansai_2026",
+    "study1_diag_ab",
+    "seed_and_nodes",
 ]
 markers = [
     "db: 実 Neo4j / PostgreSQL が要るテスト（CI では -m 'not db and not data and not llm' で除外する）",
@@ -37,8 +37,8 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = [
     "shared",
-    "exp04_komazawa_gms_2026",
-    "exp03_kansai_2026",
-    "exp02_study1_diag_ab",
-    "exp01_seed_and_nodes",
+    "komazawa_gms_2026",
+    "kansai_2026",
+    "study1_diag_ab",
+    "seed_and_nodes",
 ]

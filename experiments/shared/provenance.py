@@ -28,8 +28,8 @@ GIT_PREFIX = "backend/"
 _EXCLUDED_PREFIXES = ("logs/", "eval/results/")
 # git status --porcelain（パスはリポジトリのルートから）で、ハーネス自身が書く結果の置き場
 OUTPUT_PREFIXES = (
-    "experiments/exp01_seed_and_nodes/results/",
-    "experiments/exp03_kansai_2026/results/",
+    "experiments/seed_and_nodes/results/",
+    "experiments/kansai_2026/results/",
     "backend/eval/results/",
 )
 OUTPUT_PREFIX = OUTPUT_PREFIXES[0]

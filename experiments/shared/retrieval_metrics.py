@@ -1,7 +1,7 @@
 """検索方式比較の採点・集計・仮説判定の純関数群（prereg_retrieval_seed.md §5・§6）。
 
 I/O を持たないので DB・LLM 無しでテストできる。式を変えるときは事前登録との対応を崩さないこと。
-「差あり」の判定は昨日の事前登録と同じ規則なので experiments.shared.seed_metrics.compare_rates を使う。
+「差あり」の判定は昨日の事前登録と同じ規則なので experiments.seed_and_nodes.seed_metrics.compare_rates を使う。
 """
 
 import math
@@ -12,7 +12,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from agent.grounding import normalize_codes
-from experiments.shared.seed_metrics import GoldenCase, RateComparison, Verdict, VerdictLabel, compare_rates
+from experiments.seed_and_nodes.seed_metrics import GoldenCase, RateComparison, Verdict, VerdictLabel, compare_rates
 
 __all__ = [
     "CONDITIONS",
@@ -42,7 +42,7 @@ DIRECTIONAL_MODES = ("next_step", "prereq")
 NEXT_STEP_MODE = "next_step"
 TOPIC_MODE = "topic"
 
-# §6 の閾値（率の「差あり」は experiments.shared.seed_metrics の RATE_DELTA_THRESHOLD / SIGN_MARGIN_THRESHOLD）
+# §6 の閾値（率の「差あり」は experiments.seed_and_nodes.seed_metrics の RATE_DELTA_THRESHOLD / SIGN_MARGIN_THRESHOLD）
 COUNT_DIFFERENCE_THRESHOLD = 2
 COST_RATIO_THRESHOLD = 1.5
 H3_COMPETITIVE_MARGIN = 0.10

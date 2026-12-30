@@ -11,7 +11,7 @@ from typing import Any
 from experiments.shared.corpus import default_data_dir, load_kansai_bundle
 from experiments.shared.paths import EXPERIMENTS_ROOT
 
-KANSAI_SUITE_DIR = EXPERIMENTS_ROOT / "exp03_kansai_2026"
+KANSAI_SUITE_DIR = EXPERIMENTS_ROOT / "kansai_2026"
 DEFAULT_OUT_DIR = KANSAI_SUITE_DIR / "sources" / "notebooklm_bundle"
 DEFAULT_SPECS_100 = KANSAI_SUITE_DIR / "specs" / "kansai_100_specs.json"
 DEFAULT_SPECS_20 = KANSAI_SUITE_DIR / "specs" / "kansai_20_constraints_specs.json"

@@ -14,7 +14,7 @@ from typing import Any
 
 from experiments.shared.paths import EXPERIMENTS_ROOT
 
-KANSAI_RESULTS_DIR = EXPERIMENTS_ROOT / "exp03_kansai_2026" / "results"
+KANSAI_RESULTS_DIR = EXPERIMENTS_ROOT / "kansai_2026" / "results"
 DEFAULT_RUNS_JSONL = KANSAI_RESULTS_DIR / "exp_a_agent_runs.jsonl"
 DEFAULT_KIT_DIR = KANSAI_RESULTS_DIR / "exp_b_survey_kit"
 DEFAULT_ZIP_PATH = KANSAI_RESULTS_DIR / "exp_b_survey_kit.zip"
