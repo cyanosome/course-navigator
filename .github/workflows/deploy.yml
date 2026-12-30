@@ -80,24 +80,24 @@ jobs:
           cache-to: type=gha,mode=max,scope=frontend
 
       - name: Scan backend image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: ${{ steps.meta.outputs.backend_image }}:${{ steps.meta.outputs.image_tag }}
-          format: table
-          output: trivy-backend.txt
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: "0"
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock:ro \
+            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image \
+            --severity HIGH,CRITICAL --ignore-unfixed \
+            --format table --exit-code 0 --quiet \
+            "${{ steps.meta.outputs.backend_image }}:${{ steps.meta.outputs.image_tag }}" \
+            > trivy-backend.txt
 
       - name: Scan frontend image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: ${{ steps.meta.outputs.frontend_image }}:${{ steps.meta.outputs.image_tag }}
-          format: table
-          output: trivy-frontend.txt
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: "0"
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock:ro \
+            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image \
+            --severity HIGH,CRITICAL --ignore-unfixed \
+            --format table --exit-code 0 --quiet \
+            "${{ steps.meta.outputs.frontend_image }}:${{ steps.meta.outputs.image_tag }}" \
+            > trivy-frontend.txt
 
       - name: Publish Trivy summary and upload reports
         run: |
