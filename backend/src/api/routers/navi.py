@@ -20,7 +20,7 @@ router = APIRouter(prefix="/navi", tags=["navi"])
 
 _QUERY_REQUIREMENT = """
 MATCH (r:GraduationRequirement)
-WHERE r.requirement_id = $id OR $id IN ['kansai-system-eng', 'default', 'latest']
+WHERE r.requirement_id = $id
 RETURN r
 LIMIT 1;
 """
@@ -192,7 +192,7 @@ async def get_department(department_id: str, request: Request) -> Department:
 
         return Department(
             id=department_id,
-            university="関西大学",
+            university=r.get("university") or "未設定",
             faculty=fac_name,
             name=dept_name,
             dataVersion="2026.1",

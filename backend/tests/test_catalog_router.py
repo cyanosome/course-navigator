@@ -45,21 +45,21 @@ class FakeDb:
         return {**row, "kind": kind}
 
     # --- PostgreSQL ---
-    async def count_courses(self, conn, academic_year):
+    async def count_courses(self, conn, academic_year, **_):
         self.calls.append(("count_courses", {"academic_year": academic_year}))
         return len(self.courses)
 
-    async def fetch_courses_by_ids(self, conn, syllabus_ids, *, kinds_department_code=None):
+    async def fetch_courses_by_ids(self, conn, syllabus_ids, *, kinds_department_code=None, **_):
         self.calls.append(("fetch_courses_by_ids", {"ids": list(syllabus_ids), "join": kinds_department_code}))
         wanted = set(syllabus_ids)
         rows = [r for r in self.courses if r["syllabus_id"] in wanted]
         return [self._with_kind(r, kinds_department_code) for r in sorted(rows, key=lambda r: r["syllabus_id"])]
 
-    async def search_courses(self, conn, *, academic_year, patterns, kinds_department_code):
+    async def search_courses(self, conn, *, academic_year, patterns, kinds_department_code, **_):
         self.calls.append(("search_courses", {"patterns": list(patterns), "join": kinds_department_code}))
         return [self._with_kind(r, kinds_department_code) for r in self.courses]
 
-    async def fetch_course_detail(self, conn, syllabus_id, *, kinds_department_code):
+    async def fetch_course_detail(self, conn, syllabus_id, *, kinds_department_code, **_):
         self.calls.append(("fetch_course_detail", {"id": syllabus_id, "join": kinds_department_code}))
         row = next((r for r in self.courses if r["syllabus_id"] == syllabus_id), None)
         return None if row is None else self._with_kind(row, kinds_department_code)
@@ -67,11 +67,11 @@ class FakeDb:
     async def requirements_tables_exist(self, conn):
         return self.tables
 
-    async def fetch_graduation_requirements(self, conn, academic_year, faculty_code, department_code):
+    async def fetch_graduation_requirements(self, conn, academic_year, faculty_code, department_code, **_):
         self.calls.append(("fetch_graduation_requirements", {"key": (academic_year, faculty_code, department_code)}))
         return self.graduation
 
-    async def count_course_kinds(self, conn, department_code):
+    async def count_course_kinds(self, conn, department_code, **_):
         self.calls.append(("count_course_kinds", {"department_code": department_code}))
         counts: dict[str, int] = {}
         for kind in self.kinds.values():

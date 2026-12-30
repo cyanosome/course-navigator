@@ -6,10 +6,10 @@ import psycopg
 
 CREATE_COURSES_TABLE_SQL = """
 CREATE TABLE IF NOT EXISTS courses (
-    syllabus_id VARCHAR(20) PRIMARY KEY,
-    course_uuid UUID,
-    university_code VARCHAR(32),
+    university_code VARCHAR(32) NOT NULL CHECK (university_code ~ '^[a-z0-9_]+$'),
     academic_year INTEGER NOT NULL,
+    syllabus_id VARCHAR(20) NOT NULL,
+    course_uuid UUID,
     course_code VARCHAR(20) NOT NULL,
     timetable_code VARCHAR(20),
     subject_name VARCHAR(255) NOT NULL,
@@ -51,7 +51,8 @@ CREATE TABLE IF NOT EXISTS courses (
     registration_method VARCHAR(8),
     paired_slots JSONB DEFAULT '[]'::jsonb,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (university_code, academic_year, syllabus_id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_courses_timetable_code ON courses (timetable_code);
@@ -59,14 +60,8 @@ CREATE INDEX IF NOT EXISTS idx_courses_course_code ON courses (course_code);
 CREATE INDEX IF NOT EXISTS idx_courses_subject_name ON courses (subject_name);
 CREATE INDEX IF NOT EXISTS idx_courses_semester ON courses (semester);
 CREATE INDEX IF NOT EXISTS idx_courses_year ON courses (academic_year);
-
-ALTER TABLE courses ADD COLUMN IF NOT EXISTS course_uuid UUID;
-ALTER TABLE courses ADD COLUMN IF NOT EXISTS university_code VARCHAR(32);
-ALTER TABLE courses ADD COLUMN IF NOT EXISTS delivery_mode VARCHAR(32);
-ALTER TABLE courses ADD COLUMN IF NOT EXISTS registration_method VARCHAR(8);
-ALTER TABLE courses ADD COLUMN IF NOT EXISTS paired_slots JSONB DEFAULT '[]'::jsonb;
+CREATE INDEX IF NOT EXISTS idx_courses_univ_year ON courses (university_code, academic_year);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_courses_course_uuid ON courses (course_uuid);
-CREATE INDEX IF NOT EXISTS idx_courses_university_code ON courses (university_code);
 """
 
 DROP_COURSES_TABLE_SQL = """

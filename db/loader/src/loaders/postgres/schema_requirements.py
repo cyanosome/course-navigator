@@ -6,13 +6,37 @@ import psycopg
 
 
 def create_requirements_tables(conn: psycopg.Connection) -> None:
-    """Create graduation_requirements and course_requirements tables if not exist."""
+    """Create departments, graduation_requirements, and course_requirements tables if not exist."""
     with conn.cursor() as cur:
+        # 0. Departments Master Table (DB-driven registry)
+        cur.execute(
+            """
+            CREATE TABLE IF NOT EXISTS departments (
+                id VARCHAR(64) PRIMARY KEY,
+                university_code VARCHAR(32) NOT NULL CHECK (university_code ~ '^[a-z0-9_]+$'),
+                university VARCHAR(100) NOT NULL,
+                faculty VARCHAR(100) NOT NULL,
+                name VARCHAR(100) NOT NULL,
+                syllabus_year INTEGER NOT NULL,
+                data_version VARCHAR(64) NOT NULL,
+                pg_academic_year INTEGER NOT NULL,
+                pg_faculty_code VARCHAR(20) NOT NULL,
+                pg_department_code VARCHAR(20) NOT NULL,
+                neo4j_faculty VARCHAR(100) NOT NULL,
+                neo4j_department VARCHAR(100) NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT NOW(),
+                updated_at TIMESTAMPTZ DEFAULT NOW(),
+                UNIQUE (university_code, pg_academic_year, pg_faculty_code, pg_department_code)
+            );
+            """
+        )
+
         # 1. Graduation Requirements Master Table
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS graduation_requirements (
                 requirement_id VARCHAR(50) PRIMARY KEY,
+                university_code VARCHAR(32) NOT NULL CHECK (university_code ~ '^[a-z0-9_]+$'),
                 academic_year INTEGER NOT NULL,
                 faculty_code VARCHAR(20) NOT NULL,
                 faculty_name VARCHAR(50) NOT NULL,
@@ -33,16 +57,9 @@ def create_requirements_tables(conn: psycopg.Connection) -> None:
                 online_credit_cap INTEGER,
                 wide_elective_credits NUMERIC(4,1) DEFAULT 0.0,
                 elective_required_groups_json JSONB DEFAULT '{}'::jsonb,
-                created_at TIMESTAMPTZ DEFAULT NOW()
+                created_at TIMESTAMPTZ DEFAULT NOW(),
+                UNIQUE (university_code, academic_year, faculty_code, department_code)
             );
-            """
-        )
-        cur.execute(
-            """
-            ALTER TABLE graduation_requirements ADD COLUMN IF NOT EXISTS annual_credit_cap INTEGER;
-            ALTER TABLE graduation_requirements ADD COLUMN IF NOT EXISTS online_credit_cap INTEGER;
-            ALTER TABLE graduation_requirements ADD COLUMN IF NOT EXISTS wide_elective_credits NUMERIC(4,1) DEFAULT 0.0;
-            ALTER TABLE graduation_requirements ADD COLUMN IF NOT EXISTS elective_required_groups_json JSONB DEFAULT '{}'::jsonb;
             """
         )
 
@@ -50,7 +67,9 @@ def create_requirements_tables(conn: psycopg.Connection) -> None:
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS course_requirements (
-                syllabus_id VARCHAR(20) NOT NULL REFERENCES courses(syllabus_id) ON DELETE CASCADE,
+                university_code VARCHAR(32) NOT NULL CHECK (university_code ~ '^[a-z0-9_]+$'),
+                academic_year INTEGER NOT NULL,
+                syllabus_id VARCHAR(20) NOT NULL,
                 department_code VARCHAR(20) NOT NULL,
                 department_name VARCHAR(50) NOT NULL,
                 subject_name_bulletin VARCHAR(255) NOT NULL,
@@ -61,13 +80,11 @@ def create_requirements_tables(conn: psycopg.Connection) -> None:
                 field_category VARCHAR(50),
                 elective_required_group VARCHAR(16),
                 created_at TIMESTAMPTZ DEFAULT NOW(),
-                PRIMARY KEY (syllabus_id, department_code)
+                PRIMARY KEY (university_code, academic_year, syllabus_id, department_code),
+                FOREIGN KEY (university_code, academic_year, syllabus_id)
+                    REFERENCES courses (university_code, academic_year, syllabus_id)
+                    ON DELETE CASCADE
             );
-            """
-        )
-        cur.execute(
-            """
-            ALTER TABLE course_requirements ADD COLUMN IF NOT EXISTS elective_required_group VARCHAR(16);
             """
         )
 
@@ -77,6 +94,7 @@ def create_requirements_tables(conn: psycopg.Connection) -> None:
             CREATE INDEX IF NOT EXISTS idx_course_req_type ON course_requirements(requirement_type);
             CREATE INDEX IF NOT EXISTS idx_course_req_dept ON course_requirements(department_code);
             CREATE INDEX IF NOT EXISTS idx_course_req_year ON course_requirements(assigned_year);
+            CREATE INDEX IF NOT EXISTS idx_course_req_scope ON course_requirements(university_code, academic_year, department_code);
             """
         )
 

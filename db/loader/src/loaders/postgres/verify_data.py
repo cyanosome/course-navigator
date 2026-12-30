@@ -196,6 +196,8 @@ def diff_with_json(
     conn: psycopg.Connection,
     json_path: Path,
     max_mismatches: int = 10,
+    university_code: Optional[str] = None,
+    academic_year: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Deterministically compare database records against parsed JSON source data.
 
@@ -208,14 +210,29 @@ def diff_with_json(
     with open(json_path, "r", encoding="utf-8") as f:
         json_entries = json.load(f)
 
-    json_map = {e["syllabus_id"]: e for e in json_entries}
+    def _key(entry: Dict[str, Any]) -> Any:
+        u = entry.get("university_code") or university_code
+        y = entry.get("academic_year") if entry.get("academic_year") is not None else academic_year
+        if u is not None and y is not None:
+            return (u, y, entry["syllabus_id"])
+        return entry["syllabus_id"]
+
+    json_map = {_key(e): e for e in json_entries}
     total_json = len(json_map)
 
     with conn.cursor() as cur:
-        cur.execute("SELECT * FROM courses;")
+        if university_code is not None and academic_year is not None:
+            cur.execute(
+                "SELECT * FROM courses WHERE university_code = %s AND academic_year = %s;",
+                (university_code, academic_year),
+            )
+        elif university_code is not None:
+            cur.execute("SELECT * FROM courses WHERE university_code = %s;", (university_code,))
+        else:
+            cur.execute("SELECT * FROM courses;")
         db_rows = cur.fetchall()
 
-    db_map = {r["syllabus_id"]: dict(r) for r in db_rows}
+    db_map = {_key(dict(r)): dict(r) for r in db_rows}
     total_db = len(db_map)
 
     missing_in_db = [sid for sid in json_map if sid not in db_map]

@@ -5,11 +5,17 @@ Neo4j の CourseGroup の faculty・department の名前に結びつける（api
 """
 
 import json
+import re
 from functools import cache
 from pathlib import Path
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from course_core.repositories import postgres_departments_repo
+
+if TYPE_CHECKING:
+    import asyncpg
 
 __all__ = [
     "DepartmentEntry",
@@ -18,6 +24,8 @@ __all__ = [
     "InterestMeta",
     "load_departments",
     "load_group_meta",
+    "resolve_department",
+    "resolve_departments",
 ]
 
 _CATALOG_DIR: Final = Path(__file__).resolve().parent
@@ -40,8 +48,12 @@ class Neo4jKey(_Strict):
     department: str  # CourseGroup.department と同じ文字列
 
 
+_UNIVERSITY_CODE_RE: Final = re.compile(r"^[a-z0-9_]+$")
+
+
 class DepartmentEntry(_Strict):
     id: str
+    university_code: str = "kansai"
     university: str
     faculty: str
     name: str
@@ -49,6 +61,52 @@ class DepartmentEntry(_Strict):
     data_version: str
     pg: PgKey
     neo4j: Neo4jKey
+
+    @field_validator("university_code")
+    @classmethod
+    def _validate_university_code(cls, v: str) -> str:
+        if not _UNIVERSITY_CODE_RE.fullmatch(v):
+            raise ValueError(f"Invalid university_code {v!r}: must match ^[a-z0-9_]+$")
+        return v
+
+
+def _entry_from_db_row(row: "asyncpg.Record") -> DepartmentEntry:
+    return DepartmentEntry(
+        id=row["id"],
+        university_code=row["university_code"],
+        university=row["university"],
+        faculty=row["faculty"],
+        name=row["name"],
+        syllabus_year=int(row["syllabus_year"]),
+        data_version=row["data_version"],
+        pg=PgKey(
+            academic_year=int(row["pg_academic_year"]),
+            faculty_code=row["pg_faculty_code"],
+            department_code=row["pg_department_code"],
+        ),
+        neo4j=Neo4jKey(
+            faculty=row["neo4j_faculty"],
+            department=row["neo4j_department"],
+        ),
+    )
+
+
+async def resolve_departments(conn: "asyncpg.Connection") -> dict[str, DepartmentEntry]:
+    """DB の `departments` マスタから学科一覧を解決する（表未作成・空時のみ静的登録へフォールバック）。"""
+    if await postgres_departments_repo.departments_table_exists(conn):
+        rows = await postgres_departments_repo.fetch_departments(conn)
+        if rows:
+            return {row["id"]: _entry_from_db_row(row) for row in rows}
+    return load_departments()
+
+
+async def resolve_department(conn: "asyncpg.Connection", dept_id: str) -> DepartmentEntry | None:
+    """DB の `departments` マスタから単一学科を解決する。"""
+    if await postgres_departments_repo.departments_table_exists(conn):
+        row = await postgres_departments_repo.fetch_department_by_id(conn, dept_id)
+        if row is not None:
+            return _entry_from_db_row(row)
+    return load_departments().get(dept_id)
 
 
 class GroupMetaEntry(_Strict):
