@@ -1012,15 +1012,15 @@ wheels = [
 
 [[package]]
 name = "neo4j-mcp-server"
-version = "1.6.0"
+version = "2.2.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e3/a1/39ba4f89a7586cef6acd4da10bb5a93bf5238ed699fdd19b9f1683e8ce62/neo4j_mcp_server-1.6.0-py3-none-macosx_10_9_x86_64.whl", hash = "sha256:6bb79a4135006b96d6ec6e8c2057ca9f303e5e3153788c2c43ffd0fc18b3d178", size = 10864609, upload-time = "2026-09-10T15:32:22.512Z" },
-    { url = "https://files.pythonhosted.org/packages/c8/ad/176d0c292226cc9aaa21ab809aeee9cf44b79148ace59a65821ea6cafbcb/neo4j_mcp_server-1.6.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:1bf145119446f4950ddd07811f5744dabb66397eb18485ccbd378d2373dfa16e", size = 10086355, upload-time = "2026-09-10T15:32:24.374Z" },
-    { url = "https://files.pythonhosted.org/packages/42/c2/48a84c0142a0c1a70274ebe63dad0bf52705d22069fc518b98e435d2b4f1/neo4j_mcp_server-1.6.0-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:2f06f639de22067102990078ba0cecbabe776b5dbfdfac3ce44bda07cc91d6c3", size = 9834052, upload-time = "2026-09-10T15:32:25.896Z" },
-    { url = "https://files.pythonhosted.org/packages/b6/6b/a2dfe78b7c374120742d1a335c4e853fb3ebe6b887a2bc28b58fe8994b5e/neo4j_mcp_server-1.6.0-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:f6aeac50e04ed93b7e22c634426aca27f5e91f371ea67caad028afe424704cb0", size = 10595907, upload-time = "2026-09-10T15:32:27.477Z" },
-    { url = "https://files.pythonhosted.org/packages/5f/36/596f8f06ee7033c14c1f57c1ff37036456039b5aa59f894b20886975d5a9/neo4j_mcp_server-1.6.0-py3-none-win_amd64.whl", hash = "sha256:d06daf6ccabb76f15f74cc138566c344b7da31d925cfc9c9998b4e93dea3d0c1", size = 10886567, upload-time = "2026-09-10T15:32:29.153Z" },
-    { url = "https://files.pythonhosted.org/packages/73/9d/bf83a4ef81f57c3bdb7917b54f9aad9e45877a30aacd6c751129f23cff20/neo4j_mcp_server-1.6.0-py3-none-win_arm64.whl", hash = "sha256:767e3afffcf54ab8c903374f590644726e599abf062d88239d7197c612617546", size = 9913765, upload-time = "2026-09-10T15:32:30.778Z" },
+    { url = "https://files.pythonhosted.org/packages/21/bc/448d0ded5a854a007cc99d9d136423a7d5d99faee0a864f3a96e6ea55842/neo4j_mcp_server-2.2.0-py3-none-macosx_10_9_x86_64.whl", hash = "sha256:b5d75ee79502d102896c1654b6ea7d51fd6384c5539ac6a60a63ea377ffdc776", size = 11209320, upload-time = "2026-12-10T10:19:31.037Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/9d/180d1a43ca2d1e97c48c13c314889a7e14b8f63086e77cd9d72dff8b2a0c/neo4j_mcp_server-2.2.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:92b4113a94f30311d005bbb4e92564104d896198217f6dc7c97a448c712b2066", size = 10433642, upload-time = "2026-12-10T10:19:33.926Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/26/2eddaacb8497132aa34e9affa0745e72af4773581dcc718e2eb5ca8ccdfa/neo4j_mcp_server-2.2.0-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:699443e2024651d35faea3ee8d33904665ce04adbc87ea33848bcb382151c778", size = 10161677, upload-time = "2026-12-10T10:19:36.529Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/51/045cdc20866b5fe44e03cff8e0ec2f6e2ed6ec0a6d77ad0c1ce243628207/neo4j_mcp_server-2.2.0-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:412dc9f03f9a5182a7a82643968a03e58417b8df360bed3f12d382609465c09a", size = 10931720, upload-time = "2026-12-10T10:19:39.462Z" },
+    { url = "https://files.pythonhosted.org/packages/66/e2/2798df4f0eb74dac39bbcf684fd0819da69bd7fddd3852b25f3db48a68df/neo4j_mcp_server-2.2.0-py3-none-win_amd64.whl", hash = "sha256:2a937bf21a0d302c6902e50dda359d0e5b83b91392f75a8c66e08407ab287d4a", size = 11238255, upload-time = "2026-12-10T10:19:42.079Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/69/776e05f772c4a389b3c2831b7d85ad9f0c8cb678f04e8f44cddd0be9b34f/neo4j_mcp_server-2.2.0-py3-none-win_arm64.whl", hash = "sha256:a133baa5134168c409bc3302ae5e1d546b37f6a2fd695669d8c6fe88368e5c64", size = 10244464, upload-time = "2026-12-10T10:19:44.524Z" },
 ]
 
 [[package]]
