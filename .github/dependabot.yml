@@ -1,0 +1,68 @@
+# Dependabot configuration
+# 運用方針:
+# - 通常更新は週次 + cooldown (7 日) を設けて、公開直後のサプライチェーン侵害を踏むリスクを低減する。
+# - セキュリティ更新 PR には cooldown は適用されず、即時作成される。
+# - 初期導入時は自動マージせず、CI（テスト・actionlint・zizmor）通過後に人間が
+#   SHA とタグコメントの整合を確認してマージすること。
+# - 注意: ワークフローの run: 内に書かれた `docker run ...@sha256:...`（actionlint / zizmor / trivy）は
+#   Dependabot の自動更新対象外のため、定期監査（四半期ごと等）で手動更新する。
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/backend"
+      - "/frontend"
+      - "/db/postgres"
+      - "/db/neo4j"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      docker-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "uv"
+    directories:
+      - "/backend"
+      - "/db/loader"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      uv-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    open-pull-requests-limit: 5
