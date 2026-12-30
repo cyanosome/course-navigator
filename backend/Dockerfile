@@ -17,7 +17,7 @@ COPY seed ./seed
 
 RUN uv sync --frozen --no-dev
 
-FROM python:3.14-slim-bookworm AS runtime
+FROM python:3.15-slim-bookworm AS runtime
 
 # uv is required at runtime because mcp_agent spawns `uv run neo4j-mcp-server`
 COPY --from=builder /usr/local/bin/uv /usr/local/bin/uv
