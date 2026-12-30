@@ -18,7 +18,7 @@ _BACKEND_ROOT = _REPO_ROOT / "backend"
 _BACKEND_SRC = _BACKEND_ROOT / "src"
 _BACKEND_TESTS = _BACKEND_ROOT / "tests"
 
-for _path in (_REPO_ROOT, _EXPERIMENTS_ROOT, _BACKEND_SRC, _BACKEND_TESTS):
+for _path in (_REPO_ROOT, _BACKEND_SRC, _BACKEND_TESTS):
     _s = str(_path)
     if _path.exists() and _s not in sys.path:
         sys.path.insert(0, _s)

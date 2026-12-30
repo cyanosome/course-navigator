@@ -4,7 +4,7 @@
 - **移行完了**: 2026-12-16（トップレベル `experiments/` へ集約完了）
 - **対象リポジトリ**: `course-navigator`
 - **関連文書**:
-  - [kansai_eval_verification_report.md](exp03_kansai_2026/reports/kansai_eval_verification_report.md)（第2実験 再現検証レポート）
+  - [kansai_eval_verification_report.md](kansai_2026/reports/kansai_eval_verification_report.md)（第2実験 再現検証レポート）
   - [04-phase4b-agent.md](../docs/roadmap/04-phase4b-agent.md)（Phase 4B 工学的改善タスク）
   - [ADR-0019](../docs/adr/0019-adopt-neo4j-vector-index-and-isolate-pgvector-to-eval-branch.md)
 
@@ -32,10 +32,11 @@ course-navigator/
     ├── ARCHITECTURE.md             # 本設計書
     ├── README.md                   # 実験一覧・Docker 起動・pytest 実行ガイド
     ├── shared/                     # 全実験共通ライブラリ（env, paths, corpus, llm_meter, retrievers, metrics 等）
-    ├── exp04_komazawa_gms_2026/          # メイン実験: 駒澤大学 GMS 2026（Cat1~4 GT, Exp A/B/C, Exp Constraints）
-    ├── exp03_kansai_2026/                # アーカイブ: 関西大学 1,029 科目（Vector vs Graph DB & 100/20問ベンチマーク）
-    ├── exp02_study1_diag_ab/             # アーカイブ: Study 1 診断 A/B 評価基盤
-    └── exp01_seed_and_nodes/        # アーカイブ: 2026-10 初期シード検索・ノード比較実験
+    ├── komazawa_gms_2026/          # メイン実験: 駒澤大学 GMS 2026（Cat1~4 GT, Exp A/B/C, Exp Constraints）
+    ├── kansai_2026/                # アーカイブ: 関西大学 1,029 科目（Vector vs Graph DB & 100/20問ベンチマーク）
+    ├── study1_diag_ab/             # アーカイブ: Study 1 診断 A/B 評価基盤
+    ├── px_curriculum/              # アーカイブ: 2026-11 PX-1/PX-2 履修系統図 予備実験レポート
+    └── seed_and_nodes/             # アーカイブ: 2026-10 初期シード検索・ノード比較実験
 ```
 
 ---
