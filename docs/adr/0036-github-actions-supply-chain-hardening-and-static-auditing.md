@@ -1,9 +1,9 @@
-# [ADR-0031] GitHub Actions のサプライチェーン対策・フル SHA 固定・静的監査ゲート導入
+# [ADR-0036] GitHub Actions のサプライチェーン対策・フル SHA 固定・静的監査ゲート導入
 
 - **ステータス**: 承認済 (Accepted)
 - **起票日**: 2026-12-30
 - **決定者 / 議論の場**: 開発主導者（初回 CD 実行エラーおよびサプライチェーン監査対応）
-- **関連リンク**: [ADR-0030](0030-production-container-hardening-and-cd-architecture.md), `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `.github/dependabot.yml`
+- **関連リンク**: [ADR-0035](0035-production-container-hardening-and-cd-architecture.md), `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `.github/dependabot.yml`
 
 ---
 
@@ -104,4 +104,4 @@
 - `zizmor` ドキュメント（https://docs.zizmor.sh/）
 - `actionlint`（https://github.com/rhysd/actionlint）
 - 2026-03-19 `aquasecurity/trivy-action` サプライチェーン侵害インシデント
-- [ADR-0030](0030-production-container-hardening-and-cd-architecture.md)
+- [ADR-0035](0035-production-container-hardening-and-cd-architecture.md)
