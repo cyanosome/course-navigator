@@ -56,6 +56,7 @@ def test_compute_plan_status_credits_thesis_and_timetable():
     assert "月1" not in summary["timetable_summary"]["free_slots"]["春"]
 
 
+@pytest.mark.data
 def test_build_20_constraint_specs_and_risk_auditor():
     specs = build_20_constraint_specs()
     assert len(specs) == 20

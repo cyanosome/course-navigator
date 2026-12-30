@@ -25,8 +25,9 @@ testpaths = [
     "exp01_seed_and_nodes",
 ]
 markers = [
-    "db: 実 Neo4j / PostgreSQL が要るテスト（CI では -m 'not db' で除外する）",
-    "llm: 実 LLM API が要るテスト（CI では -m 'not llm' で除外する）",
+    "db: 実 Neo4j / PostgreSQL が要るテスト（CI では -m 'not db and not data and not llm' で除外する）",
+    "data: .gitignore 対象の実 parsed データが要るテスト（CI では -m 'not db and not data and not llm' で除外する）",
+    "llm: 実 LLM API が要るテスト（CI では -m 'not db and not data and not llm' で除外する）",
 ]
 
 [build-system]

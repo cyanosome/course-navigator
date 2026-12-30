@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
       - run: uv sync
-      - run: uv run pytest -q -m "not db and not llm"
+      - run: uv run pytest -q -m "not db and not data and not llm"
 
   loader:
     runs-on: ubuntu-latest

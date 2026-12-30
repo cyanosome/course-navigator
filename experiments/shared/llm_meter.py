@@ -166,8 +166,20 @@ def final_payload(events: Sequence[Event]) -> AnswerPayload:
     for event in reversed(events):
         if isinstance(event.output, AnswerPayload):
             return event.output
+        if isinstance(event.output, dict):
+            return AnswerPayload.model_validate(event.output)
         if (text := message_text(event)) is not None:
             return AnswerPayload.model_validate_json(text)
+    for event in reversed(events):
+        if (
+            not event.partial
+            and event.content is not None
+            and event.content.role == "model"
+            and not event.get_function_calls()
+        ):
+            text = "".join(part.text for part in event.content.parts or [] if part.text and not part.thought)
+            if text.strip():
+                return AnswerPayload.model_validate_json(text)
     raise RuntimeError("Workflow が AnswerPayload を返しませんでした")
 
 
