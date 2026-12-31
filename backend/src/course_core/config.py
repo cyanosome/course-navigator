@@ -17,12 +17,12 @@ ENABLE_OPENAPI_DOCS = os.getenv(
     "ENABLE_OPENAPI_DOCS", "false" if IS_PRODUCTION else "true"
 ).lower() in ("true", "1", "yes")
 
-# PostgreSQL 接続設定
+# PostgreSQL 接続設定（POSTGRES_* を正とし、移行期間中は旧 DB_* にもフォールバック）
 DB_HOST = os.getenv("DB_HOST", "postgres")
 DB_PORT = os.getenv("DB_PORT", "5432")
-DB_NAME = os.getenv("DB_NAME", "coursenavigator")
-DB_USER = os.getenv("DB_USER", "admin")
-DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_NAME = os.getenv("POSTGRES_DB") or os.getenv("DB_NAME", "coursenavigator")
+DB_USER = os.getenv("POSTGRES_USER") or os.getenv("DB_USER", "admin")
+DB_PASSWORD = os.getenv("POSTGRES_PASSWORD") or os.getenv("DB_PASSWORD")
 
 # Neo4j 接続設定
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://neo4j:7687")
@@ -41,7 +41,7 @@ AGENT_INSTRUCTION_PATH = os.getenv(
 )
 
 # 未設定時に起動を止める必須（秘密）環境変数
-REQUIRED_SECRETS = ("DB_PASSWORD", "NEO4J_PASSWORD")
+REQUIRED_SECRETS = ("POSTGRES_PASSWORD", "NEO4J_PASSWORD")
 
 
 def validate_required_env() -> None:
@@ -49,7 +49,11 @@ def validate_required_env() -> None:
 
     未設定のものがあれば RuntimeError を送出する。lifespan（起動時）から呼び出す。
     """
-    missing = [name for name in REQUIRED_SECRETS if not os.getenv(name)]
+    missing = []
+    if not (os.getenv("POSTGRES_PASSWORD") or os.getenv("DB_PASSWORD")):
+        missing.append("POSTGRES_PASSWORD")
+    if not os.getenv("NEO4J_PASSWORD"):
+        missing.append("NEO4J_PASSWORD")
     if missing:
         raise RuntimeError(
             "必須の環境変数が設定されていません: "
