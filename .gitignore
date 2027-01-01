@@ -5,6 +5,7 @@
 # Loader parsed data (Copyright & IP Protection — fetched from private GitHub Releases)
 db/loader/data/parsed/*
 !db/loader/data/parsed/.gitkeep
+db/loader/data/parsed-data-*.tar.gz*
 compose.override.yaml
 
 # python cash

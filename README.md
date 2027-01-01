@@ -103,6 +103,15 @@ docker compose -f db/compose.yaml up -d
 docker compose up -d --build
 ```
 
+### 実データの投入（ローカル開発環境）
+
+PostgreSQL / Neo4j コンテナに実データ（関西大学・駒澤大学）を投入するには、`cyanosome/course-navigator-ingestion` の GitHub Releases から取得した構造化データを `db/loader` でロードします。
+
+> [!IMPORTANT]
+> `cyanosome/course-navigator-ingestion` は Private リポジトリです。Release データの取得には事前に **`cyanosome` の承認（アクセス権限付与）が必要** です。
+
+取得・展開・`loader` 実行コマンド一式（`:ro` 一時マウントおよび `-e DB_HOST=postgres` / `-e NEO4J_URI=bolt://neo4j:7687` 指定を含む）は [db/loader/README.md](db/loader/README.md) を参照してください。
+
 ### アクセス先一覧 (ローカル開発環境)
 
 | サービス | URL | 役割 |
