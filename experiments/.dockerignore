@@ -1,0 +1,14 @@
+# Exclude non-public syllabus data, local caches, secrets, and bulk run outputs.
+.git
+.venv
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+.env
+.env.*
+**/.env
+**/.env.*
+**/data/parsed
+**/data/raw
+**/runs

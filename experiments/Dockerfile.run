@@ -1,0 +1,37 @@
+# Layer 2: Coupled experiment run snapshot image (ADR-0026).
+# Tag convention: cn-eval-run:<exp>-<run_id>
+# Bundles the exact backend/src/, experiments/shared/, experiments/<exp>/,
+# target runs/<run_id>/, and verified upstream outputs/ together.
+# Syllabus raw/parsed data (data/parsed/) is NEVER baked into this image.
+
+ARG BASE_IMAGE=cn-eval-deps:latest
+FROM ${BASE_IMAGE}
+
+ARG GIT_SHA=unknown
+ARG EXPERIMENT_NAME=unknown
+ARG RUN_ID=unknown
+ARG MANIFEST_SHA256=unknown
+ARG BACKEND_SRC_SHA256=unknown
+
+LABEL org.opencontainers.image.revision="${GIT_SHA}" \
+      org.course-navigator.experiment="${EXPERIMENT_NAME}" \
+      org.course-navigator.run-id="${RUN_ID}" \
+      org.course-navigator.manifest-sha256="${MANIFEST_SHA256}" \
+      org.course-navigator.backend-src-sha256="${BACKEND_SRC_SHA256}"
+
+WORKDIR /repo
+
+# Staging directory layout produced by experiments/scripts/build_run_image.py:
+#   backend/src/
+#   experiments/shared/
+#   experiments/<exp>/
+#   experiments/<exp>/runs/<run_id>/
+#   experiments/<upstream_exp>/runs/<upstream_run_id>/outputs/
+COPY staging/ /repo/
+
+ENV PYTHONPATH="/repo:/repo/backend/src:/repo/experiments" \
+    EXPERIMENT_NAME="${EXPERIMENT_NAME}" \
+    RUN_ID="${RUN_ID}"
+
+WORKDIR /repo/experiments
+CMD ["python", "-c", "import os; print(f'Snapshot ready: {os.environ.get(\"EXPERIMENT_NAME\")}/{os.environ.get(\"RUN_ID\")}')"]

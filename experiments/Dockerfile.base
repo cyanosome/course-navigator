@@ -1,0 +1,28 @@
+# Layer 1: Dependency-only base image for Course Navigator experiments (ADR-0026).
+# Tag convention: cn-eval-deps:<lock_hash>
+# NOTE: Do NOT copy backend/src/ or experiment code into this image.
+#       Coupled source + experiment + run snapshots belong in Dockerfile.run.
+
+FROM python:3.14-slim
+
+COPY --from=ghcr.io/astral-sh/uv:0.7 /uv /uvx /bin/
+
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /repo
+
+# Copy dependency manifests only (no application source, no syllabus data)
+COPY backend/pyproject.toml backend/uv.lock /repo/backend/
+COPY experiments/pyproject.toml /repo/experiments/
+
+# Install third-party dependencies for backend and experiments.
+# When experiments/uv.lock is present in the build context, switch to --frozen.
+WORKDIR /repo/experiments
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv venv /repo/.venv && \
+    uv pip install --python /repo/.venv/bin/python -r /repo/backend/pyproject.toml pytest
+
+ENV PATH="/repo/.venv/bin:${PATH}" \
+    PYTHONPATH="/repo:/repo/backend/src:/repo/experiments"
