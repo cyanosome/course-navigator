@@ -1,7 +1,9 @@
 services:
   cn-eval-pgvector:
-    image: db-postgres:latest
-    container_name: cn-eval-pgvector
+    # NOTE: db-postgres:latest (Alpine PG18) lacks the pgvector extension.
+    # Default to pgvector/pgvector:pg18 (override via EVAL_PG_IMAGE if needed).
+    image: ${EVAL_PG_IMAGE:-pgvector/pgvector:pg18}
+    container_name: ${EVAL_CONTAINER_PREFIX:-cn-eval}-pgvector
     restart: "no"
     environment:
       POSTGRES_DB: ${EVAL_DB_NAME:-coursenavigator_eval}
@@ -20,8 +22,8 @@ services:
       retries: 20
 
   cn-eval-neo4j:
-    image: db-neo4j:latest
-    container_name: cn-eval-neo4j
+    image: ${EVAL_NEO4J_IMAGE:-db-neo4j:latest}
+    container_name: ${EVAL_CONTAINER_PREFIX:-cn-eval}-neo4j
     restart: "no"
     environment:
       NEO4J_AUTH: ${EVAL_NEO4J_USER:-neo4j}/${EVAL_NEO4J_PASSWORD:-eval_password_only}
@@ -38,8 +40,8 @@ services:
       retries: 30
 
   cn-eval-runner:
-    image: course-navigator-backend:latest
-    container_name: cn-eval-runner
+    image: ${EVAL_RUNNER_IMAGE:-course-navigator-backend:latest}
+    container_name: ${EVAL_CONTAINER_PREFIX:-cn-eval}-runner
     restart: "no"
     depends_on:
       cn-eval-pgvector:
@@ -64,6 +66,8 @@ services:
     volumes:
       - .:/repo/experiments
       - ../backend:/repo/backend:ro
+      # 実データが Private リポジトリにある場合は KANSAI_HOST_DATA_DIR を明示指定する
+      # 例: KANSAI_HOST_DATA_DIR=C:/dev/course-navigator-ingestion/data/parsed/university/kansai/2026
       - ${KANSAI_HOST_DATA_DIR:-../db/loader/data/parsed/university/kansai/2026}:/kansai_data:ro
       - ${KOMAZAWA_HOST_DATA_DIR:-../db/loader/data/parsed/university/komazawa/2026}:/komazawa_data:ro
       - ../.env:/repo/.env.host:ro
@@ -71,11 +75,10 @@ services:
       - gateway
     command: ["sleep", "infinity"]
 
+# プロジェクトごとにボリュームを分離し、過去プロジェクトの古いボリューム誤再利用（Neo4j 認証不一致等）を防ぐ
 volumes:
   cn_eval_pgvector_data:
-    name: cn_eval_pgvector_data
   cn_eval_neo4j_data:
-    name: cn_eval_neo4j_data
 
 networks:
   gateway:
