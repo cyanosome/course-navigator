@@ -5,7 +5,7 @@ import { useNaviData } from '../../navi/dataSource'
 import { findCourse, findFrame, sequenceOf } from '../../navi/graph'
 import type { CourseMapping, UnmappedCourse } from '../../navi/mapping'
 import { useResearchLog, useSyllabusViewLog } from '../../navi/research'
-import { courseHref, groupHref, useNavi } from '../../navi/state'
+import { courseHref, getDeptBase, groupHref, useNavi } from '../../navi/state'
 import type { Origin, PaneState, PcTab, TrailEntry } from '../../navi/state'
 import { courseTermLabel, isRequired, slotLong } from '../../navi/timetable'
 import type { AgentSource, Course } from '../../navi/types'
@@ -50,7 +50,7 @@ interface DetailNavProps {
 function DetailNav({ trail, current, tab }: DetailNavProps) {
   const { isPc } = useNavi()
   const flags = useFlags()
-  if (flags.diagnose === 'quiz') return <BackLink entry={trail[trail.length - 1] ?? { label: 'さがす', href: '/navi' }} />
+  if (flags.diagnose === 'quiz') return <BackLink entry={trail[trail.length - 1] ?? { label: 'さがす', href: getDeptBase() || '/' }} />
   return isPc ? <Crumbs trail={trail} current={current} tab={tab} /> : null
 }
 
@@ -135,7 +135,7 @@ export default function CourseDetail({ code, origin, trail, tab }: CourseDetailP
   if (!load.value.ok) return <UnmappedDetail course={load.value} trail={trail} tab={tab} />
   // 診断の変種は、プランの中でのその科目を出す詳細（デザインのコンペの U-a）
   if (flags.diagnose === 'quiz') {
-    return <PlanCourseBody course={load.value.course} origin={origin} from={OPEN_FROM[origin.kind]} back={trail[trail.length - 1] ?? { label: 'さがす', href: '/navi' }} />
+    return <PlanCourseBody course={load.value.course} origin={origin} from={OPEN_FROM[origin.kind]} back={trail[trail.length - 1] ?? { label: 'さがす', href: getDeptBase() || '/' }} />
   }
   return <CourseBody course={load.value.course} origin={origin} trail={trail} tab={tab} />
 }

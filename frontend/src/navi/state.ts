@@ -152,16 +152,31 @@ function withFrom(path: string, origin: Origin): string {
   return from === null ? path : `${path}?from=${encodeURIComponent(from)}`
 }
 
+let currentDeptBase = ''
+
+export function setDeptBase(base: string): void {
+  currentDeptBase = base
+}
+
+export function getDeptBase(): string {
+  return currentDeptBase
+}
+
+export function withDeptBase(path: string, base: string = currentDeptBase): string {
+  if (!base) return path
+  return path === '/' ? base : `${base}${path}`
+}
+
 export function courseHref(code: string, origin: Origin): string {
-  return withFrom(`/course/${encodeURIComponent(code)}`, origin)
+  return withDeptBase(withFrom(`/course/${encodeURIComponent(code)}`, origin))
 }
 
 export function groupHref(frameId: string, origin: Origin): string {
-  return withFrom(`/group/${encodeURIComponent(frameId)}`, origin)
+  return withDeptBase(withFrom(`/group/${encodeURIComponent(frameId)}`, origin))
 }
 
 export function listHref(dirId: string): string {
-  return dirId === 'default' ? '/' : `/?dir=${encodeURIComponent(dirId)}`
+  return withDeptBase(dirId === 'default' ? '/' : `/?dir=${encodeURIComponent(dirId)}`)
 }
 
 export const TIMETABLE_HREF = '/timetable'

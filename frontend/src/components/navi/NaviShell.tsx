@@ -135,7 +135,7 @@ export default function NaviShell({ children }: NaviShellProps) {
     routeDept?.univ && routeDept?.dept && !['about', 'departments', 'study', 'navi'].includes(routeDept.univ)
       ? deptBasePath(routeDept.univ, routeDept.dept)
       : ''
-  const searchHref = basePrefix ? (lastDir ? `${basePrefix}${listHref(lastDir).replace(/^\/navi/, '')}` : basePrefix) : listHref(lastDir)
+  const searchHref = listHref(lastDir)
   const timetableHref = basePrefix ? `${basePrefix}/timetable` : TIMETABLE_HREF
   const diagnoseHref = basePrefix ? `${basePrefix}/diagnose` : DIAGNOSE_HREF
   const credits = termCredits(dept, shortlist, focusTerm, placement)
@@ -146,7 +146,7 @@ export default function NaviShell({ children }: NaviShellProps) {
 
   const finish = () => {
     endStudy()
-    navigate('/navi/study/end')
+    navigate('/study/end')
   }
 
   const band = study !== null && !minimal && (
@@ -314,7 +314,7 @@ export default function NaviShell({ children }: NaviShellProps) {
 
   /** スマホの戻る（来た場所の名前で戻る。E1 6章） */
   function backEntry() {
-    if (place === 'page') return { label: '戻る', href: '/navi' }
+    if (place === 'page') return { label: '戻る', href: basePrefix || '/' }
     const trail = pane?.trail
     const prev = trail !== undefined && trail.length >= 2 ? trail[trail.length - 2] : undefined
     return prev ?? rootEntry(dept, origin)
@@ -326,6 +326,6 @@ export default function NaviShell({ children }: NaviShellProps) {
       navigate(-1)
       return
     }
-    navigate(back?.href ?? '/navi')
+    navigate(back?.href ?? (basePrefix || '/'))
   }
 }

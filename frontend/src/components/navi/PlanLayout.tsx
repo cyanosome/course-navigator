@@ -39,7 +39,10 @@ function PlanFrame({ plan }: { plan: WorkingPlan }) {
   const { log } = useResearchLog()
   const location = useLocation()
   const view = useLedger(plan)
-  const courseMatch = useMatch('/navi/course/:code')
+  const courseMatchScoped = useMatch('/:univ/:dept/course/:code')
+  const courseMatchPlain = useMatch('/course/:code')
+  const courseMatchLegacy = useMatch('/navi/course/:code')
+  const courseMatch = courseMatchScoped ?? courseMatchPlain ?? courseMatchLegacy
   const focusCode = courseMatch?.params.code === undefined ? null : decodeURIComponent(courseMatch.params.code)
   const onPlan = useMatch(DIAGNOSE_HREF) !== null && phase === 'plan'
   const checksId = useId()

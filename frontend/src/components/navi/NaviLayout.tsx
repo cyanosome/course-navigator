@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react'
 import { Outlet, useLocation, useMatch, useSearchParams } from 'react-router-dom'
 import { useKeywordQuery } from '../../navi/keyword'
-import { parseOrigin, readPaneState, useNavi } from '../../navi/state'
+import { getDeptBase, parseOrigin, readPaneState, useNavi } from '../../navi/state'
 import type { PcTab } from '../../navi/state'
 import { useFlags } from '../../navi/variant'
 import { firstListCode, listInterest } from '../../navi/views'
@@ -22,9 +22,15 @@ export default function NaviLayout() {
   const [keyword] = useKeywordQuery()
   const location = useLocation()
   const [params] = useSearchParams()
-  const courseMatch = useMatch('/course/:code')
-  const askMatch = useMatch('/ask/:localId')
-  const ttMatch = useMatch('/timetable')
+  const courseMatchScoped = useMatch('/:univ/:dept/course/:code')
+  const courseMatchPlain = useMatch('/course/:code')
+  const courseMatch = courseMatchScoped ?? courseMatchPlain
+  const askMatchScoped = useMatch('/:univ/:dept/ask/:localId')
+  const askMatchPlain = useMatch('/ask/:localId')
+  const askMatch = askMatchScoped ?? askMatchPlain
+  const ttMatchScoped = useMatch('/:univ/:dept/timetable')
+  const ttMatchPlain = useMatch('/timetable')
+  const ttMatch = ttMatchScoped ?? ttMatchPlain
   if (!isPc) return <Outlet />
 
   const pane = readPaneState(location.state)
@@ -46,7 +52,8 @@ export default function NaviLayout() {
   }
 
   const dirParam = params.get('dir')
-  const onList = location.pathname === '/' || askMatch !== null
+  const deptBase = getDeptBase()
+  const onList = location.pathname === '/' || (deptBase !== '' && location.pathname === deptBase) || askMatch !== null
   const validParam = dirParam !== null && listInterest(ctx, dirParam) !== undefined ? dirParam : null
   // 左の一覧の興味関心: 一覧の URL の指定 → 詳細の来た一覧（?from=dir:…）→ 最後に選んだもの
   const dirId =

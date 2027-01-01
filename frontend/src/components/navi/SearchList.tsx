@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { interestGroups } from '../../navi/graph'
 import { useKeywordQuery } from '../../navi/keyword'
 import { useResearchLog } from '../../navi/research'
-import { TIMETABLE_HREF, useNavi } from '../../navi/state'
+import { TIMETABLE_HREF, useNavi, withDeptBase } from '../../navi/state'
 import type { Origin } from '../../navi/state'
 import { isRequired, placedInTerm, termLabel } from '../../navi/timetable'
 import type { Interest } from '../../navi/types'
@@ -60,7 +60,7 @@ export default function SearchList({ dirId, pc, currentCode }: SearchListProps) 
     setAskFocused(focused)
     if (focused) setChipsWereHidden(true)
   }
-  const onSent = (localId: string) => navigate(`/navi/ask/${encodeURIComponent(localId)}`)
+  const onSent = (localId: string) => navigate(withDeptBase(`/ask/${encodeURIComponent(localId)}`))
 
   let body: ReactNode
   if (searching) body = <KeywordResults ctx={ctx} query={keyword} currentCode={currentCode} />
@@ -74,7 +74,7 @@ export default function SearchList({ dirId, pc, currentCode }: SearchListProps) 
       {showField && <SearchField open={askOpen} onFocusChange={onAskFocusChange} onSearch={setKeyword} onSent={onSent} />}
       {flags.graph === 'on' && !askOpen && <InterestChips selected={selectedChip} reveal={chipsWereHidden} />}
       {flags.diagnose !== 'quiz' && required.length > 0 && (
-        <Link className="status" to={TIMETABLE_HREF}>
+        <Link className="status" to={withDeptBase(TIMETABLE_HREF)}>
           {termLabel(focusTerm)}の必修 {required.length}科目は、時間割に入れてあります
           <Icon name="next" small />
         </Link>

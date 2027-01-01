@@ -31,7 +31,8 @@ import {
   useStudy,
 } from '../../navi/research'
 import type { ShortlistFrom } from '../../navi/research'
-import { ASK_TIMEOUT_MS, DIAGNOSE_HREF, isAskSession, isStudyRecord, NaviContext } from '../../navi/state'
+import { deptBasePath } from '../../navi/deptPath'
+import { ASK_TIMEOUT_MS, DIAGNOSE_HREF, isAskSession, isStudyRecord, NaviContext, setDeptBase } from '../../navi/state'
 import type { AskSession, NaviContextValue, StudyEvent, StudyRecord, ToastState } from '../../navi/state'
 import { isNumber, isString, isStringArray, KEYS, readJson, scopedKey, writeJson } from '../../navi/storage'
 import { setKeywordScope } from '../../navi/keyword'
@@ -419,6 +420,11 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
   const clearToast = useCallback((id: number) => setToast((t) => (t?.id === id ? null : t)), [])
 
   /* ---------- 候補（学科ごとにスコープ分離） ---------- */
+  const deptSummary = useMemo(() => departments.find((d) => d.id === dept.id), [departments, dept.id])
+  const deptUnivCode = deptSummary?.university_code ?? dept.id.split('-')[0]
+  const deptBase = deptBasePath(deptUnivCode, dept.id)
+  setDeptBase(deptBase)
+
   const shortlistKey = scopedKey(KEYS.shortlist, dept.id)
   const [shortlist, setShortlist] = useState<string[]>(() => readJson('local', shortlistKey, isStringArray) ?? [])
   useEffect(() => {

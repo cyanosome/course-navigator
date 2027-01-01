@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { formatClock, useElapsedSeconds } from '../../navi/hooks'
-import { useNavi } from '../../navi/state'
+import { useNavi, withDeptBase } from '../../navi/state'
 import Icon from './Icon'
 
 /**
@@ -14,7 +14,7 @@ export default function WaitLine() {
   const seconds = useElapsedSeconds(ask?.startedAt ?? 0, waiting)
   if (ask === null) return null
 
-  const view = () => navigate(`/ask/${encodeURIComponent(ask.localId)}`)
+  const view = () => navigate(withDeptBase(`/ask/${encodeURIComponent(ask.localId)}`))
 
   if (waiting) {
     return (

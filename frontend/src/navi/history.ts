@@ -11,6 +11,7 @@
 import type { DiagnoseTerm, PlanHistoryIn, RegisteredTermIn } from './apiTypes'
 import { HISTORY_LIMITS } from './apiTypes'
 import type { WorkingPlan } from './diagnose'
+import { withDeptBase } from './state'
 import { isNumber, isRecord, isString, isStringArray } from './storage'
 import type { StatusCourse } from './status'
 import type { TermKey } from './timetable'
@@ -105,7 +106,7 @@ export function termParam(t: TermKey): string {
 
 /** 取った科目の画面の、その学期の節へのリンク */
 export function historyHref(t: TermKey): string {
-  return `/history?term=${encodeURIComponent(termParam(t))}`
+  return withDeptBase(`/history?term=${encodeURIComponent(termParam(t))}`)
 }
 
 export function termAt(index: number): TermKey {
