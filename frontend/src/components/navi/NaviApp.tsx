@@ -316,7 +316,14 @@ export default function NaviApp() {
   }
   return (
     <NaviProviders>
-      <NaviRoot dept={deptLoad.value} departments={departments.value} source={source} initial={initial} chooseDept={chooseDept} />
+      <NaviRoot
+        key={deptLoad.value.id}
+        dept={deptLoad.value}
+        departments={departments.value}
+        source={source}
+        initial={initial}
+        chooseDept={chooseDept}
+      />
     </NaviProviders>
   )
 }
@@ -364,7 +371,7 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
   )
   const naviData = useMemo<NaviData>(
     () => ({ source, ...createCourseStore(source, dept.id, { ownFaculty: dept.faculty }) }),
-    [source, dept.faculty],
+    [source, dept.id, dept.faculty],
   )
   const assumedTerm = useMemo<TermKey>(() => ({ year: initial.assumedYear, half: '春' }), [initial.assumedYear])
 
@@ -427,9 +434,6 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
 
   const shortlistKey = scopedKey(KEYS.shortlist, dept.id)
   const [shortlist, setShortlist] = useState<string[]>(() => readJson('local', shortlistKey, isStringArray) ?? [])
-  useEffect(() => {
-    setShortlist(readJson('local', shortlistKey, isStringArray) ?? [])
-  }, [shortlistKey])
   useEffect(() => writeJson('local', shortlistKey, shortlist), [shortlistKey, shortlist])
 
   /* ---------- 診断の変種（diagnose=quiz）では、プランの科目が候補の代わり（時間割と確かめる場所の元） ---------- */
