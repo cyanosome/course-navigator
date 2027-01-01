@@ -146,4 +146,10 @@ async def load_catalog(conn: asyncpg.Connection, session: AsyncSession, departme
     rows = await postgres_diagnose_repo.fetch_courses_for_diagnose(
         conn, department.pg.academic_year, university_code=department.university_code
     )
-    return build_catalog(department=department, rows=rows, groups=groups, edges=edges, meta=load_group_meta(department.id))
+    return build_catalog(
+        department=department,
+        rows=rows,
+        groups=groups,
+        edges=edges,
+        meta=load_group_meta(department.id, allowed_ids={department.id}, allow_missing=True),
+    )

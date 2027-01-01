@@ -3,6 +3,8 @@
 設定とデータの読み方を依存の差し替え（dependency_overrides）で偽物にする。データはすべて架空。
 """
 
+from contextlib import asynccontextmanager
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -11,6 +13,7 @@ from diagnose_fixtures import DEPT, answers, catalog, config_dict, course
 from api.routers import diagnose as diagnose_router
 from course_core.diagnose.config import ConfigError, ConfigNotFoundError, LoadedConfig, parse_config
 from course_core.diagnose.model import ConfigIssue
+from course_core.repositories import postgres_departments_repo
 
 _COURSES = [
     course("10", group_id="G_A", name="架空の反応工学", slots=("月1",)),
@@ -40,9 +43,20 @@ def loaders() -> _Loaders:
     return _Loaders()
 
 
+class _FakePool:
+    @asynccontextmanager
+    async def acquire(self):
+        yield object()
+
+
 @pytest.fixture
-def client(loaders) -> TestClient:
+def client(loaders, monkeypatch) -> TestClient:
+    async def _no_table(conn):
+        return False
+
+    monkeypatch.setattr(postgres_departments_repo, "departments_table_exists", _no_table)
     app = FastAPI()
+    app.state.db_pool = _FakePool()
     app.include_router(diagnose_router.router)
     app.dependency_overrides[diagnose_router.get_config_loader] = lambda: loaders.config
     app.dependency_overrides[diagnose_router.get_catalog_loader] = lambda: loaders.catalog

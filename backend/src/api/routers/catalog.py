@@ -15,7 +15,14 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from api.contract import set_contract_header
 from course_core.catalog import mapping
-from course_core.catalog.registry import DepartmentEntry, GroupMeta, GroupMetaEntry, load_departments, load_group_meta
+from course_core.catalog.registry import (
+    DepartmentEntry,
+    GroupMeta,
+    GroupMetaEntry,
+    load_group_meta,
+    resolve_department,
+    resolve_departments,
+)
 from course_core.catalog.search import CourseFilter, QueryTooLongError, filter_and_sort, ilike_pattern, split_query
 from course_core.repositories import neo4j_curriculum_repo, postgres_courses_repo, postgres_requirements_repo
 from course_core.schemas.catalog import (
@@ -57,18 +64,18 @@ _NO_GROUP_META: Final = GroupMetaEntry()
 # --- 依存と共通の下ごしらえ ------------------------------------------------------------
 
 
-def _department(dept_id: str) -> DepartmentEntry:
-    department = load_departments().get(dept_id)
+async def _department(conn: asyncpg.Connection, dept_id: str) -> DepartmentEntry:
+    department = await resolve_department(conn, dept_id)
     if department is None:
         raise HTTPException(status_code=404, detail=f"学科が見つかりません: {dept_id}")
     return department
 
 
-def _department_or_default(dept: str | None) -> DepartmentEntry:
+async def _department_or_default(conn: asyncpg.Connection, dept: str | None) -> DepartmentEntry:
     """クエリの dept。省略なら登録の唯一の学科（登録が2つ以上なら省略を受けない）。"""
     if dept is not None:
-        return _department(dept)
-    departments = load_departments()
+        return await _department(conn, dept)
+    departments = await resolve_departments(conn)
     if len(departments) != 1:
         raise HTTPException(status_code=422, detail="dept を指定してください（学科が複数あります）。")
     return next(iter(departments.values()))
@@ -200,18 +207,20 @@ def _group_node(group: neo4j_curriculum_repo.GroupRecord, meta: GroupMeta) -> Gr
 @router.get("/departments", response_model=list[DepartmentSummary])
 async def list_departments(request: Request) -> list[DepartmentSummary]:
     """D1: データのある学科の一覧。"""
-    return [await _summary(request, department) for department in load_departments().values()]
+    async with _pool(request).acquire() as conn:
+        departments = await resolve_departments(conn)
+    return [await _summary(request, department) for department in departments.values()]
 
 
 @router.get("/departments/{dept_id}", response_model=DepartmentOverview)
 async def get_department(dept_id: str, request: Request) -> DepartmentOverview:
     """D2: 学科の概要とデータの状態（区分・卒業要件の有無、類似度の線の本数など）。"""
-    department = _department(dept_id)
-    summary = await _summary(request, department)
     async with _pool(request).acquire() as conn:
+        department = await _department(conn, dept_id)
         tables = await postgres_requirements_repo.requirements_tables_exist(conn)
         requirements_status, _ = await _graduation(conn, department, tables)
         kinds = await _kinds(conn, department, tables)
+    summary = await _summary(request, department)
     async with _driver(request).session() as session:
         similar = await neo4j_curriculum_repo.count_similar_edges(session)
         group_edges = await neo4j_curriculum_repo.count_group_edges(
@@ -240,9 +249,10 @@ async def get_department_graph(
     edge_types: Annotated[str | None, Query(description="カンマ区切り。既定は prerequisite,capstone,english_track")] = None,
 ) -> DepartmentGraph:
     """D3: まとまり・まとまりどうしの線・興味関心・系統図に載る科目の一覧の項目。"""
-    department = _department(dept_id)
+    async with _pool(request).acquire() as conn:
+        department = await _department(conn, dept_id)
     selected_edge_types = _parse_edge_types(edge_types)
-    meta = load_group_meta(department.id)
+    meta = load_group_meta(department.id, allowed_ids={department.id}, allow_missing=True)
 
     async with _driver(request).session() as session:
         groups = await neo4j_curriculum_repo.fetch_groups(
@@ -326,7 +336,6 @@ async def search_courses(
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> CoursePage:
     """D4: 科目の検索。q は空白区切りの語の AND（科目名・概要・到達目標の部分一致）。"""
-    department = _department_or_default(dept)
     try:
         words = split_query(q)
     except QueryTooLongError as exc:
@@ -336,6 +345,7 @@ async def search_courses(
         raise HTTPException(status_code=422, detail=f"slot は「月2」の形で指定してください: {bad_slots}")
 
     async with _pool(request).acquire() as conn:
+        department = await _department_or_default(conn, dept)
         tables = await postgres_requirements_repo.requirements_tables_exist(conn)
         kinds = await _kinds(conn, department, tables)
         rows = await postgres_courses_repo.search_courses(
@@ -380,8 +390,8 @@ async def get_course(syllabus_id: str, request: Request, dept: str | None = None
     """D5: 科目の詳細（区分の表があれば要覧の行も）。"""
     if not _SYLLABUS_ID_RE.match(syllabus_id):
         raise HTTPException(status_code=404, detail=f"科目が見つかりません: {syllabus_id}")
-    department = _department_or_default(dept)
     async with _pool(request).acquire() as conn:
+        department = await _department_or_default(conn, dept)
         tables = await postgres_requirements_repo.requirements_tables_exist(conn)
         row = await postgres_courses_repo.fetch_course_detail(
             conn,
@@ -411,8 +421,8 @@ async def get_course(syllabus_id: str, request: Request, dept: str | None = None
 @router.get("/departments/{dept_id}/requirements", response_model=RequirementsOut)
 async def get_requirements(dept_id: str, request: Request) -> RequirementsOut:
     """D6: 卒業要件と区分。DB に問い合わせ、表か学科の行が無いときだけ pending。"""
-    department = _department(dept_id)
     async with _pool(request).acquire() as conn:
+        department = await _department(conn, dept_id)
         tables = await postgres_requirements_repo.requirements_tables_exist(conn)
         requirements_status, row = await _graduation(conn, department, tables)
         kinds = await _kinds(conn, department, tables)

@@ -6,6 +6,7 @@ Neo4j の CourseGroup の faculty・department の名前に結びつける（api
 
 import json
 import re
+from collections.abc import Collection
 from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
@@ -49,6 +50,7 @@ class Neo4jKey(_Strict):
 
 
 _UNIVERSITY_CODE_RE: Final = re.compile(r"^[a-z0-9_]+$")
+_DEPT_ID_RE: Final = re.compile(r"^[a-z0-9_-]+$")
 
 
 class DepartmentEntry(_Strict):
@@ -146,11 +148,24 @@ def load_departments() -> dict[str, DepartmentEntry]:
 
 
 @cache
-def load_group_meta(dept_id: str) -> GroupMeta:
-    """学科のまとまりの補足。ファイルが無ければ止める（登録した学科には必ず置く）。"""
-    if dept_id not in load_departments():  # 登録に無い id でファイルの道を作らない
+def _read_group_meta_file(path: Path) -> GroupMeta:
+    return GroupMeta.model_validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def load_group_meta(
+    dept_id: str,
+    *,
+    allowed_ids: Collection[str] | None = None,
+    allow_missing: bool = True,
+) -> GroupMeta:
+    """学科のまとまりの補足。不正な id は拒否し、ファイル未配置時は空の GroupMeta() を返す。"""
+    if not _DEPT_ID_RE.fullmatch(dept_id):
+        raise ValueError(f"不正な学科 id です: {dept_id!r}")
+    if allowed_ids is not None and dept_id not in allowed_ids:
         raise KeyError(f"登録に無い学科です: {dept_id}")
     path = _GROUP_META_DIR / f"{dept_id}.json"
     if not path.is_file():
+        if allow_missing:
+            return GroupMeta()
         raise FileNotFoundError(f"まとまりの補足のファイルがありません: group_meta/{path.name}")
-    return GroupMeta.model_validate(json.loads(path.read_text(encoding="utf-8")))
+    return _read_group_meta_file(path)

@@ -15,7 +15,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from api.contract import set_contract_header
-from course_core.catalog.registry import DepartmentEntry, load_departments
+from course_core.catalog.registry import DepartmentEntry, resolve_department
 from course_core.diagnose.answers import validate_answers
 from course_core.diagnose.config import ConfigError, ConfigNotFoundError, LoadedConfig, load_config, validate_config
 from course_core.diagnose.engine import build_plan
@@ -48,8 +48,10 @@ def get_catalog_loader() -> CatalogLoader:
     return _catalog_from_db
 
 
-def _department(department_id: str) -> DepartmentEntry:
-    department = load_departments().get(department_id)
+async def _department(request: Request, department_id: str) -> DepartmentEntry:
+    state: Any = request.app.state  # app.state は型を持たない（境界）
+    async with state.db_pool.acquire() as conn:
+        department = await resolve_department(conn, department_id)
     if department is None:
         raise HTTPException(status_code=404, detail=f"学科が見つかりません: {department_id}")
     return department
@@ -66,12 +68,13 @@ def _loaded(loader: ConfigLoader, department_id: str) -> LoadedConfig:
 
 
 @router.get("/config", response_model=DiagnoseConfigOut)
-def get_config(
+async def get_config(
+    request: Request,
     department_id: Annotated[str, Query()],
     config_loader: Annotated[ConfigLoader, Depends(get_config_loader)],
 ) -> DiagnoseConfigOut:
     """いま有効な設定（質問・選択肢・重み・理由の文）と version。"""
-    department = _department(department_id)
+    department = await _department(request, department_id)
     loaded = _loaded(config_loader, department.id)
     return DiagnoseConfigOut(department_id=department.id, version=loaded.config.version, config=loaded.raw)
 
@@ -84,7 +87,7 @@ async def make_plan(
     catalog_loader: Annotated[CatalogLoader, Depends(get_catalog_loader)],
 ) -> DiagnosePlanOut:
     """答えから、埋める学期ごとの科目と理由を返す。同じ設定・同じデータ・同じ答えなら同じプラン。"""
-    department = _department(body.department_id)
+    department = await _department(request, body.department_id)
     loaded = _loaded(config_loader, department.id)
     if body.config_version != loaded.config.version:
         raise HTTPException(

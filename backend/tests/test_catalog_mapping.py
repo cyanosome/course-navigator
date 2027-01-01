@@ -292,5 +292,12 @@ def test_registry_has_one_department_with_meta():
 
 
 def test_registry_refuses_unknown_department_meta():
-    with pytest.raises(KeyError):
+    with pytest.raises(ValueError):
         registry.load_group_meta("../departments")
+    with pytest.raises(KeyError):
+        registry.load_group_meta("komazawa-gms-2026", allowed_ids={"kansai-enechem-2026"})
+
+
+def test_registry_returns_empty_group_meta_when_missing():
+    meta = registry.load_group_meta("komazawa-gms-2026", allowed_ids={"komazawa-gms-2026"}, allow_missing=True)
+    assert meta == registry.GroupMeta()

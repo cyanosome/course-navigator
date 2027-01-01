@@ -15,7 +15,7 @@ import psycopg
 
 from src.loaders.postgres.db import get_connection
 from src.loaders.postgres.loader import validate_university_code
-from src.loaders.postgres.schema_requirements import create_requirements_tables
+from src.loaders.postgres.schema_requirements import create_departments_table
 
 UPSERT_DEPARTMENT_SQL = """
 INSERT INTO departments (
@@ -98,7 +98,7 @@ def load_departments_from_json(
     own_conn = conn is None
     active_conn = conn or get_connection()
     try:
-        create_requirements_tables(active_conn)
+        create_departments_table(active_conn)
         if dry_run:
             with active_conn.cursor() as cur:
                 cur.executemany(UPSERT_DEPARTMENT_SQL, rows)

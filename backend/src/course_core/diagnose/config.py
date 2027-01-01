@@ -20,13 +20,12 @@ import json
 import math
 import re
 import string
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from typing import Any, Final, Literal, get_args
 
-from course_core.catalog.registry import load_departments
 from course_core.diagnose.model import TERM_ORDER, ConfigIssue, PlanTerm
 from course_core.diagnose.primitives import PRIMITIVES, Primitive
 
@@ -432,12 +431,21 @@ def load_config_text(text: str, *, department_id: str, source: str) -> LoadedCon
     return LoadedConfig(raw=raw, config=parse_config(raw))
 
 
+_DEPT_ID_RE: Final = re.compile(r"^[a-z0-9_-]+$")
+
+
 @cache
-def load_config(department_id: str) -> LoadedConfig:
-    """学科のいま有効な設定。登録に無い学科とファイルの無い学科は ConfigNotFoundError、誤りは ConfigError。"""
-    if department_id not in load_departments():  # 登録に無い id でファイルの道を作らない
+def _read_config_file(path: Path, department_id: str) -> LoadedConfig:
+    return load_config_text(path.read_text(encoding="utf-8"), department_id=department_id, source=f"configs/{path.name}")
+
+
+def load_config(department_id: str, *, allowed_ids: Collection[str] | None = None) -> LoadedConfig:
+    """学科のいま有効な設定。不正・未登録の学科とファイルの無い学科は ConfigNotFoundError、誤りは ConfigError。"""
+    if not _DEPT_ID_RE.fullmatch(department_id):
+        raise ConfigNotFoundError(f"不正な学科 id です: {department_id!r}")
+    if allowed_ids is not None and department_id not in allowed_ids:
         raise ConfigNotFoundError(f"登録に無い学科です: {department_id}")
     path = _CONFIG_DIR / f"{department_id}.json"
     if not path.is_file():
         raise ConfigNotFoundError(f"診断の設定がありません: configs/{path.name}")
-    return load_config_text(path.read_text(encoding="utf-8"), department_id=department_id, source=f"configs/{path.name}")
+    return _read_config_file(path, department_id)

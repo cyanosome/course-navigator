@@ -36,7 +36,7 @@ from agent import deps, nodes, plan_candidates, runner
 from agent.grounding import normalize_codes
 from agent.schemas import CourseGroundedAnswer, PlanSuggestions
 from course_core.catalog.mapping import to_float_credits
-from course_core.catalog.registry import load_departments
+from course_core.catalog.registry import resolve_department
 from course_core.diagnose.answers import validate_answers
 from course_core.diagnose.config import DiagnoseConfig, load_config
 from course_core.diagnose.engine import DiagnoseEngine
@@ -344,8 +344,10 @@ async def load_refine_catalog(department_id: str) -> Catalog:
     pool, driver = deps.db_pool(), deps.neo4j_driver()
     if pool is None or driver is None:
         raise RuntimeError("PostgreSQL か Neo4j が未設定のため、微修正の候補を作れません（deps.set_backends）。")
-    department = load_departments()[department_id]
     async with pool.acquire() as conn, driver.session() as session:
+        department = await resolve_department(conn, department_id)
+        if department is None:
+            raise KeyError(f"登録に無い学科です: {department_id}")
         return await load_catalog(conn, session, department)
 
 
