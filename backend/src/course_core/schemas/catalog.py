@@ -25,6 +25,7 @@ CreditBucketKey = Literal[
 
 class DepartmentSummary(BaseModel):
     id: str
+    university_code: str = "kansai"
     university: str
     faculty: str
     name: str

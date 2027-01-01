@@ -14,6 +14,7 @@ export const CONTRACT_VERSION = 'navi-v1'
 /** D1 GET /api/departments の1件 */
 export interface DepartmentSummary {
   id: string
+  university_code?: string
   university: string
   faculty: string
   name: string

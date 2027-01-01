@@ -127,6 +127,7 @@ const isGroupEdgeType = oneOf<GroupEdgeType>(['prerequisite', 'capstone', 'engli
 
 const departmentSummaryShape: Shape<DepartmentSummary> = {
   id: isString,
+  university_code: optional(isString),
   university: isString,
   faculty: isString,
   name: isString,

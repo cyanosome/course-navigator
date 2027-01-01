@@ -33,7 +33,8 @@ import {
 import type { ShortlistFrom } from '../../navi/research'
 import { ASK_TIMEOUT_MS, DIAGNOSE_HREF, isAskSession, isStudyRecord, NaviContext } from '../../navi/state'
 import type { AskSession, NaviContextValue, StudyEvent, StudyRecord, ToastState } from '../../navi/state'
-import { isNumber, isString, isStringArray, KEYS, readJson, writeJson } from '../../navi/storage'
+import { isNumber, isString, isStringArray, KEYS, readJson, scopedKey, writeJson } from '../../navi/storage'
+import { setKeywordScope } from '../../navi/keyword'
 import { ALL_TERMS, resolveCourse } from '../../navi/timetable'
 import type { CourseLookup, Placement, TermKey } from '../../navi/timetable'
 import type { Course, Department } from '../../navi/types'
@@ -233,6 +234,7 @@ export default function NaviApp() {
   const studyDeptId = study === null ? null : study.session.department_id
   const deptId = studyDeptId ?? chosenId ?? (list === null ? null : pickDepartment(list, initial))
   useEffect(() => {
+    setKeywordScope(deptId)
     if (deptId !== null) writeJson('local', KEYS.dept, deptId)
   }, [deptId])
 
@@ -406,9 +408,13 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
   const toastSeq = useRef(0)
   const clearToast = useCallback((id: number) => setToast((t) => (t?.id === id ? null : t)), [])
 
-  /* ---------- 候補 ---------- */
-  const [shortlist, setShortlist] = useState<string[]>(() => readJson('local', KEYS.shortlist, isStringArray) ?? [])
-  useEffect(() => writeJson('local', KEYS.shortlist, shortlist), [shortlist])
+  /* ---------- 候補（学科ごとにスコープ分離） ---------- */
+  const shortlistKey = scopedKey(KEYS.shortlist, dept.id)
+  const [shortlist, setShortlist] = useState<string[]>(() => readJson('local', shortlistKey, isStringArray) ?? [])
+  useEffect(() => {
+    setShortlist(readJson('local', shortlistKey, isStringArray) ?? [])
+  }, [shortlistKey])
+  useEffect(() => writeJson('local', shortlistKey, shortlist), [shortlistKey, shortlist])
 
   /* ---------- 診断の変種（diagnose=quiz）では、プランの科目が候補の代わり（時間割と確かめる場所の元） ---------- */
   const planMode = flags.diagnose === 'quiz'

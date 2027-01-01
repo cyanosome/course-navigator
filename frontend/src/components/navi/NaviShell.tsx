@@ -179,6 +179,9 @@ export default function NaviShell({ children }: NaviShellProps) {
         {task}
         <header className="ps-bar">
           <span className="brand">コースナビ</span>
+          <span className="sub" title={`データ更新日: ${dept.dataVersion}`} style={{ fontSize: '0.75rem', opacity: 0.8, marginLeft: '0.5rem' }}>
+            {dept.syllabusYear}年度データ
+          </span>
           {!minimal && (
             <nav className="ps-tabs" aria-label="行き先">
               <Link to={DIAGNOSE_HREF} aria-current={onPlan ? 'page' : undefined}>
@@ -213,6 +216,9 @@ export default function NaviShell({ children }: NaviShellProps) {
         {task}
         <header className="pc-bar">
           <span className="brand">コースナビ</span>
+          <span className="sub" title={`データ更新日: ${dept.dataVersion}`} style={{ fontSize: '0.75rem', opacity: 0.8, marginLeft: '0.5rem' }}>
+            {dept.syllabusYear}年度データ
+          </span>
           {!minimal && (
             <nav className="pc-tabs" aria-label="行き先">
               {showPlanTab && (

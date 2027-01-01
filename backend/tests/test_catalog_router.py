@@ -189,6 +189,7 @@ def test_list_departments(client):
     assert response.json() == [
         {
             "id": _DEPT,
+            "university_code": "kansai",
             "university": "関西大学",
             "faculty": "環境都市工学部",
             "name": "エネルギー環境・化学工学科",
