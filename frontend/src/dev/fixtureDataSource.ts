@@ -111,7 +111,7 @@ export function createFixtureDataSource(): NaviDataSource {
       signal.throwIfAborted()
       return search(query)
     },
-    async getCourse(syllabusId, _ctx, signal) {
+    async getCourse(syllabusId, _deptId, _ctx, signal) {
       signal.throwIfAborted()
       const course = allCourses().find((c) => c.code === syllabusId)
       if (course === undefined) throw notFound('科目')

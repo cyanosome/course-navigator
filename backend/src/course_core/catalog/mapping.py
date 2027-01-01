@@ -53,6 +53,16 @@ _TERMS: Final[frozenset[str]] = frozenset(get_args(Term))
 _KINDS: Final[frozenset[str]] = frozenset(get_args(KindCode))
 _GROUP_LABEL_BRACKETS: Final = "【】"
 _GROUP_LABEL_SUFFIX: Final = "グループ"
+_GROUP_PREFIX_RE: Final = re.compile(r"^【([^】]+)】(.+)$")
+_TERM_ALIASES: Final[dict[str, Term]] = {
+    "春": "春",
+    "秋": "秋",
+    "通年": "通年",
+    "前期": "春",
+    "後期": "秋",
+    "前期(春)": "春",
+    "後期(秋)": "秋",
+}
 
 # 卒業要件の列 → 区分のキーと画面の名前（ingestion の bulletin_schema の説明に合わせた日本語）。
 _CREDIT_BUCKETS: Final[tuple[tuple[CreditBucketKey, str, str], ...]] = (
@@ -85,10 +95,12 @@ def parse_year_range(raw: str | None) -> tuple[int | None, int | None, str | Non
 
 
 def parse_term(raw: str | None) -> Term | None:
-    """春・秋・通年だけを受ける。ほかは None（呼ぶ側が term_raw に元の値を残す）。"""
+    """春・秋・通年（および前期/後期・前期(春)/後期(秋)）を受ける。ほかは None（term_raw に元の値を残す）。"""
     if raw is None:
         return None
     normalized = _nfkc(raw)
+    if normalized in _TERM_ALIASES:
+        return _TERM_ALIASES[normalized]
     return normalized if normalized in _TERMS else None  # type: ignore[return-value]
 
 
@@ -115,10 +127,16 @@ def lead_text(description: str | None) -> str:
 
 
 def group_display_name(label: str, meta_name: str | None) -> str:
-    """"【物理化学系グループ】" → "物理化学系"。補足ファイルの値があればそれを使う。"""
+    """"【物理化学系グループ】" → "物理化学系"、"【専門教育（基礎1）】1年次必修" → "専門教育（基礎1）・1年次必修"。"""
     if meta_name:
         return meta_name
-    name = label.strip().strip(_GROUP_LABEL_BRACKETS).strip()
+    stripped = label.strip()
+    prefix_match = _GROUP_PREFIX_RE.match(stripped)
+    if prefix_match is not None:
+        head = prefix_match.group(1).strip()
+        tail = prefix_match.group(2).strip()
+        return f"{head}・{tail}" if tail else head
+    name = stripped.strip(_GROUP_LABEL_BRACKETS).strip()
     if name.endswith(_GROUP_LABEL_SUFFIX) and len(name) > len(_GROUP_LABEL_SUFFIX):
         name = name[: -len(_GROUP_LABEL_SUFFIX)]
     return name or label

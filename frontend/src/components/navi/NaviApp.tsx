@@ -350,7 +350,7 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
     [initial.wait],
   )
   const naviData = useMemo<NaviData>(
-    () => ({ source, ...createCourseStore(source, { ownFaculty: dept.faculty }) }),
+    () => ({ source, ...createCourseStore(source, dept.id, { ownFaculty: dept.faculty }) }),
     [source, dept.faculty],
   )
   const assumedTerm = useMemo<TermKey>(() => ({ year: initial.assumedYear, half: '春' }), [initial.assumedYear])
