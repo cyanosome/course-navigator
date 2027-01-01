@@ -216,6 +216,9 @@ function StatusScreen({ heading, message, onRetry }: StatusScreenProps) {
 export default function NaviApp() {
   const location = useLocation()
   const studyLink = useMatch('/study/s/:token')
+  const routeDeptWild = useMatch('/:univ/:dept/*')
+  const routeDeptExact = useMatch('/:univ/:dept')
+  const routeParams = routeDeptWild?.params ?? routeDeptExact?.params ?? null
   const [initial] = useState(() => readInitialParams(location.search))
   const [source] = useState<NaviDataSource>(createNaviDataSource)
   // 系統図の線の種類は旗（rule_edges）で決まる。旗はいまは既定（V00 相当）
@@ -232,7 +235,14 @@ export default function NaviApp() {
   // タブを開き直して chosenId が消えても、学科の一覧やリンクに左右されない
   const study = useStudy()
   const studyDeptId = study === null ? null : study.session.department_id
-  const deptId = studyDeptId ?? chosenId ?? (list === null ? null : pickDepartment(list, initial))
+  const urlDeptId = useMemo(() => {
+    if (list === null || routeParams === null) return null
+    const { univ, dept } = routeParams
+    if (!univ || !dept) return null
+    const hit = list.find((d) => d.id === dept && (d.university_code ?? d.id.split('-')[0]) === univ)
+    return hit ? hit.id : null
+  }, [list, routeParams])
+  const deptId = studyDeptId ?? urlDeptId ?? chosenId ?? (list === null ? null : pickDepartment(list, initial))
   useEffect(() => {
     setKeywordScope(deptId)
     if (deptId !== null) writeJson('local', KEYS.dept, deptId)
@@ -817,6 +827,45 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
     </>
   )
 
+  const childRoutes = (
+    <>
+      <Route index element={studyRedirect ?? <SearchScreen />} />
+      <Route path="ask/:localId" element={<SearchScreen />} />
+      <Route path="course/:code" element={<CourseScreen />} />
+      <Route path="group/:frameId" element={<GroupScreen />} />
+      <Route path="timetable" element={<TimetableScreen />} />
+    </>
+  )
+  const planChildRoutes = (
+    <>
+      <Route
+        index
+        element={
+          studyRedirect ??
+          (diagnose.shown && history.change === null ? <SearchScreen /> : <Navigate to={DIAGNOSE_HREF} replace />)
+        }
+      />
+      <Route path="ask/:localId" element={<SearchScreen />} />
+      <Route path="course/:code" element={<CourseScreen />} />
+      <Route path="group/:frameId" element={<GroupScreen />} />
+      <Route path="diagnose" element={<DiagnoseScreen />} />
+      <Route path="diagnose/ai" element={<PlanAi />} />
+      <Route path="history" element={<HistoryScreen />} />
+      <Route
+        path="term"
+        element={
+          history.enabled ? (
+            <div className="page pl-page">
+              <TermPicker mode="fix" />
+            </div>
+          ) : (
+            <Navigate to={DIAGNOSE_HREF} replace />
+          )
+        }
+      />
+    </>
+  )
+
   return (
     <div className="navi-app">
       <title>コースナビ</title>
@@ -825,35 +874,12 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
           <PlanProviders diagnose={diagnose} refine={refine} checkpoints={checkpoints} history={history}>
             <NaviShell>
               {planMode ? (
-                // 診断の変種: 左で作り、右で確かめる（PlanLayout）。時間割は確かめる場所の一部なので、別の画面にしない
                 <Routes>
+                  <Route path=":univ/:dept" element={<PlanLayout />}>
+                    {planChildRoutes}
+                  </Route>
                   <Route element={<PlanLayout />}>
-                    <Route
-                      index
-                      element={
-                        studyRedirect ??
-                        // 最初に診断を出す（一度出したら、さがすはそのまま開く）。学期が切り替わったら、まず切り替わりの画面
-                        (diagnose.shown && history.change === null ? <SearchScreen /> : <Navigate to={DIAGNOSE_HREF} replace />)
-                      }
-                    />
-                    <Route path="ask/:localId" element={<SearchScreen />} />
-                    <Route path="course/:code" element={<CourseScreen />} />
-                    <Route path="group/:frameId" element={<GroupScreen />} />
-                    <Route path="diagnose" element={<DiagnoseScreen />} />
-                    <Route path="diagnose/ai" element={<PlanAi />} />
-                    <Route path="history" element={<HistoryScreen />} />
-                    <Route
-                      path="term"
-                      element={
-                        history.enabled ? (
-                          <div className="page pl-page">
-                            <TermPicker mode="fix" />
-                          </div>
-                        ) : (
-                          <Navigate to={DIAGNOSE_HREF} replace />
-                        )
-                      }
-                    />
+                    {planChildRoutes}
                   </Route>
                   <Route path="timetable" element={<Navigate to={DIAGNOSE_HREF} replace />} />
                   <Route path="shortlist" element={<Navigate to={DIAGNOSE_HREF} replace />} />
@@ -861,12 +887,11 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
                 </Routes>
               ) : (
                 <Routes>
+                  <Route path=":univ/:dept" element={<NaviLayout />}>
+                    {childRoutes}
+                  </Route>
                   <Route element={<NaviLayout />}>
-                    <Route index element={studyRedirect ?? <SearchScreen />} />
-                    <Route path="ask/:localId" element={<SearchScreen />} />
-                    <Route path="course/:code" element={<CourseScreen />} />
-                    <Route path="group/:frameId" element={<GroupScreen />} />
-                    <Route path="timetable" element={<TimetableScreen />} />
+                    {childRoutes}
                   </Route>
                   {/* 改訂前の候補の画面のリンク */}
                   <Route path="shortlist" element={<Navigate to="/timetable" replace />} />
