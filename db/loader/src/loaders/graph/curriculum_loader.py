@@ -114,13 +114,14 @@ class Neo4jCurriculumLoader:
             self._driver = driver
             self._owns_driver = False
         else:
-            self._uri = uri or os.getenv("NEO4J_URI", "bolt://127.0.0.1:7687")
-            self._user = user or os.getenv("NEO4J_USER", "neo4j")
-            self._password = password or os.getenv(
-                "NEO4J_PASSWORD", "secure_password_please_change"
-            )
-            self._driver = GraphDatabase.driver(
-                self._uri, auth=(self._user, self._password)
+            from src.loaders.graph.db import get_neo4j_config, get_neo4j_driver
+
+            cfg = get_neo4j_config(uri=uri, user=user, password=password)
+            self._uri = cfg["uri"]
+            self._user = cfg["user"]
+            self._password = cfg["password"]
+            self._driver = get_neo4j_driver(
+                uri=self._uri, user=self._user, password=self._password
             )
             self._owns_driver = True
 

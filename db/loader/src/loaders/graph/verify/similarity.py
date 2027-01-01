@@ -19,9 +19,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-DEFAULT_NEO4J_URI = os.getenv("NEO4J_URI", "bolt://neo4j:7687")
-DEFAULT_NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
-DEFAULT_NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "devpassword")
+from src.loaders.graph.db import get_neo4j_driver
+
 INDEX_NAME = "course_embedding_index"
 
 
@@ -31,10 +30,7 @@ def get_driver(
     password: Optional[str] = None,
 ) -> Driver:
     """Create Neo4j driver connection."""
-    u = uri or os.getenv("NEO4J_URI", DEFAULT_NEO4J_URI)
-    usr = user or os.getenv("NEO4J_USER", DEFAULT_NEO4J_USER)
-    pwd = password or os.getenv("NEO4J_PASSWORD", DEFAULT_NEO4J_PASSWORD)
-    return GraphDatabase.driver(u, auth=(usr, pwd))
+    return get_neo4j_driver(uri=uri, user=user, password=password)
 
 
 class SimilarityVerifier:

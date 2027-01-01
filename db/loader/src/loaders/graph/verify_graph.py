@@ -17,6 +17,7 @@ import sys
 from typing import Any, Dict, List, Optional
 
 from neo4j import GraphDatabase, Driver
+from src.loaders.graph.db import get_neo4j_driver as _get_neo4j_driver
 from src.loaders.postgres.db import get_connection
 
 logger = logging.getLogger(__name__)
@@ -27,11 +28,8 @@ def get_neo4j_driver(
     user: Optional[str] = None,
     password: Optional[str] = None,
 ) -> Driver:
-    """Create a Neo4j driver using environment variables or defaults."""
-    uri = uri or os.getenv("NEO4J_URI", "bolt://127.0.0.1:7687")
-    user = user or os.getenv("NEO4J_USER", "neo4j")
-    password = password or os.getenv("NEO4J_PASSWORD", "secure_password_please_change")
-    return GraphDatabase.driver(uri, auth=(user, password))
+    """Create a Neo4j driver using Fail-Fast environment variables."""
+    return _get_neo4j_driver(uri=uri, user=user, password=password)
 
 
 def check_all() -> bool:

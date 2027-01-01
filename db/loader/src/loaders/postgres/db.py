@@ -1,19 +1,30 @@
 """
 Database connection management for PostgreSQL loaders and verification tools.
+
+暗黙の既定値（127.0.0.1 / 5432 / admin / ダミーパスワード）や `/.dockerenv` による
+ホスト書き換えは設けず、未設定時は明示的な RuntimeError で Fail-Fast させる。
 """
 
 import os
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Any, Dict, Optional
+
 import psycopg
 from psycopg.rows import dict_row
 
-# Potential .env locations
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 ENV_LOCATIONS = [
     PROJECT_ROOT / "db" / ".env",
     PROJECT_ROOT / ".env",
 ]
+
+REQUIRED_PG_ENVS = (
+    "DB_HOST",
+    "DB_PORT",
+    "POSTGRES_DB",
+    "POSTGRES_USER",
+    "POSTGRES_PASSWORD",
+)
 
 
 def load_env_file_vars() -> Dict[str, str]:
@@ -22,7 +33,6 @@ def load_env_file_vars() -> Dict[str, str]:
     for env_path in ENV_LOCATIONS:
         if env_path.exists():
             try:
-                # Support cp932/utf-8 on Windows
                 content = env_path.read_text(encoding="utf-8", errors="replace")
                 for line in content.splitlines():
                     line = line.strip()
@@ -34,6 +44,22 @@ def load_env_file_vars() -> Dict[str, str]:
     return vars_found
 
 
+def _resolve_required(
+    key: str,
+    explicit: Optional[Any],
+    file_vars: Dict[str, str],
+) -> Optional[str]:
+    if explicit is not None and str(explicit) != "":
+        return str(explicit)
+    env_val = os.getenv(key)
+    if env_val:
+        return env_val
+    file_val = file_vars.get(key)
+    if file_val:
+        return file_val
+    return None
+
+
 def get_db_config(
     host: Optional[str] = None,
     port: Optional[int] = None,
@@ -41,66 +67,39 @@ def get_db_config(
     user: Optional[str] = None,
     password: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Resolve database connection configuration.
+    """Resolve database connection configuration with Fail-Fast validation.
 
     Resolution order:
     1. Explicit arguments
-    2. Environment variables (DB_*, POSTGRES_*)
+    2. Environment variables (DB_HOST, DB_PORT, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD)
     3. .env files in db/.env or .env
-    4. Fallback defaults (127.0.0.1:5432, admin, coursenavigator)
+
+    未設定の必須項目があれば RuntimeError を送出する。
     """
     file_vars = load_env_file_vars()
 
-    resolved_host = (
-        host
-        or os.getenv("DB_HOST")
-        or file_vars.get("DB_HOST")
-        or "127.0.0.1"
-    )
-    # If host is 'postgres' (container name), default to 127.0.0.1 when running on host
-    if resolved_host == "postgres" and not os.path.exists("/.dockerenv"):
-        resolved_host = "127.0.0.1"
+    resolved = {
+        "DB_HOST": _resolve_required("DB_HOST", host, file_vars),
+        "DB_PORT": _resolve_required("DB_PORT", port, file_vars),
+        "POSTGRES_DB": _resolve_required("POSTGRES_DB", dbname, file_vars),
+        "POSTGRES_USER": _resolve_required("POSTGRES_USER", user, file_vars),
+        "POSTGRES_PASSWORD": _resolve_required("POSTGRES_PASSWORD", password, file_vars),
+    }
 
-    resolved_port = int(
-        port
-        or os.getenv("DB_PORT")
-        or file_vars.get("DB_PORT")
-        or 5432
-    )
-
-    resolved_dbname = (
-        dbname
-        or os.getenv("DB_NAME")
-        or os.getenv("POSTGRES_DB")
-        or file_vars.get("DB_NAME")
-        or file_vars.get("POSTGRES_DB")
-        or "coursenavigator"
-    )
-
-    resolved_user = (
-        user
-        or os.getenv("DB_USER")
-        or os.getenv("POSTGRES_USER")
-        or file_vars.get("DB_USER")
-        or file_vars.get("POSTGRES_USER")
-        or "admin"
-    )
-
-    resolved_password = (
-        password
-        or os.getenv("DB_PASSWORD")
-        or os.getenv("POSTGRES_PASSWORD")
-        or file_vars.get("DB_PASSWORD")
-        or file_vars.get("POSTGRES_PASSWORD")
-        or "secure_password_please_change"
-    )
+    missing = [key for key in REQUIRED_PG_ENVS if not resolved[key]]
+    if missing:
+        raise RuntimeError(
+            "必須の環境変数が設定されていません: "
+            + ", ".join(missing)
+            + "。.env（または環境変数）で明示的に指定してください。"
+        )
 
     return {
-        "host": resolved_host,
-        "port": resolved_port,
-        "dbname": resolved_dbname,
-        "user": resolved_user,
-        "password": resolved_password,
+        "host": resolved["DB_HOST"],
+        "port": int(resolved["DB_PORT"]),
+        "dbname": resolved["POSTGRES_DB"],
+        "user": resolved["POSTGRES_USER"],
+        "password": resolved["POSTGRES_PASSWORD"],
     }
 
 

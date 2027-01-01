@@ -18,9 +18,9 @@ from src.loaders.postgres.verify_data import (
 def test_get_db_config(monkeypatch):
     monkeypatch.setenv("DB_HOST", "127.0.0.1")
     monkeypatch.setenv("DB_PORT", "5432")
-    monkeypatch.setenv("DB_NAME", "test_db")
-    monkeypatch.setenv("DB_USER", "test_user")
-    monkeypatch.setenv("DB_PASSWORD", "test_pass")
+    monkeypatch.setenv("POSTGRES_DB", "test_db")
+    monkeypatch.setenv("POSTGRES_USER", "test_user")
+    monkeypatch.setenv("POSTGRES_PASSWORD", "test_pass")
 
     cfg = get_db_config()
     assert cfg["host"] == "127.0.0.1"
@@ -28,6 +28,26 @@ def test_get_db_config(monkeypatch):
     assert cfg["dbname"] == "test_db"
     assert cfg["user"] == "test_user"
     assert cfg["password"] == "test_pass"
+
+
+def test_get_db_config_fail_fast(monkeypatch):
+    for k in ("DB_HOST", "DB_PORT", "POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr("src.loaders.postgres.db.load_env_file_vars", lambda: {})
+
+    with pytest.raises(RuntimeError, match="POSTGRES_PASSWORD"):
+        get_db_config()
+
+
+def test_get_neo4j_config_fail_fast(monkeypatch):
+    from src.loaders.graph.db import get_neo4j_config
+
+    for k in ("NEO4J_URI", "NEO4J_USER", "NEO4J_PASSWORD"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr("src.loaders.graph.db.load_env_file_vars", lambda: {})
+
+    with pytest.raises(RuntimeError, match="NEO4J_URI"):
+        get_neo4j_config()
 
 
 def test_format_course_display():
