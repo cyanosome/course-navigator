@@ -5,10 +5,9 @@ PostgreSQL Schema Definitions for Graduation Requirements and Course Classificat
 import psycopg
 
 
-def create_requirements_tables(conn: psycopg.Connection) -> None:
-    """Create departments, graduation_requirements, and course_requirements tables if not exist."""
+def create_departments_table(conn: psycopg.Connection) -> None:
+    """Create the departments master table if it does not exist (no FK dependency on courses)."""
     with conn.cursor() as cur:
-        # 0. Departments Master Table (DB-driven registry)
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS departments (
@@ -30,7 +29,13 @@ def create_requirements_tables(conn: psycopg.Connection) -> None:
             );
             """
         )
+    conn.commit()
 
+
+def create_requirements_tables(conn: psycopg.Connection) -> None:
+    """Create departments, graduation_requirements, and course_requirements tables if not exist."""
+    create_departments_table(conn)
+    with conn.cursor() as cur:
         # 1. Graduation Requirements Master Table
         cur.execute(
             """

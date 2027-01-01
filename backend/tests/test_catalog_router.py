@@ -20,7 +20,12 @@ from fastapi.testclient import TestClient
 
 from catalog_rows import course_row, graduation_row
 from api.routers import catalog as catalog_router
-from course_core.repositories import neo4j_curriculum_repo, postgres_courses_repo, postgres_requirements_repo
+from course_core.repositories import (
+    neo4j_curriculum_repo,
+    postgres_courses_repo,
+    postgres_departments_repo,
+    postgres_requirements_repo,
+)
 from course_core.repositories.neo4j_curriculum_repo import GroupRecord, SimilarEdgeStats
 from course_core.repositories.postgres_requirements_repo import RequirementsTables
 
@@ -34,6 +39,7 @@ class FakeDb:
     courses: list[dict[str, Any]] = field(default_factory=list)
     kinds: dict[str, str] = field(default_factory=dict)  # syllabus_id → requirement_type
     tables: RequirementsTables = field(default_factory=lambda: RequirementsTables(graduation=True, course=True))
+    departments: list[dict[str, Any]] = field(default_factory=list)
     graduation: dict[str, Any] | None = None
     groups: list[GroupRecord] = field(default_factory=list)
     edges: list[dict[str, Any]] = field(default_factory=list)
@@ -66,6 +72,15 @@ class FakeDb:
 
     async def requirements_tables_exist(self, conn):
         return self.tables
+
+    async def departments_table_exists(self, conn):
+        return bool(self.departments)
+
+    async def fetch_departments(self, conn):
+        return list(self.departments)
+
+    async def fetch_department_by_id(self, conn, dept_id):
+        return next((d for d in self.departments if d["id"] == dept_id), None)
 
     async def fetch_graduation_requirements(self, conn, academic_year, faculty_code, department_code, **_):
         self.calls.append(("fetch_graduation_requirements", {"key": (academic_year, faculty_code, department_code)}))
@@ -113,6 +128,7 @@ class _FakeDriver:
 
 
 _REPO_FUNCTIONS = {
+    postgres_departments_repo: ("departments_table_exists", "fetch_departments", "fetch_department_by_id"),
     postgres_courses_repo: ("count_courses", "fetch_courses_by_ids", "search_courses", "fetch_course_detail"),
     postgres_requirements_repo: ("requirements_tables_exist", "fetch_graduation_requirements", "count_course_kinds"),
     neo4j_curriculum_repo: (
@@ -451,3 +467,58 @@ def test_requirements_repo_refuses_duplicate_rows():
     conn = _RecordingConn(result=[{"requirement_id": "a"}, {"requirement_id": "b"}])
     with pytest.raises(ValueError, match="a, b"):
         asyncio.run(postgres_requirements_repo.fetch_graduation_requirements(conn, 2026, "320", "031"))
+
+
+def test_db_driven_multi_department_and_missing_group_meta(monkeypatch):
+    db = _sample_db()
+    db.departments = [
+        {
+            "id": "kansai-enechem-2026",
+            "university_code": "kansai",
+            "university": "関西大学",
+            "faculty": "環境都市工学部",
+            "name": "エネルギー環境・化学工学科",
+            "syllabus_year": 2026,
+            "data_version": "2026-10-01",
+            "pg_academic_year": 2026,
+            "pg_faculty_code": "320",
+            "pg_department_code": "031",
+            "neo4j_faculty": "環境都市工学部",
+            "neo4j_department": "エネルギー環境・化学工学科",
+        },
+        {
+            "id": "komazawa-gms-2026",
+            "university_code": "komazawa",
+            "university": "駒澤大学",
+            "faculty": "グローバル・メディア・スタディーズ学部",
+            "name": "グローバル・メディア学科",
+            "syllabus_year": 2026,
+            "data_version": "2026-12-29",
+            "pg_academic_year": 2026,
+            "pg_faculty_code": "GMS",
+            "pg_department_code": "GM",
+            "neo4j_faculty": "グローバル・メディア・スタディーズ学部",
+            "neo4j_department": "グローバル・メディア学科",
+        },
+    ]
+    for module, names in _REPO_FUNCTIONS.items():
+        for name in names:
+            monkeypatch.setattr(module, name, getattr(db, name))
+
+    app = FastAPI()
+    app.state.db_pool = _FakePool()
+    app.state.neo4j_driver = _FakeDriver()
+    app.include_router(catalog_router.router)
+    client = TestClient(app, raise_server_exceptions=False)
+
+    res = client.get("/departments")
+    assert res.status_code == 200
+    assert [item["id"] for item in res.json()] == ["kansai-enechem-2026", "komazawa-gms-2026"]
+
+    # dept 未指定は複数大学環境では 422
+    assert client.get("/courses").status_code == 422
+
+    # group_meta 未配置の komazawa-gms-2026 でも /graph が 200 OK
+    graph = client.get("/departments/komazawa-gms-2026/graph")
+    assert graph.status_code == 200
+    assert len(graph.json()["groups"]) == 2

@@ -93,3 +93,30 @@ def test_load_departments_from_json_dry_run(tmp_path: Path):
     count = load_departments_from_json(manifest, conn=mock_conn, dry_run=True)
     assert count == 1
     mock_conn.rollback.assert_called_once()
+
+
+def test_load_departments_does_not_depend_on_courses_table(tmp_path: Path):
+    manifest = tmp_path / "department_manifest.json"
+    manifest.write_text(
+        json.dumps({
+            "id": "komazawa-gms-2026",
+            "university_code": "komazawa",
+            "university": "駒澤大学",
+            "faculty": "グローバル・メディア・スタディーズ学部",
+            "name": "グローバル・メディア学科",
+            "syllabus_year": 2026,
+            "data_version": "2026-12-29",
+            "pg": {"academic_year": 2026, "faculty_code": "GMS", "department_code": "GM"},
+            "neo4j": {"faculty": "グローバル・メディア・スタディーズ学部", "department": "グローバル・メディア学科"},
+        }),
+        encoding="utf-8",
+    )
+    mock_conn = MagicMock()
+    mock_cur = MagicMock()
+    mock_conn.cursor.return_value.__enter__.return_value = mock_cur
+
+    load_departments_from_json(manifest, conn=mock_conn, dry_run=True)
+
+    executed_sqls = [call[0][0] for call in mock_cur.execute.call_args_list]
+    assert any("CREATE TABLE IF NOT EXISTS departments" in sql for sql in executed_sqls)
+    assert all("REFERENCES courses" not in sql for sql in executed_sqls)
