@@ -5,7 +5,7 @@
  */
 import { useSyncExternalStore } from 'react'
 import { ApiError, apiErrorMessage } from './api'
-import { isString, KEYS, readJson, writeJson } from './storage'
+import { isString, KEYS, readJson, scopedKey, writeJson } from './storage'
 
 /** 1回に読む件数（D4 の既定と同じ） */
 export const PAGE_SIZE = 20
@@ -16,6 +16,17 @@ export const MAX_QUERY_CHARS = 100
 /* ---------- 送った語（タブの中だけ） ---------- */
 
 const listeners = new Set<() => void>()
+let activeDeptId: string | null = null
+
+function keywordStorageKey(): string {
+  return activeDeptId === null ? KEYS.keyword : scopedKey(KEYS.keyword, activeDeptId)
+}
+
+export function setKeywordScope(deptId: string | null): void {
+  if (activeDeptId === deptId) return
+  activeDeptId = deptId
+  for (const l of listeners) l()
+}
 
 function subscribe(onChange: () => void): () => void {
   listeners.add(onChange)
@@ -23,7 +34,7 @@ function subscribe(onChange: () => void): () => void {
 }
 
 function readQuery(): string {
-  return readJson('session', KEYS.keyword, isString) ?? ''
+  return readJson('session', keywordStorageKey(), isString) ?? ''
 }
 
 /** 語を送った回数（同じ語をもう一度送っても探し直すため）と、送った直後の結果がまだ記録されていないか */
@@ -32,7 +43,7 @@ let pendingSubmission = false
 
 /** 空にすると検索をやめる（一覧はおすすめ・興味関心・全科目に戻る） */
 export function setKeywordQuery(query: string): void {
-  writeJson('session', KEYS.keyword, query === '' ? null : query)
+  writeJson('session', keywordStorageKey(), query === '' ? null : query)
   if (query !== '') {
     submissions += 1
     pendingSubmission = true

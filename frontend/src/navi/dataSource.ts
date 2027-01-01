@@ -19,7 +19,7 @@ export interface NaviDataSource {
   /** D4 */
   searchCourses(query: CourseQuery, signal: AbortSignal): Promise<CoursePage>
   /** D5 を詳細まで埋めた Course に（学年か学期が読めなければ ok: false） */
-  getCourse(syllabusId: string, ctx: MappingContext, signal: AbortSignal): Promise<CourseMapping>
+  getCourse(syllabusId: string, deptId: string, ctx: MappingContext, signal: AbortSignal): Promise<CourseMapping>
 }
 
 export function createHttpDataSource(): NaviDataSource {
@@ -38,8 +38,8 @@ export function createHttpDataSource(): NaviDataSource {
       return department
     },
     searchCourses: api.searchCourses,
-    async getCourse(syllabusId, ctx, signal) {
-      return toCourseFromDetail(await api.getCourse(syllabusId, signal), ctx)
+    async getCourse(syllabusId, deptId, ctx, signal) {
+      return toCourseFromDetail(await api.getCourse(syllabusId, deptId, signal), ctx)
     },
   }
 }
@@ -55,7 +55,7 @@ function createDevFixtureSource(): NaviDataSource {
     listDepartments: async (signal) => (await loading).listDepartments(signal),
     loadDepartment: async (id, edgeTypes, signal) => (await loading).loadDepartment(id, edgeTypes, signal),
     searchCourses: async (query, signal) => (await loading).searchCourses(query, signal),
-    getCourse: async (syllabusId, ctx, signal) => (await loading).getCourse(syllabusId, ctx, signal),
+    getCourse: async (syllabusId, deptId, ctx, signal) => (await loading).getCourse(syllabusId, deptId, ctx, signal),
   }
 }
 
@@ -71,13 +71,17 @@ export interface NaviData {
 }
 
 /** 学科ごとに作る（他学部の科目かどうかが学科の学部で決まるため） */
-export function createCourseStore(source: NaviDataSource, ctx: MappingContext): Pick<NaviData, 'loadCourse' | 'peekCourse'> {
+export function createCourseStore(
+  source: NaviDataSource,
+  deptId: string,
+  ctx: MappingContext,
+): Pick<NaviData, 'loadCourse' | 'peekCourse'> {
   const cache = new Map<string, CourseMapping>()
   return {
     async loadCourse(syllabusId, signal) {
       const hit = cache.get(syllabusId)
       if (hit !== undefined) return hit
-      const result = await source.getCourse(syllabusId, ctx, signal)
+      const result = await source.getCourse(syllabusId, deptId, ctx, signal)
       cache.set(syllabusId, result)
       return result
     },

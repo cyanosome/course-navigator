@@ -61,7 +61,7 @@ export default function StudyEndScreen() {
       <PageFrame>
         <h1 className="title">調査モードではありません</h1>
         <p className="text">
-          調査用のリンクから開いたときだけ、記録が出ます。<Link to="/navi">使う画面に戻る</Link>
+          調査用のリンクから開いたときだけ、記録が出ます。<Link to="/">使う画面に戻る</Link>
         </p>
       </PageFrame>
     )
@@ -113,7 +113,7 @@ export default function StudyEndScreen() {
         </dl>
       </div>
       <p className="foot">
-        <Link to="/navi">使う画面に戻る</Link>
+        <Link to="/">使う画面に戻る</Link>
       </p>
     </PageFrame>
   )

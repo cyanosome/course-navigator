@@ -96,7 +96,22 @@ export const RESEARCH_KEYS = {
   devVariant: 'navi.research.devVariant',
 } as const
 
+export function scopedKey(base: string, deptId: string): string {
+  return `${base}.${deptId}`
+}
+
 /** 調査の開始時・ブロックの開始時に、画面の状態（学科・候補・質問・検索の語など）を sessionStorage から消す */
 export function clearAppState(): void {
-  for (const key of Object.values(KEYS)) writeJson('session', key, null)
+  const s = area('session')
+  const baseKeys = Object.values(KEYS)
+  for (const key of baseKeys) writeJson('session', key, null)
+  const researchSet = new Set<string>(Object.values(RESEARCH_KEYS))
+  const toRemove: string[] = []
+  for (let i = 0; i < s.length; i++) {
+    const k = s.key(i)
+    if (k !== null && !researchSet.has(k) && baseKeys.some((base) => k.startsWith(`${base}.`))) {
+      toRemove.push(k)
+    }
+  }
+  for (const k of toRemove) s.removeItem(k)
 }

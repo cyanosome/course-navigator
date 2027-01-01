@@ -100,6 +100,9 @@ docker compose -f proxy/compose.yaml up -d
 docker compose -f db/compose.yaml up -d
 
 # 5. アプリケーション層の起動 (Backend / Frontend)
+# ※ ローカル HTTP 環境で Traefik の TLS (le-http-01) を外す場合は、初回のみ以下を実行してください。
+#    cp compose.override.yaml.sample compose.override.yaml
+#    （compose.override.yaml は .gitignore 対象のため、本番サーバーには配置されません）
 docker compose up -d --build
 ```
 

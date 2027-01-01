@@ -1473,6 +1473,11 @@
           "university": {
             "title": "University",
             "type": "string"
+          },
+          "university_code": {
+            "default": "kansai",
+            "title": "University Code",
+            "type": "string"
           }
         },
         "required": [
@@ -1521,6 +1526,11 @@
           },
           "university": {
             "title": "University",
+            "type": "string"
+          },
+          "university_code": {
+            "default": "kansai",
+            "title": "University Code",
             "type": "string"
           }
         },

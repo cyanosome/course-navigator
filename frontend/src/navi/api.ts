@@ -127,6 +127,7 @@ const isGroupEdgeType = oneOf<GroupEdgeType>(['prerequisite', 'capstone', 'engli
 
 const departmentSummaryShape: Shape<DepartmentSummary> = {
   id: isString,
+  university_code: optional(isString),
   university: isString,
   faculty: isString,
   name: isString,
@@ -464,9 +465,10 @@ export function searchCourses(query: CourseQuery, signal: AbortSignal): Promise<
   return get(qs === '' ? '/courses' : `/courses?${qs}`, isCoursePage, '科目の検索', signal)
 }
 
-/** D5 */
-export function getCourse(syllabusId: string, signal: AbortSignal): Promise<CourseDetail> {
-  return get(`/courses/${seg(syllabusId)}`, isCourseDetail, '科目の詳細', signal)
+/** D5。学科が複数ある環境では dept の指定が必須（未指定は 422） */
+export function getCourse(syllabusId: string, deptId: string, signal: AbortSignal): Promise<CourseDetail> {
+  const q = new URLSearchParams({ dept: deptId })
+  return get(`/courses/${seg(syllabusId)}?${q.toString()}`, isCourseDetail, '科目の詳細', signal)
 }
 
 /** A1 */

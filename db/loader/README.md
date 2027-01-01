@@ -56,18 +56,33 @@ docker compose --profile tools run --rm -e DB_HOST=postgres \
   loader uv run python -m src.loaders.postgres.loader_departments \
   --json /loader_app/data/parsed/university/komazawa/2026/department_manifest.json
 
-# 2. PostgreSQL: courses / requirements
+# 2. PostgreSQL: courses / requirements（既定は kansai/2026。他大学は --json を明示指定）
 docker compose --profile tools run --rm -e DB_HOST=postgres \
   -v "$(pwd)/db/loader/data/parsed:/loader_app/data/parsed:ro" \
   loader uv run python -m src.loaders.postgres.loader && \
 docker compose --profile tools run --rm -e DB_HOST=postgres \
   -v "$(pwd)/db/loader/data/parsed:/loader_app/data/parsed:ro" \
-  loader uv run python -m src.loaders.postgres.loader_requirements
+  loader uv run python -m src.loaders.postgres.loader_requirements && \
+docker compose --profile tools run --rm -e DB_HOST=postgres \
+  -v "$(pwd)/db/loader/data/parsed:/loader_app/data/parsed:ro" \
+  loader uv run python -m src.loaders.postgres.loader \
+  --json /loader_app/data/parsed/university/komazawa/2026/courses_detail.json && \
+docker compose --profile tools run --rm -e DB_HOST=postgres \
+  -v "$(pwd)/db/loader/data/parsed:/loader_app/data/parsed:ro" \
+  loader uv run python -m src.loaders.postgres.loader_requirements \
+  --json /loader_app/data/parsed/university/komazawa/2026/bulletin_gms_requirements.json
 
-# 3. Neo4j: カリキュラム DAG・要件・EmbeddingSpace・類似エッジ
+# 3. Neo4j: カリキュラム DAG（kansai/2026・komazawa/2026）・要件・EmbeddingSpace・類似エッジ
 docker compose --profile tools run --rm -e NEO4J_URI=bolt://neo4j:7687 \
   -v "$(pwd)/db/loader/data/parsed:/loader_app/data/parsed:ro" \
   loader uv run python -m src.loaders.graph.curriculum_loader && \
+docker compose --profile tools run --rm -e NEO4J_URI=bolt://neo4j:7687 \
+  -v "$(pwd)/db/loader/data/parsed:/loader_app/data/parsed:ro" \
+  loader uv run python -m src.loaders.graph.curriculum_loader \
+  --courses /loader_app/data/parsed/university/komazawa/2026/courses_detail.json \
+  --tree /loader_app/data/parsed/university/komazawa/2026/curriculum_group_graph.json \
+  --faculty "グローバル・メディア・スタディーズ学部" \
+  --department "グローバル・メディア学科" && \
 docker compose --profile tools run --rm -e NEO4J_URI=bolt://neo4j:7687 \
   -v "$(pwd)/db/loader/data/parsed:/loader_app/data/parsed:ro" \
   loader uv run python -m src.loaders.graph.requirements_loader && \

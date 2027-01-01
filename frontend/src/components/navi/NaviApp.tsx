@@ -31,9 +31,11 @@ import {
   useStudy,
 } from '../../navi/research'
 import type { ShortlistFrom } from '../../navi/research'
-import { ASK_TIMEOUT_MS, DIAGNOSE_HREF, isAskSession, isStudyRecord, NaviContext } from '../../navi/state'
+import { deptBasePath } from '../../navi/deptPath'
+import { ASK_TIMEOUT_MS, DIAGNOSE_HREF, isAskSession, isStudyRecord, NaviContext, setDeptBase } from '../../navi/state'
 import type { AskSession, NaviContextValue, StudyEvent, StudyRecord, ToastState } from '../../navi/state'
-import { isNumber, isString, isStringArray, KEYS, readJson, writeJson } from '../../navi/storage'
+import { isNumber, isString, isStringArray, KEYS, readJson, scopedKey, writeJson } from '../../navi/storage'
+import { setKeywordScope } from '../../navi/keyword'
 import { ALL_TERMS, resolveCourse } from '../../navi/timetable'
 import type { CourseLookup, Placement, TermKey } from '../../navi/timetable'
 import type { Course, Department } from '../../navi/types'
@@ -215,6 +217,9 @@ function StatusScreen({ heading, message, onRetry }: StatusScreenProps) {
 export default function NaviApp() {
   const location = useLocation()
   const studyLink = useMatch('/study/s/:token')
+  const routeDeptWild = useMatch('/:univ/:dept/*')
+  const routeDeptExact = useMatch('/:univ/:dept')
+  const routeParams = routeDeptWild?.params ?? routeDeptExact?.params ?? null
   const [initial] = useState(() => readInitialParams(location.search))
   const [source] = useState<NaviDataSource>(createNaviDataSource)
   // 系統図の線の種類は旗（rule_edges）で決まる。旗はいまは既定（V00 相当）
@@ -231,8 +236,16 @@ export default function NaviApp() {
   // タブを開き直して chosenId が消えても、学科の一覧やリンクに左右されない
   const study = useStudy()
   const studyDeptId = study === null ? null : study.session.department_id
-  const deptId = studyDeptId ?? chosenId ?? (list === null ? null : pickDepartment(list, initial))
+  const urlDeptId = useMemo(() => {
+    if (list === null || routeParams === null) return null
+    const { univ, dept } = routeParams
+    if (!univ || !dept) return null
+    const hit = list.find((d) => d.id === dept && (d.university_code ?? d.id.split('-')[0]) === univ)
+    return hit ? hit.id : null
+  }, [list, routeParams])
+  const deptId = studyDeptId ?? urlDeptId ?? chosenId ?? (list === null ? null : pickDepartment(list, initial))
   useEffect(() => {
+    setKeywordScope(deptId)
     if (deptId !== null) writeJson('local', KEYS.dept, deptId)
   }, [deptId])
 
@@ -303,7 +316,14 @@ export default function NaviApp() {
   }
   return (
     <NaviProviders>
-      <NaviRoot dept={deptLoad.value} departments={departments.value} source={source} initial={initial} chooseDept={chooseDept} />
+      <NaviRoot
+        key={deptLoad.value.id}
+        dept={deptLoad.value}
+        departments={departments.value}
+        source={source}
+        initial={initial}
+        chooseDept={chooseDept}
+      />
     </NaviProviders>
   )
 }
@@ -350,8 +370,8 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
     [initial.wait],
   )
   const naviData = useMemo<NaviData>(
-    () => ({ source, ...createCourseStore(source, { ownFaculty: dept.faculty }) }),
-    [source, dept.faculty],
+    () => ({ source, ...createCourseStore(source, dept.id, { ownFaculty: dept.faculty }) }),
+    [source, dept.id, dept.faculty],
   )
   const assumedTerm = useMemo<TermKey>(() => ({ year: initial.assumedYear, half: '春' }), [initial.assumedYear])
 
@@ -406,9 +426,15 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
   const toastSeq = useRef(0)
   const clearToast = useCallback((id: number) => setToast((t) => (t?.id === id ? null : t)), [])
 
-  /* ---------- 候補 ---------- */
-  const [shortlist, setShortlist] = useState<string[]>(() => readJson('local', KEYS.shortlist, isStringArray) ?? [])
-  useEffect(() => writeJson('local', KEYS.shortlist, shortlist), [shortlist])
+  /* ---------- 候補（学科ごとにスコープ分離） ---------- */
+  const deptSummary = useMemo(() => departments.find((d) => d.id === dept.id), [departments, dept.id])
+  const deptUnivCode = deptSummary?.university_code ?? dept.id.split('-')[0]
+  const deptBase = deptBasePath(deptUnivCode, dept.id)
+  setDeptBase(deptBase)
+
+  const shortlistKey = scopedKey(KEYS.shortlist, dept.id)
+  const [shortlist, setShortlist] = useState<string[]>(() => readJson('local', shortlistKey, isStringArray) ?? [])
+  useEffect(() => writeJson('local', shortlistKey, shortlist), [shortlistKey, shortlist])
 
   /* ---------- 診断の変種（diagnose=quiz）では、プランの科目が候補の代わり（時間割と確かめる場所の元） ---------- */
   const planMode = flags.diagnose === 'quiz'
@@ -811,6 +837,45 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
     </>
   )
 
+  const childRoutes = (
+    <>
+      <Route index element={studyRedirect ?? <SearchScreen />} />
+      <Route path="ask/:localId" element={<SearchScreen />} />
+      <Route path="course/:code" element={<CourseScreen />} />
+      <Route path="group/:frameId" element={<GroupScreen />} />
+      <Route path="timetable" element={<TimetableScreen />} />
+    </>
+  )
+  const planChildRoutes = (
+    <>
+      <Route
+        index
+        element={
+          studyRedirect ??
+          (diagnose.shown && history.change === null ? <SearchScreen /> : <Navigate to={DIAGNOSE_HREF} replace />)
+        }
+      />
+      <Route path="ask/:localId" element={<SearchScreen />} />
+      <Route path="course/:code" element={<CourseScreen />} />
+      <Route path="group/:frameId" element={<GroupScreen />} />
+      <Route path="diagnose" element={<DiagnoseScreen />} />
+      <Route path="diagnose/ai" element={<PlanAi />} />
+      <Route path="history" element={<HistoryScreen />} />
+      <Route
+        path="term"
+        element={
+          history.enabled ? (
+            <div className="page pl-page">
+              <TermPicker mode="fix" />
+            </div>
+          ) : (
+            <Navigate to={DIAGNOSE_HREF} replace />
+          )
+        }
+      />
+    </>
+  )
+
   return (
     <div className="navi-app">
       <title>コースナビ</title>
@@ -819,35 +884,12 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
           <PlanProviders diagnose={diagnose} refine={refine} checkpoints={checkpoints} history={history}>
             <NaviShell>
               {planMode ? (
-                // 診断の変種: 左で作り、右で確かめる（PlanLayout）。時間割は確かめる場所の一部なので、別の画面にしない
                 <Routes>
+                  <Route path=":univ/:dept" element={<PlanLayout />}>
+                    {planChildRoutes}
+                  </Route>
                   <Route element={<PlanLayout />}>
-                    <Route
-                      index
-                      element={
-                        studyRedirect ??
-                        // 最初に診断を出す（一度出したら、さがすはそのまま開く）。学期が切り替わったら、まず切り替わりの画面
-                        (diagnose.shown && history.change === null ? <SearchScreen /> : <Navigate to={DIAGNOSE_HREF} replace />)
-                      }
-                    />
-                    <Route path="ask/:localId" element={<SearchScreen />} />
-                    <Route path="course/:code" element={<CourseScreen />} />
-                    <Route path="group/:frameId" element={<GroupScreen />} />
-                    <Route path="diagnose" element={<DiagnoseScreen />} />
-                    <Route path="diagnose/ai" element={<PlanAi />} />
-                    <Route path="history" element={<HistoryScreen />} />
-                    <Route
-                      path="term"
-                      element={
-                        history.enabled ? (
-                          <div className="page pl-page">
-                            <TermPicker mode="fix" />
-                          </div>
-                        ) : (
-                          <Navigate to={DIAGNOSE_HREF} replace />
-                        )
-                      }
-                    />
+                    {planChildRoutes}
                   </Route>
                   <Route path="timetable" element={<Navigate to={DIAGNOSE_HREF} replace />} />
                   <Route path="shortlist" element={<Navigate to={DIAGNOSE_HREF} replace />} />
@@ -855,12 +897,11 @@ function NaviRoot({ dept, departments, source, initial, chooseDept }: NaviRootPr
                 </Routes>
               ) : (
                 <Routes>
+                  <Route path=":univ/:dept" element={<NaviLayout />}>
+                    {childRoutes}
+                  </Route>
                   <Route element={<NaviLayout />}>
-                    <Route index element={studyRedirect ?? <SearchScreen />} />
-                    <Route path="ask/:localId" element={<SearchScreen />} />
-                    <Route path="course/:code" element={<CourseScreen />} />
-                    <Route path="group/:frameId" element={<GroupScreen />} />
-                    <Route path="timetable" element={<TimetableScreen />} />
+                    {childRoutes}
                   </Route>
                   {/* 改訂前の候補の画面のリンク */}
                   <Route path="shortlist" element={<Navigate to="/timetable" replace />} />

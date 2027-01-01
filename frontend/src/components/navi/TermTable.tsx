@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { useNavigate } from 'react-router-dom'
 import '../../navi/term.css'
-import { DIAGNOSE_HREF, useNavi } from '../../navi/state'
+import { DIAGNOSE_HREF, useNavi, withDeptBase } from '../../navi/state'
 import type { TermKey } from '../../navi/timetable'
 import { ALL_TERMS, MAX_YEAR, sameTerm, termIndex, termLabel } from '../../navi/timetable'
 import { TERM_WORD } from '../../navi/useLedger'
@@ -113,7 +113,7 @@ export function TermPicker({ mode }: TermPickerProps) {
       return
     }
     history.pick(t)
-    if (termIndex(t) > 0) navigate('/history?from=pick')
+    if (termIndex(t) > 0) navigate(withDeptBase('/history?from=pick'))
   }
   const current = history.current
   const titleId = useId()

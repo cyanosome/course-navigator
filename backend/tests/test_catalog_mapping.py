@@ -38,10 +38,34 @@ def test_parse_year_range(raw, expected):
 
 @pytest.mark.parametrize(
     ("raw", "expected"),
-    [("春", "春"), ("秋", "秋"), ("通年", "通年"), (" 春 ", "春"), ("春学期", None), ("集中", None), (None, None)],
+    [
+        ("春", "春"),
+        ("秋", "秋"),
+        ("通年", "通年"),
+        (" 春 ", "春"),
+        ("前期", "春"),
+        ("後期", "秋"),
+        ("前期(春)", "春"),
+        ("後期(秋)", "秋"),
+        ("前期（春）", "春"),
+        ("後期（秋）", "秋"),
+        ("春学期", None),
+        ("夏集", None),
+        ("集中", None),
+        (None, None),
+    ],
 )
 def test_parse_term(raw, expected):
     assert mapping.parse_term(raw) == expected
+
+
+def test_group_display_name_handles_prefix_brackets():
+    assert mapping.group_display_name("【物理化学系グループ】", None) == "物理化学系"
+    assert (
+        mapping.group_display_name("【専門教育（基礎1）】1年次必修（英語・情報）", None)
+        == "専門教育（基礎1）・1年次必修（英語・情報）"
+    )
+    assert mapping.group_display_name("【任意】", "上書き名") == "上書き名"
 
 
 @pytest.mark.parametrize(

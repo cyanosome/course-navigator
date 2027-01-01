@@ -1,0 +1,28 @@
+# ローカル HTTP 開発用オーバーライドのサンプル
+# 使い方:
+#   cp compose.override.yaml.sample compose.override.yaml
+#   docker compose up -d
+#
+# 注意:
+# - compose.override.yaml は .gitignore 対象であり、本番サーバーには置かないこと。
+# - 本番 compose.yaml の tls.certresolver は `${CERT_RESOLVER:-le-http-01}` のため、
+#   空文字でもデフォルト値が展開される。ローカル HTTP では `!override` でラベルを置換する。
+
+services:
+  backend:
+    labels: !override
+      traefik.enable: "true"
+      traefik.http.routers.course-navi-backend.rule: Host(`course-navigator.localhost`) && PathPrefix(`/api`)
+      traefik.http.routers.course-navi-backend.middlewares: course-navi-backend-stripprefix
+      traefik.http.middlewares.course-navi-backend-stripprefix.stripprefix.prefixes: /api
+      traefik.http.routers.course-navi-backend.entrypoints: web
+      traefik.http.services.course-navi-backend.loadbalancer.server.port: "8000"
+      traefik.docker.network: gateway
+
+  frontend:
+    labels: !override
+      traefik.enable: "true"
+      traefik.http.routers.course-navi-frontend.entrypoints: web
+      traefik.http.routers.course-navi-frontend.rule: Host(`course-navigator.localhost`)
+      traefik.http.services.course-navi-frontend.loadbalancer.server.port: "8080"
+      traefik.docker.network: gateway

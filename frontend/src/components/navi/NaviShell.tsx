@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { useLocation, useMatch, useNavigate, useNavigationType } from 'react-router-dom'
+import { deptBasePath } from '../../navi/deptPath'
 import { markVariantApplied, useResearchLog } from '../../navi/research'
 import { DIAGNOSE_HREF, listHref, parseOrigin, readPaneState, TIMETABLE_HREF, useNavi } from '../../navi/state'
 import type { PcTab } from '../../navi/state'
@@ -28,12 +29,20 @@ const MENU_ID = 'navi-menu'
 /** 取った科目（学期のコンペの T-a の (b)） */
 const HISTORY_HREF = '/navi/history'
 
+import { Link } from 'react-router-dom'
+
 function placeOf(pathname: string): Place {
-  if (pathname === '/navi' || pathname === '/navi/' || pathname.startsWith('/navi/ask/')) return 'search'
-  if (pathname.startsWith('/navi/timetable')) return 'tt'
-  if (pathname.startsWith('/navi/course/') || pathname.startsWith('/navi/group/')) return 'detail'
-  if (pathname.startsWith('/navi/study')) return 'study'
-  if (pathname.startsWith(DIAGNOSE_HREF)) return 'plan'
+  const parts = pathname.split('/').filter(Boolean)
+  // /:univ/:dept/... 形式なら先頭 2 セグメントを剥がして判定する
+  const rest =
+    parts.length >= 2 && !['about', 'departments', 'study', 'navi', 'timetable', 'course', 'group', 'diagnose', 'history', 'ask', 'shortlist'].includes(parts[0])
+      ? '/' + parts.slice(2).join('/')
+      : pathname
+  if (rest === '/' || rest === '/navi' || rest === '/navi/' || rest.startsWith('/ask/') || rest.startsWith('/navi/ask/')) return 'search'
+  if (rest.startsWith('/timetable') || rest.startsWith('/navi/timetable')) return 'tt'
+  if (rest.startsWith('/course/') || rest.startsWith('/group/') || rest.startsWith('/navi/course/') || rest.startsWith('/navi/group/')) return 'detail'
+  if (rest.startsWith('/study') || rest.startsWith('/navi/study')) return 'study'
+  if (rest.startsWith('/diagnose') || rest.startsWith(DIAGNOSE_HREF)) return 'plan'
   return 'page'
 }
 
@@ -119,7 +128,16 @@ export default function NaviShell({ children }: NaviShellProps) {
             ? (pane?.tab ?? (origin.kind === 'tt' ? 'tt' : 'search'))
             : null
   const showPlanTab = flags.diagnose === 'quiz'
+  const routeDeptWild = useMatch('/:univ/:dept/*')
+  const routeDeptExact = useMatch('/:univ/:dept')
+  const routeDept = routeDeptWild?.params ?? routeDeptExact?.params
+  const basePrefix =
+    routeDept?.univ && routeDept?.dept && !['about', 'departments', 'study', 'navi'].includes(routeDept.univ)
+      ? deptBasePath(routeDept.univ, routeDept.dept)
+      : ''
   const searchHref = listHref(lastDir)
+  const timetableHref = basePrefix ? `${basePrefix}/timetable` : TIMETABLE_HREF
+  const diagnoseHref = basePrefix ? `${basePrefix}/diagnose` : DIAGNOSE_HREF
   const credits = termCredits(dept, shortlist, focusTerm, placement)
 
   // 自由記述の状態の1行（UX 仕様 C08）。スマホは一覧に待ちの表示があるので、さがすの画面では出さない。AI の欄が無い変種では出さない
@@ -128,7 +146,7 @@ export default function NaviShell({ children }: NaviShellProps) {
 
   const finish = () => {
     endStudy()
-    navigate('/navi/study/end')
+    navigate('/study/end')
   }
 
   const band = study !== null && !minimal && (
@@ -179,6 +197,9 @@ export default function NaviShell({ children }: NaviShellProps) {
         {task}
         <header className="ps-bar">
           <span className="brand">コースナビ</span>
+          <span className="sub" title={`データ更新日: ${dept.dataVersion}`} style={{ fontSize: '0.75rem', opacity: 0.8, marginLeft: '0.5rem' }}>
+            {dept.syllabusYear}年度データ
+          </span>
           {!minimal && (
             <nav className="ps-tabs" aria-label="行き先">
               <Link to={DIAGNOSE_HREF} aria-current={onPlan ? 'page' : undefined}>
@@ -213,6 +234,9 @@ export default function NaviShell({ children }: NaviShellProps) {
         {task}
         <header className="pc-bar">
           <span className="brand">コースナビ</span>
+          <span className="sub" title={`データ更新日: ${dept.dataVersion}`} style={{ fontSize: '0.75rem', opacity: 0.8, marginLeft: '0.5rem' }}>
+            {dept.syllabusYear}年度データ
+          </span>
           {!minimal && (
             <nav className="pc-tabs" aria-label="行き先">
               {showPlanTab && (
@@ -223,7 +247,7 @@ export default function NaviShell({ children }: NaviShellProps) {
               <Link to={searchHref} aria-current={tab === 'search' ? 'page' : undefined}>
                 さがす
               </Link>
-              <Link to={TIMETABLE_HREF} aria-current={tab === 'tt' ? 'page' : undefined}>
+              <Link to={timetableHref} aria-current={tab === 'tt' ? 'page' : undefined}>
                 時間割 {credits}単位
               </Link>
             </nav>
@@ -268,7 +292,7 @@ export default function NaviShell({ children }: NaviShellProps) {
       {!minimal && (
         <nav className={showPlanTab ? 'tabs is-3' : 'tabs'} aria-label="行き先">
           {showPlanTab && (
-            <Link className="tab" to={DIAGNOSE_HREF} aria-current={tab === 'plan' ? 'page' : undefined}>
+            <Link className="tab" to={diagnoseHref} aria-current={tab === 'plan' ? 'page' : undefined}>
               <Icon name="check" />
               <span>プラン</span>
             </Link>
@@ -277,7 +301,7 @@ export default function NaviShell({ children }: NaviShellProps) {
             <Icon name="list" />
             <span>さがす</span>
           </Link>
-          <Link className="tab" to={TIMETABLE_HREF} aria-current={tab === 'tt' ? 'page' : undefined}>
+          <Link className="tab" to={timetableHref} aria-current={tab === 'tt' ? 'page' : undefined}>
             <Icon name="grid" />
             <span>時間割 {credits}単位</span>
           </Link>
@@ -290,7 +314,7 @@ export default function NaviShell({ children }: NaviShellProps) {
 
   /** スマホの戻る（来た場所の名前で戻る。E1 6章） */
   function backEntry() {
-    if (place === 'page') return { label: '戻る', href: '/navi' }
+    if (place === 'page') return { label: '戻る', href: basePrefix || '/' }
     const trail = pane?.trail
     const prev = trail !== undefined && trail.length >= 2 ? trail[trail.length - 2] : undefined
     return prev ?? rootEntry(dept, origin)
@@ -302,6 +326,6 @@ export default function NaviShell({ children }: NaviShellProps) {
       navigate(-1)
       return
     }
-    navigate(back?.href ?? '/navi')
+    navigate(back?.href ?? (basePrefix || '/'))
   }
 }

@@ -264,6 +264,7 @@ export type DepartmentGraph = {
 
 export interface DepartmentOverview {
   id: string
+  university_code?: string
   university: string
   faculty: string
   name: string
@@ -276,6 +277,7 @@ export interface DepartmentOverview {
 
 export interface DepartmentSummary {
   id: string
+  university_code?: string
   university: string
   faculty: string
   name: string

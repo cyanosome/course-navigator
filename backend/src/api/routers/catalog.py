@@ -155,6 +155,7 @@ async def _summary(request: Request, department: DepartmentEntry) -> DepartmentS
         )
     return DepartmentSummary(
         id=department.id,
+        university_code=department.university_code,
         university=department.university,
         faculty=department.faculty,
         name=department.name,
